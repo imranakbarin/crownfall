@@ -5,6 +5,12 @@ const codePattern=/^[A-F0-9]{16}$/;
 const tokenPattern=/^[a-f0-9]{32}$/;
 const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,"0")).join("");
 const peerId=code=>"crownfall-frontier-v2-"+code.toLowerCase();
+const guestPeerId=()=>"crownfall-frontier-guest-"+randomHex(16);
+const timeoutDetails={
+ signaling:"Could not reach the room directory. Check your internet connection and try again.",
+ opening:"The room directory connected, but the game connection did not open. Check that the host is online and try a network that allows WebRTC.",
+ welcoming:"The game connection opened, but the host did not confirm your seat. Ask the host to check the room, then retry.",
+};
 const params=new URLSearchParams(location.search);
 let peer=null,host=false,room=null,me=null,code="",link=null,token="",pending=false,busy=false,connected=false,generation=0,timer=null;
 const connections=new Map(),secrets=new Map();
@@ -74,14 +80,27 @@ function attachHost(c,gen){
 }
 function goodSnapshot(s){return s?.protocol===2&&s.code===code&&Number.isSafeInteger(s.revision)&&s.revision>=0&&["lobby","playing"].includes(s.phase)&&Array.isArray(s.players)&&s.players.length>=1&&s.players.length<=6&&new Set(s.players.map(p=>p.id)).size===s.players.length&&s.players.every(p=>typeof p.id==="string"&&typeof p.name==="string"&&p.name.length<=24&&typeof p.online==="boolean"&&typeof p.ready==="boolean"&&Number.isSafeInteger(p.markers)&&p.markers>=0&&Number.isSafeInteger(p.seq)&&p.seq>=0)&&(s.phase==="lobby"?!s.game:validGame(s.game,s.players))}
 function validGame(g,players){return !!g&&Number.isInteger(g.round)&&g.round>=1&&g.round<=7&&g.maxRounds===7&&typeof g.finished==="boolean"&&Array.isArray(g.cells)&&g.cells.length===37&&g.cells.every(c=>Number.isInteger(c.q)&&Number.isInteger(c.r)&&c.id===c.q+","+c.r&&["capital","crown","quarry","forest","plains"].includes(c.terrain)&&Number.isInteger(c.fort)&&c.fort>=0&&c.fort<=2&&(c.owner===null||players.some(p=>p.id===c.owner)))&&new Set(g.cells.map(c=>c.id)).size===37&&Array.isArray(g.locked)&&g.locked.every(id=>players.some(p=>p.id===id))&&players.every(p=>Number.isInteger(g.treasury?.[p.id])&&g.treasury[p.id]>=0&&g.treasury[p.id]<=12)&&Array.isArray(g.log)&&g.log.length<=7&&!Object.hasOwn(g,"orders");}
-function joinLink(gen,name){
+function failJoin(message){
+ reset(); status("Unable to join."); error(message);
+}
+function joinLink(gen,name,onOpen){
+ status("Room directory connected; opening game connection…");
  link=peer.connect(peerId(code),{serialization:"json",reliable:true});
  const c=link;
- c.on("open",()=>{if(gen!==generation)return;status("Connection opened; waiting for host approval…");send(c,{type:"hello",protocol:2,name,token})});
+ c.on("open",()=>{
+  if(gen!==generation)return;
+  onOpen();
+  status("Game connection opened; waiting for the host…");
+  if(!send(c,{type:"hello",protocol:2,name,token}))failJoin("Could not send the seat request to the host. Please retry.");
+ });
  c.on("data",m=>{
   if(gen!==generation||!m||typeof m!=="object")return;
   if(m.type==="reject"){const reason=m.reason;reset();error(reason||"Host rejected connection");status("Unable to join.");return}
-  if(m.type==="welcome"&&goodSnapshot(m.room)&&m.room.players.some(p=>p.id===m.id)){me=m.id;room=m.room;connected=true;busy=false;pending=false;clearTimer();stored("cf-frontier-token-"+code,token);stored("cf-frontier-name",name);status("Connected to room "+code);error("");render();return}
+  if(m.type==="welcome"&&!connected){
+   if(!goodSnapshot(m.room)||!m.room.players.some(p=>p.id===m.id)){
+    failJoin("The host replied with an invalid room state. Ask everyone to reload Crownfall and create a new room.");return;
+   }
+   me=m.id;room=m.room;connected=true;busy=false;pending=false;clearTimer();stored("cf-frontier-token-"+code,token);stored("cf-frontier-name",name);status("Connected to room "+code);error("");render();return}
   if(m.type==="snapshot"&&connected&&goodSnapshot(m.room)&&m.room.players.some(p=>p.id===me)&&m.room.revision>=room.revision){room=m.room;pending=false;error("");render();return}
   if(m.type==="rejectAction"){pending=false;error(m.reason||"Action rejected");render()}
  });
@@ -95,13 +114,15 @@ function connect(asHost,existingCode){
  if(!window.Peer){error("PeerJS could not load. Check the network or browser restrictions.");return}
  reset();code=wanted;host=asHost;busy=true;error("");status(asHost?"Creating room…":"Connecting to room…");render();
  const gen=generation;token=asHost?"":stored("cf-frontier-token-"+code)||randomHex(16);
+ let stage="signaling";
  try{
-  peer=asHost?new window.Peer(peerId(code),{debug:1}):new window.Peer({debug:1});
+  // Allocate an ephemeral guest ID locally; host and guest both register through the same signaling path.
+  peer=new window.Peer(asHost?peerId(code):guestPeerId(),{debug:1});
   if(asHost)peer.on("connection",c=>attachHost(c,gen));
   peer.on("open",()=>{
    if(gen!==generation)return;
    if(asHost){clearTimer();room=initialRoom(code,name);me="host";connected=true;busy=false;stored("cf-frontier-name",name);status("Room created. Share the invite.");render()}
-   else joinLink(gen,name);
+   else {stage="opening";joinLink(gen,name,()=>{stage="welcoming"})}
   });
   peer.on("error",e=>{
    if(gen!==generation)return;
@@ -109,7 +130,7 @@ function connect(asHost,existingCode){
    else error("Signaling warning: "+(e.type||e.message||"network error")+". Existing peer connections may still work.");
   });
   peer.on("disconnected",()=>{if(gen===generation)error("Signaling disconnected. New guests may not connect; existing channels may still work.")});
-  timer=setTimeout(()=>{if(gen!==generation||!busy)return;reset();status("Connection timed out.");error("Check that the host tab is open and both networks permit WebRTC.");},25000);
+  timer=setTimeout(()=>{if(gen!==generation||!busy)return;reset();status("Connection timed out.");error(timeoutDetails[stage]);},25000);
  }catch(e){reset();status("Unable to connect.");error(e.message||"Network error")}
 }
 function command(type,order){
