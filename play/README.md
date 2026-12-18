@@ -1,0 +1,10 @@
+# Frontier sandbox
+Experimental strategy loop on g0/transport-spike. Separate from the canonical GDD and original /room/ marker lab. Not a G1 release, competitive rules approval, or completed G0 live proof.
+
+Open /play/, create a room, invite a guest using another private browser or device, both ready, host starts. Each player selects one action and locks it; the host resolves after every seat locks. Room guests see readiness and confirmed state, not pending orders. The trusted host can inspect pending orders. There is no durable storage or automatic offline play. Host closes = room lost. Guests who disconnect must reconnect in the same session. A room cannot resolve until everyone locks. No AI yet. 
+
+Prototype-only rules: radius-3 37 hex map, protected capitals, 2–6 seats, one order per round, 7 rounds, 4 initial gold, cap 12. Claim adjacent to supplied territory with bid 1–3; unique highest must exceed defense (1 + fort + quarry bonus). All commitments spent. Fortify supplied noncapital for 2 gold up to level 2; fort applied before claims, reset after capture. Supply is connectivity to home, income 1 + min(3, supplied noncapital count). Score supplied noncapital tiles 1 each, Crown 4. No units, formations, permanent research, full GDD economy, ranked puzzles or asymmetric factions. Five-seat layout is not rotationally symmetric. Terrain symmetry and balance are untested; prototype values must not become approved rules implicitly.
+
+engine.js is independent of transport and DOM. core.js handles room state and projects locked seat IDs without order contents. app.js adapts PeerJS; board.js renders the public read model. Host validates connection-bound identity and locked-round rules. No GitHub accounts needed. External PeerJS/CDN dependency approved for this experiment. Live browser and deployment verification remain outstanding.
+
+Run node --test play/engine.test.js (Node 20+). 17 engine assertions were executed in an isolated JS runtime on the functions used to generate engine.js before commit; additional test file and integrated UI/transport have not been executed yet.
