@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {initialRoom,changeRoom} from "./core.js";
+test("room lifecycle and identity-bound action validation",()=>{
+ let s=initialRoom("TEST","Host");
+ const apply=a=>{const r=changeRoom(s,a);if(r.ok)s=r.state;return r};
+ assert.equal(apply({type:"start",id:"host"}).ok,false);
+ assert.equal(apply({type:"join",id:"b",name:"Guest"}).ok,true);
+ assert.equal(apply({type:"join",id:"b",name:"Duplicate"}).ok,false);
+ assert.equal(apply({type:"start",id:"b"}).ok,false);
+ assert.equal(apply({type:"ready",id:"b",value:true}).ok,true);
+ assert.equal(apply({type:"ready",id:"host",value:true}).ok,true);
+ assert.equal(apply({type:"start",id:"host"}).ok,true);
+ assert.equal(apply({type:"join",id:"c",name:"Late"}).ok,false);
+ assert.equal(apply({type:"marker",id:"b",seq:1}).ok,true);
+ assert.equal(apply({type:"marker",id:"b",seq:1}).ok,false);
+ assert.equal(apply({type:"online",id:"b",value:false}).ok,true);
+ assert.equal(apply({type:"marker",id:"b",seq:2}).ok,false);
+ assert.equal(apply({type:"online",id:"b",value:true}).ok,true);
+ assert.ok(apply({type:"marker",id:"b",seq:2}).ok&&s.players[1].markers===2);
+});
