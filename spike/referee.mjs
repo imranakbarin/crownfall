@@ -6,6 +6,7 @@ const time = s=> typeof s==="string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.
 const validState = s=>s?.schema===1 && s.world==="g0-dummy" && Number.isSafeInteger(s.revision) && s.revision>=0 && ["A","B"].every(k=>Number.isSafeInteger(s.markers?.[k]) && s.markers[k]>=0);
 function resolve(s,input){
  assert(validState(s),"Invalid snapshot");
+ assert(Number.isSafeInteger(input.baseRevision)&&input.baseRevision===s.revision,"Locked receipt revision mismatch; do not rerun a resolved turn");
  const start=time(input.open),end=time(input.close);
  assert(Number.isFinite(start)&&Number.isFinite(end)&&start<end,"Invalid UTC window");
  assert(["A","B"].every(k=>Number.isSafeInteger(input.accounts?.[k])&&input.accounts[k]>0)&&input.accounts.A!==input.accounts.B,"Two distinct numeric GitHub IDs required");
@@ -35,7 +36,7 @@ if(process.argv[2]==="--test"){
  const s={schema:1,world:"g0-dummy",revision:0,markers:{A:0,B:0}};
  const start="2026-12-18T12:00:00Z",end="2026-12-18T13:00:00Z";
  const receipt=(issue,seat,add,extra={})=>({issue,authorId:seat==="A"?123:456,createdAt:"2026-12-18T12:15:00Z",capturedAt:"2026-12-18T12:16:00Z",body:JSON.stringify({schema:1,world:"g0-dummy",baseRevision:0,seat,id:"00000000-0000-4000-8000-"+String(issue).padStart(12,"0"),add}),...extra});
- const run=receipts=>resolve(s,{open:start,close:end,accounts:{A:123,B:456},receipts});
+ const run=receipts=>resolve(s,{baseRevision:0,open:start,close:end,accounts:{A:123,B:456},receipts});
  assert.deepEqual(run([receipt(1,"A",1),receipt(2,"B",1)]).next.markers,{A:1,B:1});
  assert.equal(run([receipt(1,"A",1),receipt(2,"A",0)]).next.markers.A,0);
  assert.equal(run([receipt(1,"A",1),receipt(2,"A",0,{authorId:456})]).next.markers.A,1);
@@ -44,7 +45,9 @@ if(process.argv[2]==="--test"){
  assert.equal(run([receipt(1,"A",1),receipt(1,"A",1)]).rejected.length,1);
  assert.equal(run([receipt(1,"A",1,{body:"invalid"})]).accepted.length,0);
  assert.deepEqual(run([]).next.markers,{A:0,B:0});
- console.log("8 local synthetic assertions passed; no GitHub/browser test performed.");
+ assert.throws(()=>resolve(run([]).next,{baseRevision:0,open:start,close:end,accounts:{A:123,B:456},receipts:[]}),/Locked receipt revision mismatch/);
+ assert.throws(()=>resolve(s,{open:start,close:end,accounts:{A:123,B:456},receipts:[]}),/Locked receipt revision mismatch/);
+ console.log("10 local synthetic assertions passed; no GitHub/browser test performed.");
 }else{
  const inputPath=process.argv[2]; assert(inputPath,"Provide private receipts file or --test");
  const base=new URL("./",import.meta.url);
