@@ -19,7 +19,7 @@ export function orderCheck(g,id,o){if(g.finished||!Object.hasOwn(g.treasury,id)|
  const tile=g.cells.find(c=>c.id===o.target),supply=supplied(g.cells,id);
  if(!tile)return "Unknown territory";
  if(o.kind==="fort"){if(tile.owner!==id||!supply.has(tile.id)||tile.capital||tile.fort>=2||g.treasury[id]<2)return "Fort requires supplied noncapital territory, 2 gold and room for improvement";return null}
- if(o.kind!=="claim"||!Number.isSafeInteger(o.bid)||o.bid<1||o.bid>3||o.bid>g.treasury[id])return "Choose an affordable commitment of 1–3 gold";
+ if(o.kind!=="claim"||!Number.isSafeInteger(o.bid)||o.bid<1||o.bid>5||o.bid>g.treasury[id])return "Choose an affordable commitment of 1–5 gold";
  if(tile.capital||tile.owner===id||!g.cells.some(c=>supply.has(c.id)&&adjacent(c,tile)))return "Target must border supplied territory and cannot be a capital or own tile";
  return null;
 }
