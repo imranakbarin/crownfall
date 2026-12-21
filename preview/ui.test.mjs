@@ -12,7 +12,7 @@ test('board controls play through a campaign and reset',async()=>{
   getContext(){return new Proxy({},{get:()=>()=>{}})}
   showModal(){}
  }
- const ids=new Map([...readFileSync(new URL('./index.html',import.meta.url),'utf8').matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()]));
+ const ids=new Map([...readFileSync(new URL('./classic.html',import.meta.url),'utf8').matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()]));
  const get=k=>k==='mode'?ids.get('content').children[2]:k==='profile'?ids.get('content').children[0]:ids.get(k);
  Object.assign(globalThis,{document:{getElementById:get,createElement:()=>new Element(),body:new Element()},Option:class{constructor(t,v,d,s){this.value=v;this.selected=s}},matchMedia:()=>({matches:true}),cancelAnimationFrame(){}});
  await import('./isles.js');

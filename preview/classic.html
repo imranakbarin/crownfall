@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crownfall · The Shattered Isles</title><link rel="stylesheet" href="isles.css?v=trade1"></head>
+<body>
+<header><div><b class="brand">♛ Crownfall</b> <small>2.1 preview</small></div><nav><button id="motion">Pause motion</button><button id="rules">How to play</button><button id="reset">New game</button></nav></header>
+<main>
+<section class="realm">
+<div class="score"><div><i></i>You <strong id="you"></strong></div><div class="middle"><small id="round"></small><div id="pips"></div></div><div><strong id="them"></strong> <span id="enemy"></span><i></i></div></div>
+<div class="sea"><div id="island"><canvas id="water" width="1000" height="820" aria-hidden="true"></canvas><div id="tiles" role="group" aria-label="Territories"></div><canvas id="stage" width="1000" height="820" hidden aria-hidden="true"></canvas><div id="path" aria-hidden="true"></div></div>
+<div class="key"><span>✦ Available</span><span>♛ Crown · 4 pts</span><span>⚔ At risk</span></div></div>
+</section>
+<aside>
+<div class="wallet"><small>The Shattered Isles</small><b id="gold"></b></div>
+<div id="move"><div id="art"><span id="badge"></span></div><h1 id="title"></h1><p id="hint"></p><div id="bids" role="group" aria-label="Gold bid"></div><button id="go"></button><div class="extras"><button id="suggest">Suggest a move</button><button id="hold">Hold position</button></div></div>
+<div id="market"></div><button id="replay" hidden>Replay round</button><div id="history" aria-live="polite"></div>
+</aside>
+</main>
+<dialog id="modal"><form method="dialog"><h2 id="heading"></h2><div id="content"></div><div class="extras"><button value="cancel">Close</button><button id="start" value="start">Start match</button></div></form></dialog>
+<script type="module" src="isles.js?v=trade2"></script></body></html>
