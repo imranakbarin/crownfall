@@ -1,8 +1,8 @@
 import {newSolo, playSolo, projectSolo} from "./solo.js";
 import {PERSONALITIES} from "./ai.js";
 import {score} from "./engine.js";
-import {mountBoard,renderBoard,setBoardDraft} from "./board.js";
-import {lessonFor,describeTarget,explainRound} from "./tutorial.js";
+import {mountBoard,renderBoard,setBoardDraft} from "./board.js?v=terrain-v1";
+import {lessonFor,describeTarget,explainRound} from "./tutorial.js?v=terrain-v1";
 
 const $=id=>document.getElementById(id);
 let session=null,lastOrder=null,guided=false,lesson=null,lastFeedback="";

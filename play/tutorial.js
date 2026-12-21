@@ -5,7 +5,7 @@ const titleCase=s=>s[0].toUpperCase()+s.slice(1);
 const distance=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r));
 const byId=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
 const lessons=[
- ['Claim your first territory','Your green HOME is protected. Gain land by claiming a neighboring tile. Each round you can make just one order.'],
+ ['Claim your first territory','Your green HOME is protected. A tile marked YOU belongs to you; gold dots mark valid moves. Claim a neighboring tile. Each round you can make just one order.'],
  ['Build a supply line','Keep your new land connected to HOME through your own territories. Connected land earns gold and scores points.'],
  ['Go for the Crown','The central crown is worth 4 victory points if connected to your capital. Ordinary connected land is worth 1.'],
  ['Protect your gains','Fortifying a connected noncapital tile costs 2 gold and adds 1 defense (maximum 2 levels). Only spend a turn on defense when it helps protect valuable land.'],

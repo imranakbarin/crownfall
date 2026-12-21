@@ -1,5 +1,5 @@
 import {initialRoom,changeRoom,projectRoom} from "./core.js";
-import {mountBoard,renderBoard} from "./board.js";
+import {mountBoard,renderBoard} from "./board.js?v=terrain-v1";
 const $=id=>document.getElementById(id);
 const codePattern=/^[A-F0-9]{16}$/;
 const tokenPattern=/^[a-f0-9]{32}$/;
