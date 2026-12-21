@@ -57,5 +57,6 @@ mountBoard(order=>{
   const before=session.game,result=playSolo(session,order);
   if(!result.ok){$("soloError").textContent=result.reason;return}
   session=result.state;lastOrder=result.botOrder;lastFeedback=explainRound(before,session.game,"human",order);$("soloError").textContent="";render();
+  if(guided)$("lessonTitle").focus();
 });
 if(window.location?.hash==="#learn")start(true);else render();

@@ -48,7 +48,7 @@ test("solo controls and guided tutorial resolve, reveal, skip, and restart",asyn
     get("useSuggestion").onclick();assert.match(get("round").textContent,/Round 1/);
     assert.equal(get("lockOrder").disabled,false);assert.match(get("draftExplain").textContent,/Cost: 1 gold/);
     get("lockOrder").onclick();assert.match(get("lessonProgress").textContent,/Lesson 2 of 7/);
-    assert.match(get("lessonFeedback").textContent,/Round 1: You captured/);
+    assert.match(get("lessonFeedback").textContent,/Round 1: You captured/);assert.equal(document.activeElement,get("lessonTitle"));assert.match(get("orderReason").textContent,/Select a tile/);
     get("skipGuide").onclick();assert.equal(get("guide").hidden,true);assert.match(get("round").textContent,/Round 2/);
     get("restart").onclick();get("beginGuide").onclick();
     for(let i=1;i<=7;i++){get("useSuggestion").onclick();assert.equal(get("lockOrder").disabled,false);get("lockOrder").onclick();}

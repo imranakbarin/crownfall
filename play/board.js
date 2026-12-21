@@ -19,7 +19,7 @@ function renderControls(){
  const cell=g.cells.find(c=>c.id===selected),kind=$("orderKind").value;
  $("target").textContent=kind==="hold"?"Hold position":cell?terrainLabel[cell.terrain]+" ("+cell.id+")":"Choose a territory";
  const reason=orderCheck(checkGame(),me,draftOrder());
- $("orderReason").textContent=g.finished?"Campaign completed.":locked?"Order locked. Waiting for other players.":!can?"Connection or confirmation pending.":reason||"Legal order. Lock when ready.";
+ $("orderReason").textContent=g.finished?"Campaign completed.":locked?"Order locked. Waiting for other players.":!can?"Connection or confirmation pending.":(current.options.legalHints&&!cell&&kind!=="hold"?"Select a tile or use the suggested move.":reason)||"Legal order. Lock when ready.";
  $("lockOrder").disabled=!can||!!reason||locked||g.finished;
  $("orderKind").disabled=locked||g.finished||!can;$("bid").disabled=locked||g.finished||!can;
  if(current.options.legalHints){
