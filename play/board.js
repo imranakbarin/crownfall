@@ -7,6 +7,11 @@ let selected=null,lastRound=null,current=null,listener=null;
 export function mountBoard(onOrder){listener=onOrder; $("orderKind").onchange=renderControls;$("bid").onchange=renderControls;$("lockOrder").onclick=()=>{if(current&&listener){const o=draftOrder();if(o&&!orderCheck(checkGame(),current.me,o))listener(o)}}}
 function draftOrder(){if(!current)return null;const kind=$("orderKind").value;return {round:current.room.game.round,kind,...(kind==="hold"?{}:{target:selected}),...(kind==="claim"?{bid:Number($("bid").value)}:{})}}
 function checkGame(){const g=current.room.game;return {...g,orders:Object.fromEntries(g.locked.map(id=>[id,true]))}}
+export function setBoardDraft(order){
+ if(!current||!current.can||orderCheck(checkGame(),current.me,order))return false;
+ $("orderKind").value=order.kind; if(order.kind==="claim")$("bid").value=String(order.bid);
+ selected=order.target??null;renderBoard(current.room,current.me,current.can,current.options);return true;
+}
 function renderControls(){
  if(!current)return;
  const {room,me,can}=current,g=room.game,locked=g.locked.includes(me);
@@ -17,11 +22,19 @@ function renderControls(){
  $("orderReason").textContent=g.finished?"Campaign completed.":locked?"Order locked. Waiting for other players.":!can?"Connection or confirmation pending.":reason||"Legal order. Lock when ready.";
  $("lockOrder").disabled=!can||!!reason||locked||g.finished;
  $("orderKind").disabled=locked||g.finished||!can;$("bid").disabled=locked||g.finished||!can;
+ if(current.options.legalHints){
+  for(const b of $("board").children){
+   const target=b.dataset.cell,o={round:g.round,kind,target,...(kind==="claim"?{bid:Number($("bid").value)}:{})};
+   const legal=can&&kind!=="hold"&&!orderCheck(checkGame(),me,o);
+   b.className=b.className.replace(/ (legal-target|recommended-target)/g,"")+(legal?" legal-target":"")+(legal&&target===current.options.recommendedTarget?" recommended-target":"");
+  }
+ }
+ current.options.onDraft?.(draftOrder(),cell,reason);
 }
-export function renderBoard(room,me,can){
+export function renderBoard(room,me,can,options={}){
  const g=room.game; $("boardPanel").hidden=!g;if(!g){current=null;selected=null;lastRound=null;return}
  if(g.round!==lastRound){selected=null;lastRound=g.round}
- current={room,me,can};
+ current={room,me,can,options};
  $("round").textContent=g.finished?"Campaign complete":"Round "+g.round+" / "+g.maxRounds;
  $("gold").textContent=String(g.treasury[me]??0);$("lockedCount").textContent=g.locked.length+" / "+room.players.length+" orders locked";
  const supply=supplied(g.cells,me),board=$("board"),oldFocus=board.contains(document.activeElement)?document.activeElement.dataset.cell:null;
@@ -34,7 +47,7 @@ export function renderBoard(room,me,can){
   b.setAttribute("aria-label",terrainLabel[c.terrain]+" "+c.id+", "+(seat<0?"neutral":room.players[seat].name)+", fort "+c.fort+(supply.has(c.id)?", supplied":""));
   const icon=document.createElement("span");icon.className="tile-icon";icon.textContent=terrainIcon[c.terrain];
   const detail=document.createElement("span");detail.className="tile-detail";detail.textContent=c.fort?"FORT "+c.fort:c.capital?"HOME":c.terrain==="crown"?"CROWN":seat<0?"":String(seat+1);
-  b.append(icon,detail);b.onclick=()=>{selected=c.id;renderBoard(room,me,can)};board.append(b);
+  b.append(icon,detail);b.onclick=()=>{selected=c.id;renderBoard(room,me,can,options)};board.append(b);
  }
  if(oldFocus){[...board.children].find(b=>b.dataset.cell===oldFocus)?.focus({preventScroll:true})}
  const ranks=$("ranks");ranks.replaceChildren();

@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 
-test("solo controls start, resolve seven rounds, reveal the bot, and restart",async()=>{
+test("solo controls and guided tutorial resolve, reveal, skip, and restart",async()=>{
   const html=readFileSync(new URL("./solo.html",import.meta.url),"utf8");
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   const elements=new Map();
@@ -42,5 +42,17 @@ test("solo controls start, resolve seven rounds, reveal the bot, and restart",as
     profile="guardian";get("begin").onclick();
     assert.equal(get("opponent").textContent,"The Guardian");
     assert.match(get("round").textContent,/Round 1/);
+    get("restart").onclick();get("beginGuide").onclick();
+    assert.equal(get("guide").hidden,false);assert.match(get("lessonProgress").textContent,/Lesson 1 of 7/);
+    assert.ok(get("board").children.some(c=>c.className.includes("recommended-target")));
+    get("useSuggestion").onclick();assert.match(get("round").textContent,/Round 1/);
+    assert.equal(get("lockOrder").disabled,false);assert.match(get("draftExplain").textContent,/Cost: 1 gold/);
+    get("lockOrder").onclick();assert.match(get("lessonProgress").textContent,/Lesson 2 of 7/);
+    assert.match(get("lessonFeedback").textContent,/Round 1: You captured/);
+    get("skipGuide").onclick();assert.equal(get("guide").hidden,true);assert.match(get("round").textContent,/Round 2/);
+    get("restart").onclick();get("beginGuide").onclick();
+    for(let i=1;i<=7;i++){get("useSuggestion").onclick();assert.equal(get("lockOrder").disabled,false);get("lockOrder").onclick();}
+    assert.equal(get("suggestionBox").hidden,true);assert.match(get("lessonTitle").textContent,/complete/);
+    assert.match(get("result").textContent,/Final score:/);
   } finally {delete globalThis.document;delete globalThis.window}
 });

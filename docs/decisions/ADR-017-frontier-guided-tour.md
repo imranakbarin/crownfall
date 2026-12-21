@@ -1,0 +1,7 @@
+# ADR-017 — Frontier guided practice and Pages preview
+
+**Status.** Owner requested an easier tutorial and approved deploying AI v1 to the existing GitHub Pages experiment on 2026-12-21. Not G0 completion, G1/G6 approval, a production release or changes to canonical rules.
+
+**Decision.** Use the existing seven-round two-seat solo engine. A guided practice starts with the Guardian profile by default, presents a lesson per round and an optional public-state suggestion. The suggestion fills a legal draft but does not submit it. Players can edit, skip the guidance without resetting, or start without guidance. Explanations use actual resolved events, gold and connected score. The coach uses cheap opening claims, a conditional fortification demonstration, and the existing public-state strategist heuristic later. No guaranteed optimal or winning moves. Clarify that neutral defense is zero; rival quarry/fort bonuses still apply. Shared board changes are opt-in and do not change the engine, multiplayer transport or rules. No new dependencies or services.
+
+**Verification and rollback.** Run `node --test play/*.test.js`; include guided legality, seven-round replay across profiles, target descriptions and DOM-contract interaction. This does not prove mobile layout, human comprehension or balance. Publish by fast-forwarding the existing Pages transport-spike branch after reviewing its head; leave main untouched. Rollback by reverting the UI commits on that branch, never force-pushing active history.
