@@ -31,5 +31,5 @@ test('board controls play through a campaign and reset',async()=>{
  get("motion").onclick();get("go").onclick();assert.equal(get("stage").hidden,false);
  tick(performance.now()+900);tick(performance.now()+2500);assert.equal(get("stage").hidden,true);
  assert.match(get("market").textContent,/Timber 1/);const purse=get("gold").textContent;
- get("replay").onclick();get("replay").onclick();assert.equal(get("gold").textContent,purse);assert.equal(get("round").textContent,"Round 2 / 7");
+ get("replay").onclick();assert.match(get("market").textContent,/Timber 0/);get("replay").onclick();assert.equal(get("gold").textContent,purse);assert.equal(get("round").textContent,"Round 2 / 7");
 });

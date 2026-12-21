@@ -117,7 +117,7 @@ function playScene(){
  if(stop){finishScene();return}
  if(!scene||paused||!scene.actions.length)return;
  scene.next=draft.tile?.id??null;scene.bid=draft.order?.bid;
- session=scene.before;pick(scene.order.target??null,scene.order.bid);
+ session=scene.before;ledger();pick(scene.order.target??null,scene.order.bid);
  el('stage').hidden=false;document.body.classList.toggle('playing',true);
  el('tiles').inert=true;el('move').inert=true;
  el('history').replaceChildren(make('small','','Round '+logs.length+' • Orders revealed'));
@@ -134,7 +134,7 @@ el('go').onclick=()=>{
  const result=settle(raw,guilds);
  const changed=result.state.game.cells.filter((c,i)=>c.owner!==session.game.cells[i].owner||c.fort!==session.game.cells[i].fort).map(c=>c.id);
  scene={before:session,after:result.state,actions:marches(session,result,order),order,changed};
- logs.push(report(session,result,order)+(guilds?' Trade included in income. Sold '+result.state.market.human.sets+' sets for '+result.state.market.human.bonus+' gold.':''));
+ logs.push(report(session,result,order)+(guilds?' Trade included in income. Sold '+result.state.market.human.sets+(result.state.market.human.sets===1?' set for ':' sets for ')+result.state.market.human.bonus+' gold.':''));
  session=result.state;history();ledger();
  if(session.game.finished)pick(null);else suggest();
  el('replay').hidden=paused||!scene.actions.length;
