@@ -59,4 +59,4 @@ mountBoard(order=>{
   session=result.state;lastOrder=result.botOrder;lastFeedback=explainRound(before,session.game,"human",order);$("soloError").textContent="";render();
   if(guided)$("lessonTitle").focus();
 });
-if(window.location?.hash==="#learn")start(true);else render();
+if(window.location?.hash==="#learn")window.location.replace("./training.html");else if(window.location?.hash==="#coach")start(true);else render();

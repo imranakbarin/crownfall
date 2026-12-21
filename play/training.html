@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172621"><title>Learn Crownfall · Training ground</title><link rel="stylesheet" href="./frontier.css?v=training-v1"><link rel="stylesheet" href="./training.css?v=training-v1"></head>
+<body class="training-page">
+<main class="training-main">
+  <header class="training-nav"><a class="brand-name" href="../">Crownfall</a><div class="nav-actions"><button id="restartTraining" type="button" class="quiet-button">Start over</button><a href="./solo.html">Skip to AI game</a></div></header>
+  <div class="training-top">
+    <div class="training-progress"><div class="progress-label"><span>Learn by playing</span><strong id="progressText">Step 1 of 7</strong></div><progress id="lessonProgress" max="7" value="1" aria-label="Training progress"></progress></div>
+    <div class="training-stats"><div class="training-stat" id="goldStat" hidden><span class="coin-mark" aria-hidden="true"></span><div><small>Gold</small><strong id="goldCount"></strong></div></div><div class="training-stat" id="pointsStat" hidden><span class="points-mark" aria-hidden="true">★</span><div><small>Points</small><strong id="pointsCount"></strong></div></div></div>
+  </div>
+  <div class="training-shell">
+    <section class="lesson-head"><div class="lesson-kicker" id="lessonKicker">FIRST MOVES</div><h1 id="lessonTitle" tabindex="-1"></h1><p id="lessonInstruction"></p><p id="lessonPrompt" class="lesson-prompt"></p></section>
+    <section class="training-visual" aria-label="Interactive training map"><div class="map-heading"><span id="mapScope">Your corner of the map</span><span id="mapHint"><i class="guide-dot"></i> Follow the highlighted tile</span></div><div id="trainingBoard" class="board training-board" aria-label="Practice map"></div><div id="legend" class="training-legend"><span><i class="legend-own"></i>Your land</span><span><i class="legend-neutral"></i>Unclaimed</span><span id="rivalKey" hidden><i class="legend-rival"></i>Rival land</span><span id="crownKey" hidden><i class="legend-crown"></i>Crown: 4 points</span></div></section>
+    <section class="lesson-action" aria-label="Lesson controls">
+      <div id="lessonFeedback" class="lesson-feedback" role="status" hidden></div>
+      <div id="goldMath" class="gold-math" hidden><div><small>Started with</small><strong id="mathBefore"></strong></div><div><small>Spent</small><strong id="mathSpent"></strong></div><div><small>Earned</small><strong id="mathEarned"></strong></div><div class="math-total"><small>Now have</small><strong id="mathAfter"></strong></div></div>
+      <p class="pick-message" id="pickMessage" aria-live="polite"></p>
+      <fieldset id="attackBid" class="bid-picker" hidden><legend>How much gold will you spend?</legend><div class="bid-options"><label><input type="radio" id="bidOne" name="trainingBid" value="1" checked><span>1 gold</span></label><label><input type="radio" id="bidTwo" name="trainingBid" value="2"><span>2 gold</span></label><label><input type="radio" id="bidThree" name="trainingBid" value="3"><span>3 gold</span></label></div><p id="bidFeedback" class="bid-feedback" role="status"></p></fieldset>
+      <button type="button" id="commitTraining" class="lesson-button" hidden></button>
+      <button type="button" id="selectTarget" class="quiet-button select-helper" hidden>Highlight and select the next tile</button>
+      <div id="finishActions" class="finish-actions" hidden><p class="completion-label">TRAINING COMPLETE</p><a class="primary-link" href="./solo.html#coach">Play my first AI match <span aria-hidden="true">→</span></a><a class="secondary-link" href="./">Play with friends</a><p class="mini">You can turn the AI hints off whenever you're ready.</p></div>
+      <p id="trainingError" class="error" role="alert"></p>
+    </section>
+  </div>
+  <footer class="training-footer">Practice only · A scripted rival demonstrates the actual rules. Your training does not affect any multiplayer game.</footer>
+</main><script type="module" src="./training-app.js?v=training-v1"></script></body></html>

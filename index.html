@@ -1,1 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crownfall</title><style>body{min-height:95vh;display:grid;place-items:center;background:#172621;color:#f1e6cc;font:16px system-ui;text-align:center}main{max-width:500px;padding:24px}h1{font:clamp(42px,10vw,80px) Georgia,serif;letter-spacing:.08em}p{line-height:1.6;color:#b8c7b8}a{color:#d5b674}a.enter{display:inline-block;padding:15px 30px;background:#d5b674;color:#172621;text-decoration:none;font-weight:700;border-radius:9px;margin:14px}small{display:block;margin-top:24px}</style></head><body><main><p>THE FIRST CROWN</p><h1>Crownfall</h1><p>Create a room, invite your team and test the shared kingdom. No GitHub account required.</p><a class="enter" href="./room/">Enter multiplayer lab</a><a class="enter" href="./play/solo.html#learn">Learn to play</a><a class="enter" href="./play/solo.html">Play against AI</a><small>Early transport prototype, not the full game. <a href="./spike/">Archived GitHub issue experiment</a></small></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172621"><title>Crownfall · Build your kingdom</title><link rel="stylesheet" href="./play/frontier.css?v=training-v1"><link rel="stylesheet" href="./play/welcome.css?v=training-v1"></head>
+<body class="welcome-page"><main class="welcome-main">
+<header class="welcome-header"><a class="wordmark" href="./">Crownfall</a><nav aria-label="Game modes"><a href="./play/solo.html">Play AI</a><a href="./play/">Play with friends</a></nav></header>
+<section class="welcome-hero">
+  <div class="welcome-copy"><h1>Build your kingdom.<br><em>Claim the Crown.</em></h1><p class="welcome-intro">Start with a castle. Expand into neighboring land, earn gold, and compete for the Crown. The kingdom with the most points after seven rounds wins.</p>
+  <a class="welcome-primary" href="./play/training.html">Learn by playing <span aria-hidden="true">→</span></a><p class="welcome-note">New to Crownfall? Learn one move at a time with a practice rival. No account needed.</p></div>
+  <figure class="welcome-map" aria-label="Your castle connects through a forest to the central Crown, worth four points">
+    <div class="hero-land" aria-hidden="true">
+      <div class="hero-terrain plains hero-extra-one"></div><div class="hero-terrain quarry hero-extra-two"></div><div class="hero-terrain plains hero-extra-three"></div><div class="hero-terrain forest hero-extra-four"></div>
+      <div class="hero-terrain capital hero-home"><span>Your castle</span></div>
+      <div class="hero-terrain forest hero-forest"><span>Claim land · +1 point</span></div>
+      <div class="hero-terrain crown hero-crown"><span>The Crown · +4 points</span></div>
+    </div>
+    <figcaption>Connect your territory to your castle to earn points.</figcaption>
+  </figure>
+</section>
+<section class="welcome-modes" aria-label="Other ways to play">
+<a class="mode-card" href="./play/solo.html"><div class="mode-icon terrain-preview fort" aria-hidden="true"></div><div><h2>Play against AI</h2><p>Seven rounds against a rival kingdom, with optional hints.</p></div><span aria-hidden="true">→</span></a>
+<a class="mode-card" href="./play/"><div class="mode-icon terrain-preview capital" aria-hidden="true"></div><div><h2>Play with friends</h2><p>Create a room or join with your friend's invitation.</p></div><span aria-hidden="true">→</span></a>
+</section>
+<footer class="welcome-footer">Frontier strategy prototype · <a href="./room/">Connectivity lab</a> · <a href="./spike/">Archived experiment</a></footer>
+</main></body></html>
