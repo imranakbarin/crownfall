@@ -2,8 +2,8 @@ import {newSolo,playSolo} from '../play/solo.js';
 import {score,supplied} from '../play/engine.js';
 import {plan,report} from './map.js';
 import {settle,marches} from './campaign.js';
-import {point,project} from './world.js';
-import {renderer} from './renderer.js';
+import {point,project} from './world.js?v=35';
+import {renderer} from './renderer.js?v=35';
 const $=id=>document.getElementById(id),canvas=$('scene'),map=$('map');
 const engine=renderer(canvas);
 const view={a:0,s:1,w:1,h:1,x:0,y:0};
@@ -103,6 +103,7 @@ function finish(){
 }
 function show(r){
  if(scene)return;
+ if(!paused&&r.actions.length)band.march();
  scene=r;if(game!==r.before){game=r.before;engine.set(game.game);}r.start=performance.now();
  $('skip').hidden=false;$('pins').hidden=true;$('order').inert=$('choices').inert=true;$('replay').hidden=true;
  $('round').textContent='Round '+game.game.round+' • Orders revealed';
@@ -137,11 +138,33 @@ function begin(){
 }
 function frame(now){
  requestAnimationFrame(frame);
- if(!dirty&&(paused||now-then<(engine.slow?85:33)))return;
+ if(paused&&!dirty){band.play(climate(clock,sky).rain);return}
+ if(!dirty&&(now-then<(engine.slow?85:33)))return;
  if(!paused)clock+=Math.min(100,now-then)/1000;
  then=now;dirty=false;
  const p=scene?(now-scene.start)/2200:0;
  if(p>=1)finish();
  engine.frame(game.game,clock,scene?.actions??[],p,view);
+ const weather=climate(clock,sky);air($('air'),clock,view,game.game,xy,weather);band.play(weather.rain);
 }
 new ResizeObserver(resize).observe(map);resize();begin();requestAnimationFrame(frame);
+import {air,climate,skies} from './air.js?v=35';
+import {ensemble} from './music.js?v=35';
+const band=ensemble(globalThis.AudioContext||globalThis.webkitAudioContext);
+let sky=0,audible=false;
+$('sky').onclick=()=>{
+ sky=(sky+1)%skies.length;
+ $('sky').textContent='Sky · '+skies[sky];dirty=true;
+};
+$('audio').onclick=async()=>{
+ const b=$('audio');b.disabled=true;
+ try{
+  await band.set(!audible);audible=!audible;
+  b.setAttribute('aria-pressed',String(audible));b.textContent='♫ Sound '+(audible?'on':'off');
+  dirty=true;
+ }catch{b.textContent='Audio unavailable'}
+ finally{b.disabled=false}
+};
+document.addEventListener?.('visibilitychange',()=>{
+ if(audible)band.set(!document.hidden).catch(()=>{$('audio').textContent='Retry sound'});
+});

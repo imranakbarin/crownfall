@@ -1,4 +1,4 @@
-import {build,animate,project} from './world.js';
+import {build,animate,project} from './world.js?v=35';
 export function renderer(canvas){
  const gl=canvas.getContext('webgl',{antialias:true,alpha:false});
  if(!gl)return software(canvas);
@@ -12,9 +12,11 @@ export function renderer(canvas){
  attribute vec3 xyz,rgb;
  uniform vec4 view;
  uniform vec2 pan;
+ uniform float windTime;
  varying vec3 color,world;
  void main(){
  float x=xyz.x*view.x-xyz.z*view.y;
+ if(rgb.r<.53*rgb.g && rgb.b<.84*rgb.g && rgb.b>.45*rgb.g) x+=.049*sin(windTime*2.+xyz.x+xyz.z)*sin(xyz.y*1.5);
  float z=xyz.x*view.y+xyz.z*view.x;
  gl_Position=vec4((x+pan.x)*view.z,(xyz.y*.74236-z*.67-pan.y)*view.w,-(z*.74236+xyz.y*.67)/100.,1.);
  color=rgb;world=xyz;
@@ -42,7 +44,7 @@ export function renderer(canvas){
  }`);
  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
- const loc=name=>gl.getUniformLocation(program,name),view=loc('view'),pan=loc('pan'),clock=loc('time');
+ const loc=name=>gl.getUniformLocation(program,name),view=loc('view'),pan=loc('pan'),wind=loc('windTime'),clock=loc('time');
  const attrs=['xyz','rgb'].map(n=>gl.getAttribLocation(program,n));
  const fixed=gl.createBuffer(),dynamic=gl.createBuffer();
  let count=0;
@@ -57,7 +59,7 @@ export function renderer(canvas){
  gl.bindBuffer(gl.ARRAY_BUFFER,fixed);gl.bufferData(gl.ARRAY_BUFFER,all,gl.STATIC_DRAW);count=all.length/6;
  },frame(g,t,actions,p,{a,s,x,y,w,h}){
  gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- gl.uniform4f(view,Math.cos(a),Math.sin(a),2*s/w,2*s/h);gl.uniform2f(pan,x,y);gl.uniform1f(clock,t);
+ gl.uniform4f(view,Math.cos(a),Math.sin(a),2*s/w,2*s/h);gl.uniform2f(pan,x,y);gl.uniform1f(clock,t);gl.uniform1f(wind,t);
  draw(fixed,count);
  const d=animate(g,t,actions,p);
  gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW);draw(dynamic,d.length/6);

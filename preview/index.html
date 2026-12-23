@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crownfall 3.0 · Dawn at Kingsbridge</title><link rel="stylesheet" href="island.css"></head>
-<body><header><div class="brand">♛ Crownfall <small>3.0</small></div><div id="score"></div><nav><button id="rules">How to play</button><button id="new">New game</button></nav></header>
-<main><section id="map" aria-label="Kingsbridge island"><canvas id="scene"></canvas><div id="pins"></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crownfall 3.5 · Dawn at Kingsbridge</title><link rel="stylesheet" href="island.css?v=35"></head>
+<body><header><div class="brand">♛ Crownfall <small>3.5</small></div><div id="score"></div><nav><button id="rules">How to play</button><button id="new">New game</button></nav></header>
+<main><section id="map" aria-label="Kingsbridge island"><canvas id="scene"></canvas><canvas id="air" aria-hidden="true"></canvas><div id="pins"></div>
 <div id="round"></div><div id="camera"><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="center">Reset view</button></div>
 <button id="skip" hidden>Skip march</button></section>
 <aside><div class="line"><small>Dawn at Kingsbridge</small><b id="gold"></b></div>
 <h1 id="name"></h1><p id="reason"></p><div id="choices"></div>
 <div id="order"><div id="bid"></div><button id="confirm"></button><div class="line"><button id="advice">Suggest move</button><button id="hold">Hold position</button></div></div>
 <p id="market"></p><section id="news" aria-live="polite"></section><button id="replay" hidden>Replay last round</button>
-<footer><button id="pause">Pause motion</button><a href="classic.html">2.1 board</a></footer></aside></main>
+<footer><button id="audio" aria-pressed="false">♫ Sound off</button><button id="sky" title="Cycle weather">Sky · Auto</button><button id="pause">Pause motion</button><a href="classic.html">2.1 board</a></footer></aside></main>
 <dialog id="dialog"><form method="dialog"><h2 id="heading"></h2><div id="help"></div><div id="setup"><label>Opponent<select id="opponent"><option value="guardian">Guardian</option><option value="conqueror">Conqueror</option><option value="strategist">Strategist</option></select></label><label>Economy<select id="economy"><option value="classic">Classic</option><option value="trade">Trade</option></select></label><p>Trade sells one grain, one timber and one stone for 2 gold per set. Both kingdoms collect goods from connected land. Starting over or refreshing clears your progress.</p></div>
 <div class="line"><button value="cancel">Close</button><button id="start" value="start">Start game</button></div></form></dialog>
-<script type="module" src="island.js"></script></body></html>
+<script type="module" src="island.js?v=35"></script></body></html>

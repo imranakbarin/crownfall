@@ -16,6 +16,7 @@ test('island resolves seven rounds, restarts in trade mode, and can skip and rep
  Object.assign(globalThis,{document:{getElementById:get,createElement:()=>new E()},matchMedia:()=>({matches:false}),devicePixelRatio:1,ResizeObserver:class{observe(){}},requestAnimationFrame(){}});
  await import('./island.js');
  assert.equal(get('name').textContent,'Claim Forest');
+ get('sky').click();assert.equal(get('sky').textContent,'Sky · Sunrise');
  for(let i=0;i<7;i++){
   get('confirm').click();get('skip').click();
   const value=get('gold').textContent;get('replay').click();get('skip').click();assert.equal(get('gold').textContent,value);
