@@ -1,0 +1,2522 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Crownfall X · Kingdoms in Command</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061e21;color:#fff3ce;font:15px system-ui}header,nav,footer,#stock,#crew{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header,footer,aside{padding:14px 20px}header,footer{background:linear-gradient(115deg,#123838,#071f25);border-block:1px solid #a58245}h1,h2{font:normal 26px Georgia;color:#ffdc92;margin:0}small{display:block;color:#c7dccc;margin-top:4px;font-size:12px}button{font:600 14px system-ui;background:#15383a;color:inherit;border:1px solid #53736b;border-radius:9px;padding:9px;cursor:pointer}button:hover,button:focus-visible,.active{background:#21675f;border-color:#ffe0a0}button:disabled{opacity:.6;cursor:default}#stock span{padding:6px 10px;color:#ffdc92}main{display:grid;grid-template-columns:1fr 310px}#land{position:relative;overflow:hidden;height:calc(100dvh - 172px);min-height:490px;background:#20889b}canvas,#realm{width:100%;height:100%;display:block}#mapButtons button{position:absolute;transform:translate(-50%,-50%);background:#082329eb;border-color:#cca866;box-shadow:0 3px 9px #0005;padding:6px 10px}#mapButtons button:hover{background:#18655b}aside{background:#0d292c}p{line-height:1.5;margin:10px 0}aside button{width:100%;margin-top:8px}#crew{flex:1}#crew button{flex:1;min-width:88px}#hint{color:#9bf2ce;min-height:44px}#realm{position:absolute;inset:0;background:radial-gradient(#43868a,#0e424c);display:grid;place-items:center}#realm[hidden],#intro[hidden]{display:none}svg{width:100%;height:100%;max-height:80vh}g{cursor:pointer}g:hover polygon,g:focus polygon{stroke:white;stroke-width:4}text{pointer-events:none;fill:#fff6d9;font:bold 14px system-ui}#intro{position:fixed;inset:0;z-index:5;background:#061e21 url(assets/title.webp) center/cover;display:flex;align-items:end;justify-content:center}article{background:#082729f7;padding:24px;max-width:470px;margin:18px;border:1px solid #d2ab62;border-radius:16px}article button,.gold{background:#ffdc92;color:#132d30}#intro button:hover,.gold:hover{background:white}#note{font-size:13px;color:#ffd58c}#tips{color:#b6ccc3;font-size:13px}#goal{border-left:2px solid #f2c879;padding-left:12px}
+@media(max-width:820px){main{display:block}#land{height:49vh;min-height:370px}header,footer,aside{padding:9px}#stock{order:3;width:100%;gap:1px}#stock span{padding:3px;font-size:13px}h1{font-size:19px}#mapButtons button{font-size:11px;padding:5px 4px}footer{position:sticky;bottom:0}#crew button{font-size:12px;min-width:56px;padding:4px}#crew small{font-size:10px}#crew{gap:3px}footer>div:first-child{display:none}aside button{padding:8px}#hint{min-height:0}nav button{font-size:12px;padding:7px}}
+#lens{position:absolute;top:8px;right:8px;display:flex;gap:5px}#lens button{font-size:18px;padding:5px 12px}#warning{color:#ffba82}#mapButtons button:disabled{opacity:1}#land{background:#197e90}#realm{display:none}#companies:not([hidden]){display:flex;gap:6px}#companies button{padding:6px}#mapButtons button{border-radius:15px;font-size:12px;padding:5px 12px;color:#fff4cf}#mapButtons small{font-size:11px}#title{font-size:31px;margin:5px 0}#era{color:#ebc584;letter-spacing:.08em}#hint{border-radius:7px;padding:10px;background:#193f3a;font-size:14px}#goal{font-family:Georgia;font-size:18px}#stock span{background:#091f21;border-radius:16px}#crew button{border-bottom:3px solid #926639}#crew button.active{border-color:#f6c77d}#view{cursor:crosshair}aside{box-shadow:inset 5px 0 22px #001f24;max-height:calc(100dvh - 172px);overflow:auto}#land{min-height:450px}#lens button{min-width:39px}#intel{color:#f7c585}@media(max-width:820px){aside{max-height:none}#land{min-height:370px}#mapButtons button{padding:4px 5px;font-size:10px}#mapButtons small{font-size:9px}#goal{font-size:16px}#crew button{padding:5px 2px}#stock span{font-size:11px}}#portrait{width:100%;height:auto;border-radius:10px 10px 0 0}#focus{overflow:hidden;border-radius:10px;border:1px solid #ac8847;background:#132023}#caption{padding:5px 9px 8px;color:#ffe4a4;text-align:center}#drill{font-size:12px;padding:6px}#companies{margin-bottom:6px}@media(max-width:820px){#focus{max-width:265px;margin:auto}}#theatre:not([hidden]){position:fixed;inset:0;display:grid;place-items:center;background:#011417e8;z-index:9;overflow:auto}#theatre>div{width:min(96vw,1160px,145vh);border:1px solid #b39054;border-radius:14px;background:#092529;padding:14px}#theatre h2{padding:0 0 12px}#battle{width:100%;height:auto}#bar{background:#efc774;height:3px}#theatre p{font-size:13px;color:#c3d7cd}#theatre nav{justify-content:center}#back{background:#e7c577;color:#102727}#theatre>div{width:min(96vw,1020px,119vh)}#theatre h2{font-size:21px;padding:0 0 6px}#theatre #battle{max-height:44vh;object-fit:contain;background:#102629}#tactics{font-size:14px}#choice:not([hidden]){display:flex;align-items:end;justify-content:center;gap:12px;flex-wrap:wrap}#tactics button{font-size:13px;padding:8px}#tactics button[aria-pressed=true]{background:#13695d;border-color:#ffe1a2}#choice small{margin:0 0 4px}#strength{color:#ffda8b;text-align:center;padding:6px}#scouts{margin:4px 0 10px;color:white;text-align:center}#report{font-size:12px;margin:8px auto;color:#d6e6df;max-width:840px;text-align:center}#commit{background:#f1ca7f;color:#142936}#theatre nav button{padding:6px 10px}#theatre [hidden]{display:none!important}@media(max-width:690px){#theatre>div{width:98vw;padding:8px}#theatre #battle{height:auto}#choice:not([hidden]){gap:5px}#tactics button{font-size:12px}#theatre nav button{font-size:12px}} #war [hidden],#intro [hidden]{display:none!important}
+#intro{justify-content:flex-start;align-items:center;overflow:auto;padding:4vw;box-shadow:inset 30vw 0 24vw #031e23a6}
+#intro article{margin:auto 0;background:linear-gradient(140deg,#092e32fc,#081e23f2);border-radius:8px;box-shadow:0 24px 110px #0007;padding:clamp(20px,3vw,44px);width:min(440px,100%)}
+#intro h1{font-size:clamp(30px,4vw,51px);line-height:1.03;margin:16px 0;color:#ffe1a2}#intro article small:first-child{letter-spacing:.25em;color:#83dacb}
+#intro label,#intro small{font-size:12px;color:#cee2d8}#intro button,#difficulty5{width:100%;margin:6px 0;padding:12px}#difficulty5,#begin{background:#103637;color:#e4f3dc;border:1px solid #56796e}#intro #begin:hover{background:#224c4d}#continue5{background:#70e0c4}#menuNote{margin-top:12px}
+#war:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;background:#091e22;color:#fcf2d8;z-index:20}
+#warTop,#modes5,#stock5,#lens46,#tabs5,#trooplist,.grid5{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#warTop{justify-content:space-between;padding:11px 17px;background:linear-gradient(#12383a,#0b2429);border-bottom:1px solid #ac8951}
+#warTop h2{font-size:24px}#warTop em{font-style:normal;color:#8bd8bb}
+#stock5{font-variant-numeric:tabular-nums;gap:15px}#stock5 b{font-size:16px;color:#ffe6a7}#stock5 span{color:#b1d4cd;font-size:12px}
+#war button{padding:8px 10px;font-size:13px;background:#143539;border-color:#355b59;border-radius:7px;min-height:34px}
+#war button:hover,#war button[aria-pressed=true]{color:#fff0c2;background:#235551;border-color:#d6ac5f}
+#war #rise5,#war #autoplace,#war #wpause{color:#112d2e;background:#ffdb8a}
+#board5{display:grid;grid-template-columns:minmax(0,1fr) 338px;min-height:0;flex:1}
+#arena{position:relative;min-width:0;min-height:0;overflow:hidden}
+#field{position:absolute;inset:0;cursor:crosshair;touch-action:none}
+#mini{position:absolute;bottom:15px;left:15px;width:clamp(130px,17vw,217px);height:auto;border:2px solid #dcb96e;border-radius:9px;cursor:pointer;box-shadow:0 3px 18px #091b2466}
+#lens46{position:absolute;bottom:15px;right:15px}
+#orders{overflow:auto;background:linear-gradient(155deg,#123235,#081d23 80%);border-left:1px solid #826738;padding:14px;scrollbar-width:thin;scrollbar-color:#427370 #0b2023}
+#orders h3{font:21px Georgia;color:#f6d797;margin:18px 0 9px}#orders p,#orders li,#routes5,#queue5{font-size:13px;line-height:1.5;color:#d8e9da}#orders ol{padding-left:21px}#orders li{padding-bottom:9px}
+#tabs5{gap:3px;position:sticky;top:-14px;padding:9px 0;background:#102f32;z-index:2}
+#tabs5 button{flex:1;padding:7px 3px}#feed5{padding:11px 10px;background:#082326;border-left:3px solid #75d9be;line-height:1.35;font-size:13px}#feed5 small{color:#9dcbbd}
+#orders .grid5 button{flex:1 0 45%;text-align:left;min-height:57px}#orders button small{font-size:11px;color:#b8d8ca;font-weight:400}
+#orders #rise5 small{color:#284748}#orders #rise5,#recruit5,#repair5,#p1>button{width:100%;margin:6px 0 0}
+#place5{margin-top:8px}#labor5 label{display:flex;justify-content:space-between;align-items:center;font-size:13px;border-bottom:1px solid #234446;padding:3px}
+#labor5 select{background:#14383a;color:#d8fff4;font-size:12px;padding:5px;margin:0;width:123px;min-height:30px}
+#orders #trade5 button,#opponents5 button{display:block;width:100%;text-align:left;margin-top:6px}
+#task5,#threat5,#finish{position:absolute;background:#072327ed;border:1px solid #977d47;padding:11px 15px;border-radius:9px;box-shadow:0 5px 22px #071e2155}
+#task5{top:14px;left:14px;font-size:13px;pointer-events:none;max-width:min(92%,450px)}
+#age5{color:#ffda87;letter-spacing:.1em;font-size:11px}#goal5{margin-top:3px}#threat5{bottom:65px;right:10px;color:#ffb99c;pointer-events:none}#finish{left:50%;top:35%;transform:translateX(-50%);width:min(90%,410px);padding:26px}
+#saveStatus{margin-top:12px;color:#a3b9ae}
+@media(max-width:900px){#board5{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) min(40dvh,340px)}#warTop{padding:5px 8px;gap:4px}#warTop h2{font-size:17px}#warTop button,#lens46 button{padding:6px;font-size:11px;min-height:30px}#stock5{order:3;width:100%;gap:6px;justify-content:space-between}#stock5 b{font-size:13px}#stock5 span{font-size:11px}#orders{padding:0 10px 15px}#tabs5{top:0;padding:5px 0}#task5{left:6px;top:6px;font-size:11px;padding:6px}#mini{width:99px;bottom:6px;left:6px}#lens46{bottom:6px;right:6px;gap:3px}#orders h3{margin:9px 0}#feed5{padding:5px}#threat5{bottom:42px;font-size:11px}#orders .grid5 button{min-height:46px}#finish{top:18%;padding:12px}}
+#tech5 button,#hold5{width:100%;margin-top:6px;text-align:left}#orders button:disabled{opacity:.7}#war #hold5{color:#ffd99e}#intro article{max-height:94vh;overflow:auto}
+#selection7{margin:8px 0 4px;padding:9px 10px;background:linear-gradient(110deg,#274147,#102b31);border:1px solid #8e8055;border-radius:7px;color:#fff0c7;font-size:13px}
+#lanes7{display:grid;gap:5px}#lanes7 button{width:100%;text-align:left}#war #navy7{font-variant-numeric:tabular-nums}
+#warTop{background:linear-gradient(160deg,#122d31,#172321);border-bottom:2px solid #a98d54}#warTop h2{letter-spacing:.04em;font-family:Georgia,serif}
+#orders{background:linear-gradient(135deg,#172c31,#0a1b20 70%)}#orders h3{letter-spacing:.02em}#orders button:hover{border-color:#e2be77}#mini{aspect-ratio:256/212;height:auto}
+#intro article{background:linear-gradient(150deg,#102e32f5,#081e23f7);border:1px solid #a48c57}
+#roomPanel9{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#05151bdc;padding:18px;overflow:auto}#roomPanel9[hidden]{display:none}
+#roomPanel9 article{width:min(480px,100%);padding:25px;border:1px solid #b49962;border-radius:12px;background:linear-gradient(145deg,#183d40,#0b2026);box-shadow:0 18px 65px #0009;color:#e9d9b8}#roomPanel9 h2{font:30px Georgia;color:#f3d99e;margin:0}
+#roomPanel9 p{font-size:13px;line-height:1.5}#roomPanel9 label{font-size:12px;color:#d9c79b}#roomPanel9 input{width:100%;background:#0c2227;color:#ffedbf;border:1px solid #86784f;padding:12px;border-radius:5px;font:16px monospace;letter-spacing:.06em;margin:5px 0 12px}#roomPanel9 button{padding:11px;border:1px solid #a98d54;border-radius:5px;background:#cbb27d;color:#17292b;font-weight:700}
+.roomHead9,.roomActions9{display:flex;align-items:center;justify-content:space-between;gap:8px}.roomActions9 button{flex:1}.roomNote9{color:#b9c9bd}#roomStatus9{padding:10px;background:#102829;border-left:3px solid #e4bf78}
+#netBadge9{position:absolute;top:12px;right:12px;z-index:4;padding:7px 12px;border:1px solid #bba46c;background:#0a2829d9;color:#ffe7a5;font-size:12px;border-radius:6px;pointer-events:none}#dragBox9{position:absolute;border:1px solid #e9d899;background:#9ae3ba32;pointer-events:none;z-index:6}
+#pacts9{display:grid;gap:5px}#pacts9 button{text-align:left}#selectHint9{margin:4px 0;color:#b8c9bb}#war.guest9 #p0,#war.guest9 #p2,#war.guest9 #p4{opacity:.65}#war.guest9 #t0,#war.guest9 #t2,#war.guest9 #t4{opacity:.75}
+#stock5{gap:7px;align-items:stretch}#stock5 span{background:#132c2c;border:1px solid #536453;padding:5px 10px;border-radius:6px;min-width:74px;display:flex;align-items:center;justify-content:space-between;gap:7px}#stock5 span b{color:#ffe1a3;font-size:16px}#stock5 span:before{font-size:15px;color:#ddb875}#stock5 span:nth-child(1):before{content:"◆";color:#b79b66}#stock5 span:nth-child(2):before{content:"✿";color:#b9cf76}#stock5 span:nth-child(3):before{content:"⬟";color:#abc3c8}#stock5 span:nth-child(4):before{content:"●";color:#e7c568}#stock5 span:nth-child(5):before{content:"⚑";color:#8cd5c4}
+#tabs5{background:#122a2e;border-bottom:1px solid #826a40;padding:8px 0 10px}#war #tabs5 button{border-radius:4px;min-height:37px}#war #tabs5 button[aria-pressed=true]{background:#d2b676;color:#122c2d;border-color:#f0d99e;font-weight:700}#orders h3{font-size:19px;padding-bottom:6px;border-bottom:1px solid #625e46}#task5{background:linear-gradient(125deg,#102e31f1,#071d22ee);border-top:2px solid #e0bd78}#feed5{border:1px solid #44645e;border-left:3px solid #85d9b8;border-radius:5px}#war #roomButton9{border-color:#c9ab6c;background:#374c3d;color:#ffdf9d}
+@media(max-width:900px){#stock5 span{min-width:55px;padding:3px 6px;font-size:10px}#stock5 span b{font-size:13px}#stock5 span:before{display:none}}
+@media(max-width:650px){#netBadge9{top:auto;bottom:64px;right:6px;font-size:10px}#roomPanel9 article{padding:17px}}
+#tabs5 button{flex:1 1 17%;min-width:0;font-size:12px;padding:9px 5px}#p4 select,#layout8{width:100%;background:#1c3c3d;border:1px solid #9a8756;color:#fff0c9;padding:9px;border-radius:5px;margin:5px 0 8px}#citySummary8{background:#142f34;border:1px solid #8d7a51;border-radius:6px;padding:12px;margin:6px 0 8px;color:#e8d7b3;line-height:1.55}#cityList8{display:grid;gap:5px}#cityList8 button{text-align:left;width:100%}#labor5 label{display:grid;grid-template-columns:minmax(76px,1fr) minmax(70px,1fr) minmax(74px,1fr);gap:4px;align-items:center}#labor5 select{min-width:0;width:100%;font-size:11px}#pop8{font-variant-numeric:tabular-nums}#p4 label{color:#dfcfaa;font-size:12px}
+#house6{width:100%;margin:5px 0 8px;padding:11px;background:#153b3c;color:#fff2cf;border:1px solid #8d8052;border-radius:6px}#intro .fogOption{display:flex;align-items:center;gap:7px;margin:5px 0 10px}
+#territory6,#charters6{display:grid;gap:5px}#territory6 button,#charters6 button{text-align:left;width:100%;white-space:normal}#domProgress6{width:100%;height:12px;accent-color:#e5bf6b}#formations6 button,#stances6 button{flex:1}#war #stanceInfo6{margin:5px 0 8px}#task5{max-width:min(380px,calc(100% - 24px));pointer-events:none}#task5 #coach5{pointer-events:auto;width:auto;padding:8px 12px;margin-top:7px;background:#d9bc7c;color:#1e2119;font-weight:700;border:0;border-radius:5px;box-shadow:0 2px 10px #0005}#task5 #coach5:disabled{opacity:.65}#why5{font-size:.8rem;color:#dddfce;line-height:1.35;margin-top:5px}#history5{font-size:12px;line-height:1.5;padding-left:20px;color:#dfd6bb}#history5 time{color:#d6b37b;font-size:11px}#war .saveActions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:650px){#task5{max-width:calc(100% - 24px);font-size:11px;padding:8px 10px}#why5{display:none}#task5 #coach5{padding:6px 9px;font-size:12px}#menuImport5{font-size:13px}}
+#briefPanel10{position:fixed;inset:0;z-index:35;display:grid;place-items:center;padding:16px;background:#04181bdc;overflow:auto}#briefPanel10[hidden]{display:none}#briefPanel10 article{width:min(650px,100%);padding:22px;max-height:92dvh;overflow:auto;background:linear-gradient(145deg,#203b3a,#091f25);border:1px solid #b49962;border-radius:12px;box-shadow:0 12px 60px #0008}#briefPanel10 h2{font:28px Georgia;margin:0;color:#f4dca5}#briefPanel10 h3{font:20px Georgia;color:#f4dca5;margin:18px 0 8px}#briefPanel10 p{color:#d4e5d9;font-size:13px;line-height:1.5}#briefSteps10,#paths10{display:grid;gap:7px}.step10{display:flex;gap:10px;align-items:center;background:#0d2e32;border:1px solid #41625b;padding:9px 12px;border-radius:7px}.step10 b{color:#ffe1a3}.step10 small{display:block;color:#c0d6ca;font-size:12px;line-height:1.4}.step10 .sig10{width:26px;flex:none;text-align:center;font-weight:bold;color:#e8ce8e}.step10.done10 .sig10{color:#85e2b3}.step10.active10{border-color:#edc67e;background:#31453b}.path10{border-left:3px solid #d5b776;padding:8px 12px;background:#102c32}.path10 b{color:#f8dc9f}.path10 small{display:block;color:#cadbd1;font-size:12px}#briefDone10{width:100%;margin-top:12px;background:#e8cb8a;color:#14292c}.brief10{padding:10px 12px;background:#173b3b;border:1px solid #62766a;border-radius:7px}.brief10 p{margin:5px 0;color:#d2e4d9;font-size:12px}#intro .brief10 button{padding:7px;margin:4px 0 0}#missionProgress10{display:flex;gap:4px;margin:7px 0 5px}#missionProgress10 span{height:4px;flex:1;background:#39524e;border-radius:3px}#missionProgress10 span.done10{background:#7cdbac}#missionProgress10 span.active10{background:#edc579}#netStages10{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#netStages10 span{font-size:11px;text-align:center;padding:7px 3px;border:1px solid #47615c;border-radius:5px;color:#b3c6be}#netStages10 .done10{color:#a4eed0;border-color:#72bba1}#netStages10 .active10{color:#ffdd9d;border-color:#dfb96b}#netDetail10{min-height:2.4em;color:#d8e6d9}#transport10{width:100%;padding:9px;background:#102d32;color:#ffe5b1;border:1px solid #86784f;border-radius:5px;margin:5px 0 12px}#roomLive9 button{margin:3px}#war #objectives10{border-color:#ae945c;color:#ffe1a3}@media(max-width:650px){#briefPanel10 article{padding:15px}#briefPanel10 h2{font-size:23px}#war #objectives10{font-size:10px}#missionProgress10{margin:3px 0}} 
+</style>
+<section id=war hidden>
+<div id=warTop><h2>♛ Crownfall <em>X</em></h2><div id=stock5></div><div id=modes5><button id=pace5>1×</button><button id=wpause>Pause</button><button id=save5>Save</button><button id=roomButton9>Co-op</button><button id=objectives10>Objectives</button><button id=wexit>Menu</button></div></div>
+<div id=board5>
+<div id=arena><div id=dragBox9 hidden></div><canvas id=field aria-label="Campaign map. Tap a troop and then its destination. Drag to explore."></canvas>
+<div id=netBadge9 hidden></div><div id=task5><strong id=age5></strong><div id=missionProgress10></div><div id=goal5></div><div id=why5></div><button id=coach5>Start</button></div>
+<div id=threat5 hidden></div>
+<canvas id=mini width=256 height=212 aria-label="Minimap"></canvas>
+<div id=lens46><button id=wout aria-label="Zoom out">−</button><button id=win aria-label="Zoom in">+</button><button id=whome>Home</button><button id=wfit>Atlas</button><button id=seaView7>Sea</button></div>
+<div id=finish hidden><h2 id=result></h2><p id=summary5></p><button id=reset>Return to menu</button></div></div>
+<div id=orders>
+<div id=tabs5><button id=t0>Village</button><button id=t1>Army</button><button id=t2>Trade</button><button id=t3>Realm</button><button id=t4>Cities</button></div>
+<div id=selection7 hidden></div><div id=feed5><b id=event46 aria-live=polite></b><small id=stats46></small></div>
+<div id=p0>
+<h3>Construction</h3><div id=build5 class=grid5></div>
+<div id=place5 hidden><button id=autoplace>Auto place</button> <button id=cancel5>Cancel</button></div>
+<button id=rise5></button>
+<h3>Villagers</h3><p id=pop8></p><div id=labor5></div>
+<button id=recruit5>Invite villager · 24 food</button>
+<button id=repair5>Repair keep · 20 stone</button>
+</div>
+<div id=p1 hidden><h3>Command</h3><div id=trooplist></div><p id=selectHint9>Click a company to select it. Shift-click adds or removes it; Shift-drag selects a group. Drag normally to pan.</p><h3>Formation &amp; stance</h3>
+<div class=grid5 id=formations6><button id=form0>Column</button><button id=form1>Line</button><button id=form2>Wedge</button></div>
+<div class=grid5 id=stances6><button id=stance0>March</button><button id=stance1>Assault</button><button id=stance2>Guard</button></div><p id=stanceInfo6></p>
+<button id=rally5>Recall selected to Highkeep</button>
+<p>Choose a company or a group, then tap a destination or an enemy. Stationary troops attack nearby foes.</p>
+<h3>Training</h3><div id=queue5></div>
+<button id=r0>Infantry <small>12 food · 16 gold • counters riders</small></button>
+<button id=r1>Cavalry <small>20 food · 25 gold • hunts siege engines</small></button>
+<button id=r2>Catapult <small>22 timber · 10 stone · 34 gold • siege</small></button>
+<button id=r3>Archers <small>14 timber · 10 food · 18 gold • ranged support</small></button>
+<button id=upgrade>Forge 40</button>
+<h3>Fleet command</h3><p id=navy7></p><button id=launch7>Launch war galley <small>50 timber · 30 gold · Town + Market</small></button>
+<div class=grid5><button id=commandSea7>Command fleet</button><button id=recallSea7>Return to harbor</button></div>
+<p>Send galleys to sea lanes. Hold a marker for six seconds to earn maritime gold; enemy fleets can contest it.</p><div id=lanes7></div>
+<h3>Rival kingdoms</h3><div id=opponents5></div>
+</div>
+<div id=p2 hidden><h3>Caravan ledger</h3><p id=routes5></p><div id=trade5></div>
+<h3>Exchange</h3><p>Caravans earn gold and a village’s specialty resource. Enemy troops can blockade unguarded towns.</p><div id=swap5 class=grid5></div>
+<h3>Research &amp; diplomacy</h3><div id=pacts9></div><p id=pactInfo9>Negotiate a 60-second ceasefire with either rival for 70 gold after the opening truce. Each court accepts once.</p><div id=tech5></div><button id=hold5>Extend truce by 60s · 65 gold</button><h3>Trade victory</h3><p id=merchant5></p><button id=declare5>Claim trade victory</button></div>
+<div id=p4 hidden>
+<h3>City council</h3><label for=region8>Manage settlement</label><select id=region8></select>
+<div id=citySummary8></div><button id=cityView8>Locate settlement</button>
+<button id=cityUpgrade8>Develop settlement</button><button id=cityWall8>Fortify settlement</button>
+<button id=cityRecruit8>Recruit local villager</button><button id=cityRally8>Set army muster here</button>
+<h3>Found a new settlement</h3><p>Choose its specialty and place a charter on surveyed land near your realm. Villagers construct the outpost, then it becomes a new trade town.</p>
+<label for=spec8>Specialty</label><select id=spec8><option value=0>Timber</option><option value=1>Food</option><option value=2>Stone</option><option value=3>Gold</option></select>
+<button id=found8>Found settlement <small>65 timber · 45 food · 35 stone · 35 gold</small></button>
+<div id=placeCity8 hidden><p>Tap a valid site in the highlighted frontier, or choose a suggested plot.</p><button id=autoCity8>Suggest &amp; place</button><button id=cancelCity8>Cancel</button></div>
+<h3>Regional economy</h3><p id=cityStats8></p><div id=cityList8></div>
+</div>
+<div id=p3 hidden><h3 id=kingdom6>Royal house</h3><p id=houseInfo6></p>
+<h3>Maritime trade</h3><p id=seaLedger7></p><p>After reaching Town and completing the Market, open Sea. Launch a galley under Army, then command it toward a trade lane. Hold it for six seconds to earn gold every ten seconds.</p><h3>Royal charters</h3><div id=charters6></div>
+<h3>Territories</h3><p id=survey6></p><div id=territory6></div>
+<h3>Dominion victory</h3><p id=dominion6></p><progress id=domProgress6 max=45 value=0></progress>
+<h3>Campaign saves</h3><div class=saveActions><button id=export5>Export campaign</button><button id=import5>Import campaign</button></div><p>Export a save to continue on another device or after clearing browser data.</p><h3>Recent events</h3><ol id=history5></ol><h3>Your first minute</h3><ol><li>Choose Cottage, then Auto place. Five villagers start gathering on their own. A builder returns to work when finished.</li><li>Choose Cavalry under Army, then tap Millford east of Highkeep. Stay for four seconds to capture it. Drag or use the minimap to travel.</li><li>Build a market. Caravans begin automatically. Change worker assignments under Village when supplies run low.</li><li>Advance to Town. Build barracks for troops and a workshop for siege engines. Press Pause to plan and give orders.</li></ol>
+<h3>Win the crown</h3><p>Destroy Redwall and Vesper, earn a merchant victory, or hold seven original villages for 45 seconds in Kingdom age. Claim a trade victory under Trade when you are ready. Losing Highkeep ends your reign.</p>
+<p>Your opening truce keeps rivals away from Highkeep and the three closest villages. Outside your border, troops can fight immediately. Guard your routes with infantry and towers.</p>
+<p>Build near friendly towns. A tower belongs to its nearest town and stops firing when you lose it. Units heal near Highkeep. Catapults outrange castle arrows. Upgrading the forge adds two damage per hit.</p>
+<h3>Campaign controls</h3><p>Space pauses. H centers Highkeep. M opens the atlas. Use the mouse wheel or + and − to zoom. Saving is local to this file and browser. Opening the game in another location may start a fresh slot.</p>
+</div>
+<small id=saveStatus></small>
+</div></div></section>
+<header><h1>♛ Crownfall IV</h1><div id=stock></div><nav><button id=frontier2>Campaign</button><button id=watch>Practice battle</button><button id=toggle>Realm map</button><button id=pause>Pause</button></nav></header>
+<section hidden id=theatre role=dialog aria-label="Formation viewer"><div><h2 id=phase></h2><canvas width=1200 height=600 id=battle></canvas><div id=bar></div><div hidden id=tactics><div id=strength></div><div id=scouts aria-live=polite></div><div id=choice><div><small>INFANTRY</small><button id=foot0>Brace</button> <button id=foot1>Flank</button> <button id=foot2>Rush</button></div><div><small>ARCHERS</small><button id=bow0>Volley</button> <button id=bow1>Counterfire</button> <button id=bow2>Hold fire</button></div><button id=commit>Give orders</button></div><div id=report></div></div><p id=legend>Highkeep in teal · Redwall in red · Campaign paused</p><nav><button id=again>Replay</button><button id=freeze>Pause battle</button><button id=back>Return to game</button></nav></div></section><main><section id=land><canvas id=view></canvas><div id=mapButtons></div><div id=lens><button id=out aria-label="Zoom out">−</button><button id=in aria-label="Zoom in">+</button></div></section>
+<aside><small id=era></small><h2 id=title>Highkeep</h2><div id=warning role=status></div><button id=patrol hidden></button><p id=goal></p><p id=hint aria-live=polite></p><div id=companies hidden></div><small id=intel hidden></small><div id=acts></div><div id=focus><canvas width=600 height=236 id=portrait></canvas><small id=caption></small></div><button id=drill>Command a practice battle</button><button id=review hidden>Replay battle</button><p id=tips></p><p id=note></p></aside></main>
+<footer><div>Villagers<small>Choose a worker</small></div><div id=crew></div></footer>
+<section id=roomPanel9 hidden><article role=dialog aria-modal=true aria-labelledby=roomTitle9>
+<div class=roomHead9><h2 id=roomTitle9>Allied Crown</h2><button id=closeRoom9 aria-label="Close room panel">×</button></div>
+<p>Two friends, one kingdom. The host runs the simulation and economy; the guest commands shared army and fleet units. Room ends when the host leaves.</p>
+<p id=roomStatus9 role=status>Choose Create or Join.</p><div id=netStages10 aria-label="Connection stages"></div><p id=netDetail10 aria-live=polite></p>
+<div id=roomEntry9><label for=transport10>Connection</label><select id=transport10><option value=online>Online · another device</option><option value=local>Local test · two tabs in this browser</option></select><label for=roomCode9>Invitation code</label><input id=roomCode9 maxlength=16 autocomplete=off placeholder="16-character code"><div class=roomActions9><button id=createRoom9>Create room</button><button id=joinRoom9>Join room</button></div></div>
+<div id=roomLive9 hidden><label for=roomInvite9>Share this code</label><input id=roomInvite9 readonly><button id=copyRoom9>Copy code</button><button id=copyLink10>Copy join link</button><button id=leaveRoom9>End / leave room</button></div>
+<p class=roomNote9>Online uses PeerJS and WebRTC; some networks may prevent a direct connection. Keep the host tab visible. Local test works only in two tabs of this browser and is not online multiplayer. The host is trusted; no cloud save.</p>
+</article></section>
+<section id=briefPanel10 hidden><article role=dialog aria-modal=true aria-labelledby=briefTitle10><div class=roomHead9><h2 id=briefTitle10>Royal campaign</h2><button id=closeBrief10 aria-label="Close objectives">×</button></div><p id=briefLead10>Three ways to earn the crown. Begin with the guided settlement missions.</p><div id=briefSteps10></div><h3>Choose your victory</h3><div id=paths10></div><button id=briefDone10>Return to campaign</button></article></section>
+<div id=intro><article><small>CROWNFALL　 /　 X　 ·　 10.0</small><h1>Kingdoms<br>in Command</h1><p>Lead a small settlement into a thriving kingdom. Gather, expand, raise an army and choose how to win.</p><div class=brief10><strong>New to Crownfall?</strong><p>Start with Explorer. Your first mission teaches construction, capture and trade, one step at a time.</p><button id=how10 type=button>How to play</button></div>
+<button id=continue5 hidden>Continue</button><button id=menuImport5>Open saved campaign</button><button id=joinMenu9>Join a co-op room</button><input id=importFile5 type=file accept=".json,application/json" hidden>
+<label for=house6>Choose your royal house</label>
+<select id=house6><option value=0>Oakshield · richer harvests</option><option value=1>Silverroad · profitable caravans</option><option value=2>Stormbanner · combat and training</option></select>
+<label class=fogOption><input type=checkbox id=fog6 checked> Discover the world through exploration</label>
+<label for=layout8>Realm layout</label><select id=layout8><option value=classic>Highkeep frontier · balanced</option><option value=highland>Highland passes · northern expansion</option><option value=coastal>Coastal marches · southern expansion</option></select>
+<label for=difficulty5>Campaign pace</label>
+<select id=difficulty5><option value=relaxed>Explorer · 210 seconds of border peace</option><option value=normal>Standard · 105 seconds of border peace</option><option value=ruthless>Warlord · 25 seconds of border peace</option></select>
+<button id=frontier>Begin a new campaign →</button><button id=begin>Classic village &amp; tactics</button>
+<small id=menuNote>Campaign progress saves in this browser when available.</small></article></div>
+<script>const {sin,cos,PI,min,max,hypot,abs}=Math
+const posts=[[0,0],[5,8.6],[-5,8.6],[-10,0],[-5,-8.6],[5,-8.6],[10,0]]
+const atlas=new Image(),grass=new Image()
+atlas.src="assets/atlas.webp"
+grass.src="assets/grass.webp"
+function renderer(canvas){
+ let c=canvas.getContext('2d'),gold='#ffce6a',mint='#62ffda',red='#d04224'
+ function oval(x,y,w,h,col){
+  c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,0,0,PI*2);c.fill()
+ }
+ function line(x,y,u,v,w,col){
+  c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()
+ }
+ function glow(x,y,r,col){
+  const grad=c.createRadialGradient(x,y,0,x,y,r)
+  grad.addColorStop(0,col);grad.addColorStop(1,'rgba(255,213,111,0)')
+  oval(x,y,r,r,grad)
+ }
+ function sprite(i,x,y,w,p=1){
+  const a=atlas.width/3,b=atlas.height/3
+  const offset=i===5?.14:i===4||i===3?.1:i===1||i===2?.065:0
+  y+=offset*w
+  const sy=i===8?-.075:i===6||i===7?-.045:0
+  const sh=1-offset-sy
+  c.save();c.translate(x,y-w*(offset+.08));c.scale(1,.26)
+  const contact=c.createRadialGradient(0,0,0,0,0,w*.59)
+  contact.addColorStop(0,'#241609bf');contact.addColorStop(1,'#30221100')
+  oval(0,0,w*.59,w*.59,contact);c.restore()
+  
+  if(!atlas.width)return
+  c.drawImage(atlas,i%3*a+1,Math.floor(i/3)*b+1+b*(sy+sh*(1-p)),a-2,b*p*sh-2,x-w/2,y-w*(offset+sh*p),w,w*p*sh)
+ }
+ function poly(fill,...v){
+  c.fillStyle=fill;c.beginPath();c.moveTo(v[0],v[1])
+  for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1])
+  c.closePath();c.fill()
+ }
+ function shade(x,w,...colors){
+  const g=c.createLinearGradient(x,0,x+w,0)
+  colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));return g
+ }
+ function knight(x,y,t,team,dir,walk,attack,kind,aim=0){
+  c.save();c.translate(x,y);c.scale(dir,1)
+  const metal=shade(-13,26,'#172635','#5f7988','#d3dedb','#6e8394','#384459','#142433')
+  const tunic=shade(-15,30,'#151d27',team,team,'#14212c'),brass='#dfb660'
+  const stride=walk?sin(11*t):0, lunge=attack<0?0:max(0,1-abs(attack-.5)*5)
+  oval(6,0,26,5,'#26180964');oval(0,-1,16,3,'#20120888')
+  for(let j of [1,-1]){
+   const f=j*(walk?stride*13:9+lunge*4),lift=walk?max(0,j*cos(11*t))*8:0
+   const k=f*.54+5+lift*.53
+   line(j*4,-37,k,-19-lift,10,'#27303a')
+   line(k,-19-lift,f,-5-lift,8,'#2b1c19')
+   line(k,-18-lift,f,-8-lift,6,'#718594')
+   line(k-1,-18-lift,f-1,-9-lift,1.5,'#c1d2ce')
+   oval(k,-19-lift,5,4,metal)
+   line(f-1,-4-lift,f+6,-3-lift,6,'#2a1e1a')
+  }
+  c.translate(lunge*6,abs(stride)*2+sin(3*t)*.6+lunge*2)
+  poly(tunic,-10,-62,-16,-44,-24-stride*4,-17,-13,-22,-4,-18,5,-56)
+  line(-11,-59,-22-stride*4,-20,1.3,brass)
+  poly(tunic,-10,-49,10,-49,15,-27,2,-22,-13,-28)
+  for(let i=0;i<3;i++)line(-10,-36+i*4,10,-36+i*4,1.5,'#17252d')
+  poly(metal,-13,-61,-5,-65,10,-62,14,-56,9,-41,0,-38,-10,-42)
+  line(3,-58,5,-43,1.2,'#ebedd7')
+  line(-11,-42,10,-41,5,'#46251a');oval(4,-41,3,2.7,brass)
+  const archer=kind===2,banner=kind===3
+  oval(1,-68,9,10,'#2d2322')
+  oval(5,-69,6,7,'#c88a61')
+  if(!archer){
+   oval(0,-76,11,9,metal)
+   poly(metal,-10,-76,11,-76,12,-66,7,-61,-9,-65)
+   line(-10,-75,11,-75,1.8,brass)
+   line(1,-72,11,-72,2.8,'#10161a')
+   for(let i=0;i<3;i++)line(4+i*2.5,-68,4+i*2.5,-65,.95,'#172129')
+   poly(team,3,-84,-2,-91,-10,-92,-17,-87,-20,-81,-12,-85,-4,-85)
+   line(-2,-84,3,-84,1.6,brass)
+  }else{
+   poly(tunic,-10,-63,-13,-74,-8,-82,3,-84,14,-76,3,-76,-2,-69,0,-61)
+   line(7,-70,10,-70,1.6,'#37231d')
+  }
+  const X=archer?24:banner?15:13+lunge*14,Y=archer?-55:banner?-47:-48-lunge*4
+  function arm(x1,y1,x2,y2){
+   line(-6,-57,x1,y1,9,'#263541');line(x1,y1,x2,y2,8,'#526373')
+   line(x1,y1-2,x2,y2-2,2,'#a7b6ba');oval(x2,y2,4.3,4.7,'#493228')
+  }
+  arm(7,-45,X,Y)
+  if(banner){
+   line(X,-7,X,-129,3,'#44291b');oval(X,-130,3,4,brass)
+   const tip=-35+sin(5*t)*4
+   poly(tunic,X,-125,tip,-119,tip+13,-108,tip,-95,X,-101)
+   line(X,-125,tip,-119,2,brass);poly(brass,-15,-115,-8,-110,-1,-116,-4,-106,-12,-105)
+  }else if(archer){
+   const pull=aim*20
+   c.beginPath();c.moveTo(X-6,Y-29);c.quadraticCurveTo(X+20,Y,X-6,Y+29)
+   c.strokeStyle='#693413';c.lineWidth=3;c.stroke()
+   line(X-6,Y-29,X-7-pull,Y,1,'#fff3d0');line(X-6,Y+29,X-7-pull,Y,1,'#fff3d0')
+   arm(-9,-51,X-7-pull,Y)
+   if(aim>0)line(X-8-pull,Y,X+24-pull,Y,1.8,'#4c3019')
+  }else{
+   c.save();c.translate(X,Y);c.rotate(.24+1.39*lunge+.08*stride)
+   line(0,7,0,-9,4,'#41291b');line(-7,-7,7,-7,3,brass)
+   poly('#e5f3f7',-3,-8,-2,-37,0,-46,3,-37,3,-8)
+   poly('#627c92',0,-8,0,-46,3,-37,3,-8);c.restore()
+  }
+  oval(-7,-58,9,7,metal);line(-14,-55,-1,-55,1.7,brass)
+  if(!archer){
+   c.translate(kind===0?2:-8,-44)
+   poly('#342318',-13,-15,13,-15,12,6,0,21,-12,6)
+   poly(brass,-12,-14,12,-14,11,5,0,19,-11,5)
+   poly(tunic,-10,-12,10,-12,9,4,0,16,-9,4)
+   poly(brass,-7,-6,-3,-3,0,-8,3,-3,7,-6,4,2,-4,2)
+   line(-4,5,4,5,1.3,brass)
+  }
+  c.restore()
+ }
+ function formation(x,y,t,won,scale){
+  c.save();c.translate(x,y);c.scale(scale,scale);c.lineCap='round'
+  const clamp=v=>min(1,max(0,v)),ease=v=>clamp(v)**2*(3-2*clamp(v))
+  for(let row=0;row<4;row++){
+   const Y=68*row-91,delay=.11*row,age=t-delay
+   const approach=1-ease(age/2.45),cycle=(age+10)%1.25/1.25
+   for(let j of [-1,1]){
+    const loss=(j>0)===won
+    const retreat=loss?ease((age-6.8)/2.15):0
+    const close=age>2.35&&age<6.95
+    const base=40+approach*136+retreat*285-(loss?0:ease((age-7.15)/1.8)*80)
+    const strike=close?(cycle+(j===1?.5:0))%1:-1
+    for(let k=2;k>=0;k--){
+     const a=(age-1.35-row*.12)/1.28,b=a-Math.floor(a)
+     const fire=k===2&&a>0&&a<3
+     const X=j*(base+77*k+row*1.2+4*sin(row*5+k))
+     const moving=approach>.01&&age>0||age>6.85&&age<9
+     knight(X,Y,t+.07*k+row*.23,j<0?'#007f88':'#c33622',retreat>.08?j:-j,moving,k===0?strike:-1,k===1&&row===0?3:k,fire&&b<.5?2*b:0)
+     if(fire&&b>=.5){
+      const q=(b-.5)*2
+      const ax=X*(1-q)-j*78*q,ay=Y-54-240*q*(1-q)
+      const dx=-j*27,dy=16*(q*2-1)
+      line(ax-dx,ay-dy,ax,ay,2,'#392218');oval(ax,ay,2.8,2,'#eee5ba')
+     }
+     if(moving)for(let d=0;d<3;d++){
+      const v=(t*1.6+d/3)%1
+      oval(X+j*v*27,Y-10*v,4+v*8,2+v*5,'rgba(244,213,155,'+.32*(1-v)+')')
+     }
+    }
+   }
+   const spark=(cycle*2+.03)%1
+   if(age>2.45&&age<6.95&&spark<.44)for(let i=0;i<8;i++){
+    const dx=cos(i*2.4)*spark*84,dy=sin(i*2.4)*spark*76
+    line(dx*.4,Y-47+dy*.4,dx,Y-47+dy,2.7,'#ffdf68')
+   }
+  }
+  c.restore()
+ }
+ function skirmish(e,t,outcome){
+  const saved=c;c=$('battle').getContext('2d')
+  c.setTransform(1,0,0,1,0,0);c.lineCap='round'
+  c.fillStyle='#203638';c.fillRect(0,0,1200,600)
+  if(grass.width)c.drawImage(grass,100,210,1080,540,0,0,1200,600)
+  c.fillStyle='#061c2755';c.fillRect(0,0,1200,600)
+  sprite(3,120,202,194);sprite(8,1080,202,194)
+  const ease=v=>{v=min(1,max(0,v));return v*v*(3-2*v)}
+  const toward=ease(t/1.28),away=ease((t-2.37)/.88),p=toward-away
+  const flank=e.i===1,brace=e.i===0,rush=e.i===2
+  const mid=600+(brace?-119:rush?115:0)*p
+  for(const j of [-1,1]){
+   const x=j<0?130:1070
+   for(let k=0;k<4;k++){
+    const y=272+80*k
+    const fires=j<0?e.a!==2:e.enemy===2
+    const u=(t-.1*k)/1.32
+    c.save();c.translate(x,y);c.scale(1.23,1.23)
+    knight(0,0,t,j<0?'#008b92':'#c93328',-j,false,-1,2,fires&&u<.45?max(0,u/.45):0)
+    c.restore()
+   }
+  }
+  for(let k=0;k<4;k++){
+   const edge=k===0||k===3,Y=272+80*k
+   const bend=flank&&edge?((k===0?-1:1)*65*p):0
+   const active=t>1.18&&t<2.43
+   const cycle=(t+k*.16)%1
+   for(const j of [-1,1]){
+    const loser=outcome!==null&&((j===1)===outcome)
+    const x=mid+j*(47+192*(1-p))+(j<0&&edge&&flank?252*p:0)+j*(loser?100:0)*away
+    const y=Y+(j<0?bend:0)
+    c.save();c.translate(x,y);c.scale(1.34,1.34)
+    const move=(j<0?!brace:e.enemy!==1)&&t>0&&!active&&t<3.2
+    const face=flank&&edge&&j<0&&p>.75?-1:loser&&away>.21?j:-j
+    const team=j<0?'#008b92':'#c93328'
+    knight(j*(j>0&&e.enemy===1?46:72),0,t+.1*k,team,face,move,-1,k===0?3:1)
+    knight(0,0,t+.1*k,team,face,move,active&&!(j>0&&e.enemy===1)?(cycle+(j>0?.5:0))%1:-1,0)
+    c.restore()
+   }
+   if(active&&(!edge||!flank)){
+    const q=(cycle*2)%1
+    if(q<.42)for(let m=0;m<7;m++)line(mid,Y-62,mid+cos(m*4)*q*80,Y-62+sin(m*4)*q*80,3,'#ffda70')
+   }
+   for(const j of [-1,1]){
+    if(j<0?e.a===2:e.enemy!==2)continue
+    const u=(t-k*.1-.58)/.94
+    if(u<0||u>1)continue
+    const x0=j<0?161:1039,x1=j<0&&e.a===1?1070:mid-j*52
+    const x=x0+(x1-x0)*u,y=Y-62-480*u*(1-u)
+    line(x+j*34,y-(2*u-1)*21,x,y,3,'#311e11');oval(x,y,4,3,'#fff1bc')
+   }
+  }
+  c= saved
+ }
+ function battleView(scene,t){
+  const original=c
+  c=$('battle').getContext('2d');c.setTransform(1,0,0,1,0,0)
+  c.fillStyle='#233c30';c.fillRect(0,0,1200,600)
+  if(grass.width)c.drawImage(grass,95,230,1080,540,0,0,1200,600)
+  c.fillStyle='#13261947';c.fillRect(0,0,1200,600)
+  for(const i of [-1,1])sprite(i<0?3:8,600+i*448,200,196)
+  formation(600,364,t,scene.won,1.27)
+  const v=c.createRadialGradient(600,300,180,600,300,680)
+  v.addColorStop(0,'#001b2300');v.addColorStop(1,'#00121b9a');c.fillStyle=v;c.fillRect(0,0,1200,600)
+  c=original
+  const phase=t<2?'Advance':t<3.85?'Arrow volley':t<6.95?'Shield clash':scene.won?'Redwall retreats':'Highkeep retreats'
+  $('phase').textContent=(scene.drill?'Training field':regions[scene.site][0]+' replay')+' · '+phase
+ }
+ function person(x,y,t,color,role,select,moving,face=1,job='',id=0,strike=-1){
+  if(role==='guard'){
+   c.save();c.translate(x,y);c.scale(.011,.011)
+   if(select){c.strokeStyle=mint;c.lineWidth=2;oval(0,0,26,8,'#73ffea55');c.stroke()}
+   knight(0,0,t,color,face,moving,strike,0);c.restore();return
+  }
+  c.save();c.translate(x,y);c.scale(.0104*face,.011)
+  const guard=role==='guard',load=role==='load',work=role==='work'
+  const phase=t*12,step=moving?sin(phase):0,bob=moving?abs(step)*2.1:.6*sin(t*3)
+  const skin=['#edb177','#bc764b','#f4bd86','#d18e51','#f6b985'][id],hair=['#803b1f','#39201e','#552a1d','#693411','#bc632c'][id]
+  const steel=shade(-12,25,'#334354','#c9e0ed','#6a8496','#233140')
+  const cloth=shade(-14,30,'#142933',color,color,'#18292a')
+  const beat=work?(t*1.25)%1:0,hit=work?max(0,1-abs(beat-.66)*4):0
+  const thrust=strike<0?0:max(0,1-abs(strike-.47)*4)
+  oval(5,0,24,6,'#28180762');oval(0,-1,15,3,'#24180589')
+  if(select){c.strokeStyle=mint;c.lineWidth=2;c.beginPath();c.ellipse(0,0,26,9,0,0,2*PI);c.stroke()}
+  for(const j of [-1,1]){
+   const lift=moving?max(0,j*cos(phase))*7:0
+   const foot=j*(moving?step*11:7)+thrust*j*5,knee=foot*.56+lift*.93
+   line(j*4,-26+bob,knee,-15-lift*.5,9,'#402e25')
+   line(knee,-15-lift*.5,foot,-4-lift,7,'#552e1b')
+   line(foot,-4-lift,foot+5,-3-lift,6,'#2c1e17')
+   line(knee,-13-lift*.5,knee+1,-12-lift*.5,7,'#925632')
+  }
+  c.translate(0,-24+bob);c.rotate((load?-.09:moving?.12:0)+.34*hit+.19*thrust);c.translate(0,24)
+  if(guard){
+   poly(color,-10,-52,-17,-33,-22-step*4,-13,-12,-18,0,-15,1,-48)
+   line(-12,-50,-20-step*4,-16,1.5,gold)
+  }
+  const swing=moving?step*10:0
+  const arm=(a,b,X,Y)=>{
+   line(a,-46,b,-34,10,guard?'#263746':'#e4c69a')
+   line(b,-34,X,Y,7,guard?'#718898':skin);oval(X,Y,4.6,5,guard?'#452819':skin)
+   oval(a,-46,7.5,6,guard?steel:'#fff1c7')
+   line(b,-34,b+1,-32,8,guard?'#d79c49':'#93613e')
+  }
+  arm(7,10+swing*.5,load?14:10+swing,load?-30:-24)
+  poly(cloth,-11,-50,5,-53,12,-43,9,-32,15,-20,-12,-21,-9,-32)
+  if(guard){
+   poly(steel,-11,-49,6,-51,11,-45,9,-32,-7,-32)
+   poly(gold,1,-46,4,-41,1,-36,-2,-41)
+  }else{
+   poly('#f4dfb7',-7,-51,7,-51,4,-40)
+   line(-8,-49,8,-32,4,'#804420')
+   poly('#c1884b',-6,-30,8,-30,11,-20,-7,-21)
+  }
+  line(-9,-31,10,-31,5,'#49291c');oval(4,-31,3,2.6,gold)
+  oval(0,-60,11,12,hair);oval(3,-59,9.4,10,skin)
+  oval(12,-57,2.4,2,skin);oval(7,-60,1.45,2,'#271e19')
+  line(5,-63,9,-63,1.5,hair);oval(-5,-58,2.4,3.4,skin)
+  if(guard){
+   oval(0,-65,12,10,steel)
+   line(-11,-63,12,-63,3,'#172332');line(-10,-65,12,-65,1.8,gold)
+   poly(steel,-11,-64,-3,-63,-3,-51,-9,-55)
+   line(10,-63,11,-57,2,'#bec9c7')
+   poly(color,3,-74,-4,-81,-13,-79,-18,-71,-10,-75,-2,-71)
+   line(-3,-75,3,-75,2,gold)
+  }else if(id%2===0){
+   oval(-9,-62,6,7,hair);oval(-1,-67,12,6,color)
+   line(-9,-65,9,-65,2,'#f9dc94')
+   for(let i=0;i<4;i++)oval(-11-i*.5,-57+i*4,3.4,3.5,hair)
+  }else{
+   oval(3,-53,8,5,hair);line(6,-54,10,-54,1.2,skin)
+   oval(0,-66,16,3.4,'#754320');oval(0,-68,16,3.6,'#e9b44e')
+   oval(-1,-71,10,6,'#f7cb67');line(-10,-69,9,-69,2.5,'#874524')
+  }
+  const X=work?8+11*hit:guard?11+16*thrust:load?10:-6-swing,Y=work?-50+24*hit:guard?-36-3*thrust:load?-28:-25
+  if(load){
+   if(job==='Timber'){
+    for(let i=0;i<3;i++){line(-12,-26-i*6,18,-26-i*6,7,'#713e21');oval(18,-26-i*6,4,3.5,'#f4c785');oval(18,-26-i*6,2,1.6,'#ad6636')}
+    line(4,-40,4,-24,2,'#dfac63')
+   }else{
+    for(let i=0;i<5;i++)oval(-6+i*5,-37+(i%2)*3,4,job==='Food'?8:5,job==='Stone'?'#939897':job==='Food'?'#edbc42':'#ffdf41')
+    poly('#9c5730',-12,-35,19,-35,15,-21,-9,-21)
+    for(let i=0;i<3;i++)line(-10,-33+4*i,16,-33+4*i,1.8,'#ebae62')
+   }
+  }
+  if(work||guard){
+   c.save();c.translate(X,Y);c.rotate(guard?.34+thrust*1.2:job==='Food'?1.1+hit*1.45:-.43+2.5*hit+.3*sin(beat*PI))
+   if(guard){
+    poly('#203341',-3,-6,-3,-33,0,-44,4,-33,3,-6)
+    poly('#dbeeff',-2,-6,-2,-33,0,-42,2,-33,2,-6)
+    line(-7,-6,7,-6,3,gold);line(0,0,0,8,3,'#65301d');oval(0,9,2.5,2.5,gold)
+   }else{
+    line(0,5,0,-23,3.7,'#59341e')
+    if(job==='Timber')poly('#c2d9dd',-3,-25,11,-28,14,-17,0,-20)
+    else if(job==='Food'){c.strokeStyle='#dfecf2';c.lineWidth=3;c.beginPath();c.arc(0,-24,9,-1.9,1.58);c.stroke()}
+    else if(job==='Gold'||job==='Stone')poly('#435763',-15,-19,-4,-26,6,-26,15,-19,2,-22,-5,-22)
+    else line(-6,-23,8,-23,8,'#344553')
+   }
+   c.restore()
+  }
+  arm(-8,-11+(X+10)*.53,X,Y)
+  if(guard){
+   c.translate(-9+thrust*5,-33)
+   poly('#422a18',-11,-14,11,-14,12,2,1,16,-10,4)
+   poly(gold,-10,-13,10,-13,10,2,1,14,-9,3)
+   poly(cloth,-8,-11,8,-11,8,2,1,11,-7,2)
+   poly(gold,-5,-6,0,-3,5,-6,3,1,-3,1)
+  }
+  c.restore()
+ }
+ function worker(w,x,y,t,selected){
+  person(x,y,t+w.i,['#008987','#38757b','#954028','#357049','#225d90'][w.i],w.cargo?'load':w.work?'work':'',selected,!!w.task&&!w.work,w.face||1,w.cargo||w.task?.name,w.i)
+ }
+ function portrait(g,t){
+  const original=c,w=g.selected,scene=g.fight,live=scene&&t-scene.time<9.6
+  c=$('portrait').getContext('2d')
+  c.setTransform(1,0,0,1,0,0)
+  c.fillStyle='#152e32';c.fillRect(0,0,600,236)
+  if(grass.width)c.drawImage(grass,420,600,405,168,0,0,600,236)
+  c.fillStyle='#10292165';c.fillRect(0,0,600,236)
+  c.translate(300,202);c.scale(226,226);c.lineCap='round'
+  if(live)formation(0,-.11,t-scene.time,scene.won,.0044)
+  else worker(w,0,0,t,true)
+  c=original
+  const label=live?(scene.drill?'Training · Highkeep':regions[scene.site][0]+' · '+(scene.won?'Victory':'Retreat')):w.name+' · '+(w.cargo?'Delivering '+w.cargo:w.work?(w.task.cost?'Building ':'Gathering ')+w.task.name:w.task?'Walking to '+w.task.name:'Ready')
+  if($('caption').textContent!==label)$('caption').textContent=label
+ }
+ function road(x,y,X,Y,w){
+  for(let i=0;i<90;i++){
+   const f=i/90,k=.38*2*f*(1-f)
+   oval(x+(X-x)*f+k+.38*w*sin(i*328),y+(Y-y)*f+k*.45+.5*w*cos(i*357),w*.32,w*.2,i%2?'#9f652b36':'#e5b96a64')
+  }
+  for(const [size,col] of [[1.55,'#80613f33'],[1.2,'#be955d70'],[.86,'#edbc7a55']]){
+   c.beginPath();c.moveTo(x,y);c.quadraticCurveTo((x+X)*.5+.38,(Y+y)*.5+.17,X,Y);c.lineWidth=w*size;c.strokeStyle=col;c.stroke()
+  }
+ }
+ function field(b,cam){
+  const original=c,C=$('field')
+  c=C.getContext('2d')
+  const {w,h,s,x,y}=cam
+  c.setTransform(C.width/w,0,0,C.height/h,0,0)
+  c.fillStyle='#092328';c.fillRect(0,0,w,h)
+  c.save();c.translate(w/2,h/2);c.scale(s,s);c.translate(-x,-y);c.lineCap='round'
+  if(worldArt.width)c.drawImage(worldArt,0,0,W,LAND7)
+  drawSea7()
+  function label(txt,X,Y,color){
+   c.save();c.translate(X,Y);c.scale(1/s,1/s);c.font='bold 13px system-ui';c.textAlign='center'
+   const width=c.measureText(txt).width
+   c.fillStyle='#092124e8';c.fillRect(-width/2-9,-14,width+18,23)
+   c.fillStyle=color;c.fillText(txt,0,2);c.restore()
+  }
+  function drawSea7(){
+   const g=c.createLinearGradient(0,LAND7,0,H);g.addColorStop(0,'#a7cba1');g.addColorStop(.13,'#548f91');g.addColorStop(.6,'#2f6b7e');g.addColorStop(1,'#184551');c.fillStyle=g;c.fillRect(0,LAND7,W,H-LAND7)
+   // Undulating foam and bands of reflected sunlight.
+   for(let i=0;i<4;i++){c.beginPath();for(let X=0;X<=W;X+=28){const Y=LAND7+12+i*12+sin(X*.019+i+b.t*.55)*6;X===0?c.moveTo(X,Y):c.lineTo(X,Y)}c.lineWidth=7-i;c.strokeStyle=['#c8bc83','#fff2d8a0','#cde4d169','#d5f5e05a'][i];c.stroke()}
+   for(let i=0;i<380;i++){
+    const X=(i*187.1)%W,Y=LAND7+55+(i*73.7)%(H-LAND7-69),w=14+(i*11)%72,dy=sin(b.t*.8+i)*6
+    c.beginPath();c.moveTo(X,Y+dy);c.quadraticCurveTo(X+w*.5,Y+dy-3,X+w,Y+dy+1);c.lineWidth=1.1+(i%3)*.4;c.strokeStyle=i%4===0?'#e3f0d843':'#c3e6e218';c.stroke()
+   }
+   for(let i=0;i<24;i++){const X=(i*139+35)%W,Y=LAND7+5+sin(i*2.2)*7;oval(X,Y,18+i%4*7,10,'#263c3767');oval(X-4,Y-5,12+i%4*6,8,'#757d657f')}
+   for(const [i,q] of docks7.entries()){
+    c.fillStyle='#795632';c.fillRect(q.x-37,LAND7-25,74,122)
+    for(let j=0;j<8;j++)line(q.x-36,LAND7-22+15*j,q.x+36,LAND7-22+15*j,2,'#ad875b')
+    for(const dx of [-42,42]){line(q.x+dx,LAND7-15,q.x+dx,LAND7+95,4,'#533f2d');for(let j=0;j<4;j++)oval(q.x+dx,LAND7+12+j*21,6,5,'#4c3d2b')}
+    sprite(3,q.x,LAND7+2,102);label(q.name,q.x,LAND7+125,'#fff0c7')
+   }
+   for(const q of b.lanes7){
+    oval(q.x,q.y,105,61,colors[q.owner]+'34');c.strokeStyle=colors[q.owner];c.lineWidth=3;c.stroke()
+    c.beginPath();c.arc(q.x,q.y,50,-PI/2,-PI/2+2*PI*(q.capture/6));c.strokeStyle=colors[q.challenger];c.lineWidth=6;c.stroke()
+    oval(q.x,q.y,15,9,'#5c3d21');line(q.x,q.y-8,q.x,q.y-52,5,'#4a331f');poly(colors[q.owner],q.x,q.y-53,q.x+33,q.y-40,q.x,q.y-27)
+    label(q.name,q.x,q.y+60,'#f9eac7')
+   }
+   for(const q of b.fleet7){
+    const selected=q.f===0&&b.seaSelected7
+    if(selected){oval(q.x,q.y,57,25,'#2ae0cd37');c.strokeStyle='#dcfff5';c.lineWidth=3;c.stroke();if(q.goal){c.setLineDash([8,9]);line(q.x,q.y,q.goal.x,q.goal.y,3,'#fff1ae');c.setLineDash([])}}
+    c.save();c.translate(q.x,q.y);c.scale(q.dir,1)
+    if(q.walking){for(let i=0;i<3;i++)line(-50-i*13,3+i*8,-96-i*13,8+i*8,2,'#b7e6e3a0')}
+    oval(0,6,55,16,'#183e4360')
+    if(shipArt7.width){
+     const bob=sin(b.t*2+q.id)*2.5
+     c.drawImage(shipArt7,-76,-88+bob,152,101)
+     line(-45,-12+bob,41,-12+bob,4,colors[q.f]);line(-3,-82+bob,-3,-103+bob,3,'#72502d');poly(colors[q.f],-3,-103+bob,25,-98+bob,14,-91+bob,-3,-91+bob)
+    }else{
+    poly(shade(-58,60,'#2e2519','#956131','#4d301d'),-56,-10,-42,9,34,9,60,-16,32,-7,-35,-7)
+    poly('#b78443',-54,-13,-35,-7,35,-7,59,-16,33,-22,-33,-22)
+    line(0,-12,0,-94,6,'#553821')
+    poly(shade(-32,34,'#b3a184','#f9edc9','#d1bd93'),-4,-83,-33,-22,35,-22,9,-84);for(let i=0;i<3;i++)line(1+i*4,-80+i*8,-24+i*20,-25,1.3,'#b6a17f6b')
+    poly(colors[q.f],-2,-76,-16,-44,18,-44,7,-76)
+    line(-4,-94,28,-94,3,'#795836');poly(colors[q.f],0,-97,27,-87,0,-78)
+    for(let i=-2;i<=2;i++)line(i*16,-6,i*16-14,19,3,'#a9824e')
+    }
+    c.restore();line(q.x-35,q.y-108,q.x+35,q.y-108,7,'#122625');line(q.x-35,q.y-108,q.x-35+70*q.hp/180,q.y-108,4,colors[q.f])
+   }
+  }
+  for(const site of b.sites){
+   if(!known6(b,site))continue
+   const {x:X,y:Y}=site,f=visible6(b,site)?site.owner:(b.intel6[b.sites.indexOf(site)]?.owner??3)
+   if(f!==3&&site.hp){
+    oval(X,Y,site.base?200:128,site.base?134:92,colors[f]+'27')
+    c.strokeStyle=colors[f];c.lineWidth=2;c.stroke()
+   }
+  }
+  function trail(a,b,width){
+   c.beginPath();c.moveTo(a.x,a.y+27);c.quadraticCurveTo((a.x+b.x)*.5+32,(a.y+b.y)*.5+46,b.x,b.y+26)
+   c.lineWidth=width;c.strokeStyle='#99633568';c.stroke()
+   c.lineWidth=width*.64;c.strokeStyle='#ffd58b68';c.stroke()
+  }
+  const hq=b.sites[0]
+  for(const d of [...deposits,...b.buildings])trail(hq,d,14)
+  for(const r of b.routes){
+   const v=b.sites[r.id]
+   c.setLineDash([10,12]);line(hq.x,hq.y,v.x,v.y,5,r.blocked?'#e6422b':'#ffe798bf');c.setLineDash([])
+  }
+  for(const f of [1,2]){
+   const a=b.sites[f]
+   if(a.hp&&visible6(b,a))for(let k=0;k<b.level[f];k++){
+    const x=a.x+[-172,142,190][k],y=a.y+[73,99,-121][k]
+    sprite([3,2,1][k],x,y,109)
+   }
+  }
+  for(const u of b.units)if(b.selected.includes(u.id)&&u.goal){
+   c.setLineDash([8,8]);line(u.x,u.y,u.goal.x,u.goal.y,3,'#ffe397');c.setLineDash([])
+   oval(u.goal.x,u.goal.y,8,6,'#ffc450')
+  }
+  for(const liveSite of b.sites){
+   if(!known6(b,liveSite))continue
+   const seen=b.intel6[b.sites.indexOf(liveSite)],site=visible6(b,liveSite)?liveSite:{...liveSite,owner:seen?.owner??3,hp:seen?.hp??500,capture:0,level8:seen?.level8??0,wall8:!!seen?.wall8}
+   const {x:X,y:Y,owner:f}=site
+   if(site.hp){
+    if(site.base&&f===0&&b.age){
+     for(let i=0;i<b.age+1;i++)sprite(i%2?2:1,X+[-118,108,-75][i],Y+[80,75,-48][i],74)
+    }
+    if(!site.base&&s>.47){
+     const kind=specOf8(b,b.sites.indexOf(liveSite))
+     if(site.level8){
+      if(site.wall8&&cityArt8.width){
+       c.drawImage(cityArt8,X-108,Y-170,216,188)
+      }else{
+       sprite(0,X-12,Y+12,site.level8===2?155:125)
+       sprite(1,X-78,Y+28,75);sprite(2,X+64,Y+31,76)
+      }
+      if(f!==0)sprite([5,4,6,7][kind],X+108,Y+45,82)
+      if(site.level8===2)sprite(3,X-93,Y-19,80)
+      if(site.wall8&&!cityArt8.width){
+       c.strokeStyle='#b9af96';c.lineWidth=12;c.beginPath();c.ellipse(X,Y+10,112,70,0,0,2*PI);c.stroke()
+       for(const dx of [-92,92])sprite(8,X+dx,Y+25,57)
+      }
+     }else{sprite([5,4,6,7][kind],X+56,Y+11,76);sprite(1,X-28,Y+22,102)}
+    }else sprite(site.base?(f?8:0):1,X,Y+22,site.base?(f?224:176+b.age*27):114)
+    if(f!==3&&s>.43){
+     const flag=f===0?royal6[b.house6].color:colors[f],fx=X+(site.base?88:46),fy=Y+(site.base?-48:-23),flutter=sin(b.t*4+X*.05)*7
+     line(fx,fy+48,fx,fy-42,4,'#4e3524')
+     oval(fx,fy-44,4,4,'#ffde96')
+     poly(flag,fx,fy-40,fx+38,fy-35+flutter,fx+27,fy-20+flutter,fx+38,fy-5+flutter,fx,fy-9)
+     line(fx+3,fy-36,fx+3,fy-10,2,'#fff0c6')
+    }
+   }
+   else oval(X,Y,90,45,'#624a3688')
+   if(site.capture){
+    c.beginPath();c.arc(X,Y,90,-PI/2,site.capture/captureTime8(site)*PI*2-PI/2);c.strokeStyle=colors[site.challenger];c.lineWidth=7;c.stroke()
+   }
+   if(site.base&&site.hp){line(X-64,Y+28,X+64,Y+28,9,'#271508');line(X-64,Y+28,X-64+128*site.hp/500,Y+28,6,colors[f])}
+   if(site.base||s>.48||site.owner===0){
+    const kind=specOf8(b,b.sites.indexOf(liveSite))
+    label(site.name+(site.base?(site.hp?'  '+Math.ceil(site.hp):' ruins'):' · '+resources5[kind]+(site.level8?' · '+cityLabel8[site.level8]:'')),X,Y+(site.base?55:site.level8?67:42),f===3?'#ffe4ac':'white')
+   }
+  }
+  for(let i=0;i<4;i++){
+   const d=deposits[i]
+   sprite([5,4,6,7][i],d.x,d.y+24,157)
+   if(s>.6)label(resources5[i],d.x,d.y-102,'#ffe6ad')
+  }
+  for(const d of b.buildings){
+   if(d.founded8)continue
+   sprite(designs[d.k][2],d.x,d.y+14,132,max(.16,d.done))
+   if(d.done<1){
+    for(const i of [-1,1])line(d.x+i*45,d.y+10,d.x+i*45,d.y-76,6,'#734126')
+    line(d.x-50,d.y+23,d.x+50,d.y+23,8,'#142426')
+    line(d.x-50,d.y+23,d.x-50+100*d.done,d.y+23,6,'#ffd473')
+   }
+   if(s>.73)label(designs[d.k][0]+(d.done<1?' '+Math.floor(d.done*100)+'%':''),d.x,d.y-122,'#fff2cf')
+  }
+  for(let a=0;a<5;a++){
+   const u=(b.t*.37+a*.2)%1
+   oval(426-u*27,921-u*99,5+u*15,6+u*19,'rgba(251,245,216,'+.43*(1-u)+')')
+  }
+  for(const q of b.sites)if(q.level8>0&&q.owner===0&&!q.base&&s>.52){
+   const id=b.sites.indexOf(q),dep=localDeposit8(b,id)
+   sprite([5,4,6,7][specOf8(b,id)],dep.x,dep.y+18,82)
+  }
+  for(const w of b.workers){
+   const load=w.load<0?'':resources5[w.load],task=w.build>=0?{name:'Build'}:{name:resources5[w.job]}
+   c.save();c.translate(w.x,w.y);c.scale(77,77)
+   worker({...w,i:w.i%5,work:w.walk?0:w.work,task:w.walk||w.work?task:null,cargo:load},0,0,b.t,selectedWorker===w.i)
+   c.restore()
+  }
+  for(const r of b.routes){
+   const site=b.sites[r.id],q=r.t
+   const X=site.x+(hq.x-site.x)*q,Y=site.y+(hq.y-site.y)*q
+   c.save();c.translate(X,Y);c.scale(site.x>hq.x?-1:1,1)
+   oval(0,0,39,8,'#2e251862');line(-25,-17,28,-17,12,'#78411d')
+   oval(0,-30,25,17,r.blocked?'#c54a35':'#ffe3a8')
+   for(const d of [-1,1]){oval(d*17,-8,9,9,'#3f291f');oval(d*17,-8,5,5,'#cc9851')}
+   line(0,-47,0,-15,4,'#855227');c.restore()
+  }
+  for(const u of [...b.units].sort((a,b)=>a.y-b.y)){
+   if(u.f&&!visible6(b,u))continue
+   const X=u.x,Y=u.y,col=colors[u.f],selected=b.selected.includes(u.id)
+   if(selected){oval(X,Y,51,18,'#23ffdd4d');c.lineWidth=3;c.strokeStyle='#b4fff2';c.stroke()}
+   c.save();c.translate(X,Y);c.scale(u.dir,1)
+   const t=b.t+u.id*.53,walk=u.walking,hit=u.cool>0?1-u.cool/corps[u.k].delay:-1
+   if(u.k===1){
+    const step=walk?sin(t*15):0
+    oval(0,1,48,10,'#26190877')
+    for(const j of [-1,1])for(const side of [-1,1]){
+     const px=j*20+side*4,fx=px+step*side*12,k=px+side*step*6+5
+     const lift=walk?max(0,side*cos(t*15))*9:0
+     line(px,-31,k,-16-lift,7,'#5d341c');line(k,-16-lift,fx,-3-lift,5,'#301c19');line(fx,-3-lift,fx+4,-3-lift,5,'#151b1e')
+    }
+    c.translate(0,abs(step)*3)
+    line(-27,-42,-44,-20+step*6,8,'#281810')
+    oval(-2,-37,32,15,shade(-30,59,'#512914','#b57337','#57301b'))
+    poly(col,-23,-45,15,-45,9,-21,-17,-22)
+    line(19,-36,30,-61,17,'#784321');line(30,-62,44,-51,12,'#a66132')
+    poly('#442619',23,-64,26,-76,32,-65);oval(34,-63,2,2,'#ffe297')
+    line(41,-57,38,-50,2,'#f2c152');line(39,-51,6,-58,2,'#3e2514')
+    c.save();c.translate(-4,-26);c.scale(.74,.74);knight(0,0,t,col,1,false,hit,0);c.restore()
+    line(2,-56,59,-76,3,'#452818');poly('#f4f4dc',57,-79,70,-80,58,-73)
+   }else if(u.k===2){
+    oval(0,0,52,10,'#20151088')
+    line(-36,-21,39,-21,12,'#5f3619');line(-23,-19,0,-58,8,'#85451c');line(21,-20,0,-58,8,'#bd7a32')
+    c.save();c.translate(0,-51);c.rotate(u.cool>2.3?1.65*(u.cool-2.3)/.7:0)
+    line(-41,-18,18,9,7,'#582f14');oval(-41,-18,12,8,'#291f1a');oval(-42,-24,8,8,'#797975');c.restore()
+    poly(col,-17,-40,16,-40,0,-22)
+    for(const j of [-1,1]){
+     const q=j*27;oval(q,-14,16,16,'#352117');oval(q,-14,12,12,'#b57832')
+     for(let n=0;n<6;n++){const a=n*PI/3+u.x/15;line(q,-14,q+11*cos(a),-14+11*sin(a),2,'#513017')}
+     oval(q,-14,4,4,'#cfbb87')
+    }
+   }else if(u.k===3){
+    for(const [i,offset] of [[0,-21],[1,0],[2,21]]){
+     c.save();c.translate(offset,(i%2)*12);c.scale(.73,.73);knight(0,0,t+i*.3,col,1,walk,hit,0)
+     c.strokeStyle='#d9b881';c.lineWidth=3;c.beginPath();c.arc(15,-38,24,-PI/2,PI/2);c.stroke();line(15,-62,15,-14,1.6,'#ead7b6');c.restore()
+    }
+   }else for(const [j,row] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
+    c.save();c.translate(17*j,row*15);c.scale(.7,.7);knight(0,0,t+j*.18+row*.2,col,1,walk,hit,0);c.restore()
+   }
+   c.restore()
+   line(X-28,Y-103,X+28,Y-103,8,'#122625');line(X-28,Y-103,X-28+56*u.hp/corps[u.k].hp,Y-103,5,col)
+  }
+  if(plot>=0){
+   for(const v of b.sites)if(!v.owner){
+    const R=plot===5?640:plot===3?360:320
+    c.setLineDash([12,8]);oval(v.x,v.y,R,R,'#9bffb51d');c.strokeStyle='#fef1bb';c.lineWidth=3;c.stroke();c.setLineDash([])
+   }
+  }
+  for(const q of b.shots){
+   if(q.y<LAND7&&!visible6(b,q))continue
+   const p=(b.t-q.born)/.53,X=q.x+(q.X-q.x)*p,Y=q.y+(q.Y-q.y)*p-(q.arc?550:110)*p*(1-p)
+   if(q.arc){glow(X,Y,20,'#ffd96b');oval(X,Y,8,8,'#362923')}else oval(X,Y,4,4,'#fff7bd')
+  }
+  for(const q of b.impacts7){
+   if(!q.sea&&!visible6(b,q))continue
+   const age=(b.t-q.born)/.65
+   c.save();c.globalAlpha=max(0,1-age);glow(q.x,q.y,14+age*25,q.sea?'#e1f7ff':'#ffce78')
+   for(let i=0;i<5;i++){const a=i*PI*2/5+q.born;line(q.x+cos(a)*age*14,q.y+sin(a)*age*14,q.x+cos(a)*(age*47+6),q.y+sin(a)*(age*47+6),3,q.sea?'#c8edee':'#ffdc83')}
+   c.restore()
+  }
+  const sun=(1-cos(2*PI*b.t/180))*.5,night=max(0,(sun-.5)*2)
+  c.save()
+  c.fillStyle='rgba(243,142,36,'+(.12*sin(PI*sun))+')';c.fillRect(0,0,W,H)
+  c.fillStyle='rgba(13,23,68,'+(.43*night)+')';c.fillRect(0,0,W,H)
+  if(night>.05){
+   c.globalAlpha=night
+   for(const a of [...b.sites,...b.buildings]){
+    if(a.hp===0||a.done<1)continue
+    glow(a.x+13,a.y-24,56,'#ffc24cbf')
+    for(const j of [-1,1])oval(a.x+19*j,a.y-25,3,5,'#ffdb8c')
+   }
+   for(const r of b.routes){
+    const v=b.sites[r.id]
+    glow(v.x+(hq.x-v.x)*r.t,v.y+(hq.y-v.y)*r.t-20,54,'#ffcf4d')
+   }
+  }
+  c.restore()
+  fogDraw6(b,c)
+  c.restore()
+  c=$('mini').getContext('2d');c.setTransform(.08,0,0,.08,0,0)
+  if(worldArt.width)c.drawImage(worldArt,0,0,W,LAND7)
+  c.fillStyle='#407d86';c.fillRect(0,LAND7,W,H-LAND7)
+  for(const q of b.lanes7)oval(q.x,q.y,42,42,colors[q.owner]);for(const q of b.fleet7)oval(q.x,q.y,34,34,colors[q.f])
+  c.fillStyle='#051c2b77';c.fillRect(0,0,W,H)
+  for(const q of b.sites){if(!known6(b,q))continue;c.fillStyle=colors[visible6(b,q)?q.owner:(b.intel6[b.sites.indexOf(q)]?.owner??3)];const d=q.base?126:65;c.fillRect(q.x-d/2,q.y-d/2,d,d)}
+  for(const u of b.units)if(!u.f||visible6(b,u))oval(u.x,u.y,29,29,colors[u.f])
+  fogDraw6(b,c)
+  c.strokeStyle='white';c.lineWidth=17;c.strokeRect(x-w/(2*s),y-h/(2*s),w/s,h/s)
+  c=original
+ }
+ return {field,skirmish,battleView,set(){},frame(g,t,_,p,{w,h,s}){
+  c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
+  c.fillStyle='#243f36';c.fillRect(0,0,w,h)
+  c.translate(w/2,h/2);c.scale(s,s);c.lineCap='round'
+  if(grass.width){
+   const bw=max(29,w/s+.01),bh=max(23,h/s+.01)
+   c.drawImage(grass,-bw/2,-bh/2,bw,bh)
+  }
+  const items=[],add=(y,f)=>items.push([y,f])
+  for(let i=1;i<7;i++){
+   if(!g.seen[i])continue
+   const [x,z]=posts[i],y=z*.72,held=g.towns[i],enemy=i===6&&!held||g.rival.land[i]
+   if(held||enemy){
+    road(x,y,enemy?10:0,enemy?0:0,.21)
+    c.beginPath();c.ellipse(x,y,2.04,1.43,0,0,PI*2);c.fillStyle=enemy?'#b1241d38':'#0cab9b38';c.fill();c.lineWidth=.057;c.strokeStyle=enemy?'#ff9277':mint;c.stroke()
+   }
+   add(y,()=>sprite(enemy?8:held?0:1,x,y+.2,enemy?3.15:held?2.7:1.85))
+   if(held){
+    const f=1-g.route/10,X=x*f,Y=y*f
+    add(Y,()=>{line(X-.22,Y-.17,X+.22,Y-.17,.34,'#72381c');oval(X,Y-.32,.32,.17,'#ffe1a0');for(const d of [-1,1])oval(X+d*.19,Y,.1,.1,'#3e2518')})
+   }
+  }
+  for(const b of g.sites){
+   const x=b.x,y=.72*b.z,i=g.sites.indexOf(b)
+   if(!b.cost||b.p)road(0,.85,x,y+.48,.35)
+   add(y+.35,()=>{
+    if(!b.cost||b.p){
+     const scale=[3.25,3.1,2.25,2.25,2.38,2.5,2.52][i]
+     sprite([5,4,6,7,1,2,3][i],x,y+.54,scale,b.cost?max(.15,b.p):1)
+     if(b.cost&&b.p<1)for(const j of [-1,1])line(x+j*.9,y+.54,x+j*.9,y-1,.08,'#885125')
+    }else{
+     c.strokeStyle=placing===b?mint:'#ffebae';c.lineWidth=.04;c.setLineDash([.12,.08]);c.strokeRect(x-1,y-.64,2,1.06);c.setLineDash([])
+     for(const j of [-1,1])for(const k of [-.63,.4])line(x+j,y+k,x+j,y+k-.24,.08,'#774520')
+    }
+   })
+  }
+  add(.79,()=>{
+   sprite(0,0,.9,3.35+.21*g.age)
+   for(let j=0;j<6;j++){
+    const u=(t*.32+j/6)%1
+    oval(-.62+u*.68,-1.84-u*1.58,.055+.18*u,.11+.18*u,'rgba(255,247,221,'+.34*(1-u)+')')
+   }
+  })
+  for(const w of g.people)add(w.z*.72,()=>worker(w,w.x,w.z*.72,t,g.selected===w))
+  const troop=(x,z,col,sel=false,moving=true,dir=1)=>add(z*.72,()=>person(x,z*.72,t+x*.23,col,'guard',sel,moving,dir))
+  for(let i=0;i<available(g);i++)troop(2.1*cos(t*.5+i),1.65*sin(t*.5+i),'#0e6474',false,true,sin(t*.5+i)>0?-1:1)
+  if(g.target){
+   const [x,z]=posts[g.target],u=1-g.raid/20
+   for(let j=-1;j<=1;j++)troop(10+(x-10)*u+j*.38,z*u,red,false,true,-1)
+   if(g.sent)for(const j of [-1,1])troop(x*min(1,g.sent/4)+j*.24,z*min(1,g.sent/4),'#137780',false,g.sent<4,1)
+  }
+  for(let i=0;i<g.rival.troops&&!g.towns[6];i++)troop(9+i*.42,1.1,red,false,false,-1)
+  g.armies.forEach((a,i)=>{if(a.active)for(const j of [-1,1])troop(a.x+j*.28,a.z+.8,'#104c82',unit===i,hypot(a.x-posts[a.to][0],a.z-posts[a.to][1])>.12,posts[a.to][0]<a.x?-1:1)})
+  if(g.fight&&t-g.fight.time<9.6){
+   const [x,z]=posts[g.fight.site]
+   add(z*.72+1.2,()=>formation(x,z*.72+.55,t-g.fight.time,g.fight.won,.007))
+  }
+  items.sort((a,b)=>a[0]-b[0]);for(const [,f] of items)f()
+  for(let i=0;i<34;i++){
+   const x=sin(i*141.7)*7+.26*cos(t+i),y=cos(i*327.3)*5-.32*sin(t+i)
+   glow(x,y,.044+.023*cos(t*2+i),'#fff4b2ca')
+  }
+  for(let i=1;i<6;i++)if(!g.seen[i]){
+   const [x,z]=posts[i],y=.72*z
+   for(let j=0;j<13;j++){
+    const X=x+1.36*cos(j*5.1),Y=y+1.1*sin(j*5.1)
+    const fog=c.createRadialGradient(X,Y,0,X,Y,1.9)
+    fog.addColorStop(0,'#cedddaba');fog.addColorStop(.45,'#6b8d9875');fog.addColorStop(1,'#173d4400');oval(X,Y,1.9,1.9,fog)
+   }
+  }
+  const edge=c.createRadialGradient(0,0,0,0,0,hypot(w,h)/s*.53)
+  edge.addColorStop(0,'#fffac000');edge.addColorStop(.68,'#061f2400');edge.addColorStop(1,'#041a26a8')
+  c.fillStyle=edge;c.fillRect(-w/s/2,-h/s/2,w/s,h/s);portrait(g,t)
+ }}
+}
+function available(g){return g.guards-g.armies.filter(a=>a.active).length*2}
+function march(g,i,j){
+ const a=g.armies[i]
+ if(!a.active&&available(g)<2)return 'Train two unassigned guards first.'
+ if(j===0&&!a.active)return 'This company is at home.'
+ if(j===6&&!g.towns[6])return 'Iron Tor requires the combined siege force. Recall both companies and use the fortress command.'
+ a.active=true;a.to=j
+ return a.name+' marching to '+regions[j][0]+'.'
+}
+function advance(g,dt){
+ for(const a of g.armies){
+  if(!a.active)continue
+  const [x,z]=posts[a.to],dx=x-a.x,dz=z-a.z,d=hypot(dx,dz)
+  const f=min(1,dt*2.5/(d||1))
+  a.x+=f*dx;a.z+=f*dz
+  if(d<.1){
+   g.seen[a.to]=true
+   if(!a.to){a.active=false;a.x=a.z=0}
+   else if(g.rival.land[a.to]){
+    g.fight={site:a.to,time,won:g.rival.troops<4};if(g.rival.troops>=4){g.rival.troops-=3;a.to=0;g.log='Enemy reinforcements forced '+a.name+' back. Strike again.'}
+    else {g.rival.land[a.to]=false;g.log=regions[a.to][0]+' liberated. Send settlers to secure it.'}
+   }
+  }
+ }
+ const r=g.rival
+ if(g.towns[6])return
+ r.clock+=dt
+ if(r.clock<10)return
+ r.clock-=10
+ const income=1+r.land.filter(Boolean).length
+ r.food+=6*income;r.wood+=5*income
+ if(r.food>=18&&r.troops<6){r.troops++;r.food-=18}
+ const site=[5,1,4,2,3].find(i=>!r.land[i]&&!g.towns[i]&&!g.armies.some(a=>a.active&&a.to===i))
+ if(site&&r.wood>=36&&r.troops>=2){
+  r.wood-=36;r.troops-=2;r.land[site]=true
+  if(g.seen[site])g.log='Redwall settled '+regions[site][0]+'. Dispatch a company to liberate it.'
+ }
+}
+function guarded(g,i){
+ return g.armies.some(a=>a.active&&a.to===i&&hypot(a.x-posts[i][0],a.z-posts[i][1])<.15)
+}
+function place(g,b,x,z){
+ if(b.p||!b.cost)return 'Choose an unbuilt structure.'
+ if(abs(x)>4.9||z< -3.3||z>4.1||hypot(x,z)<2.45||g.sites.some(k=>k!==b&&hypot(x-k.x,z-k.z)<2.35))return 'Choose a clear patch farther from other buildings.'
+ const error=order(g,b)
+ if(!b.p)return error
+ b.x=x;b.z=z
+ return error
+}
+function conflict(g,dt){
+ if(g.towns[6]||!g.towns.some((v,i)=>i&&v))return
+ if(!g.target){
+  g.calm-=dt
+  if(g.calm<=0){
+   const list=[1,2,3,4,5].filter(i=>g.towns[i])
+   g.target=list[g.battles%list.length];g.raid=20
+  }
+  return
+ }
+ if(g.sent)g.sent+=dt
+ g.raid-=dt
+ if(g.raid>0)return
+ g.fight={site:g.target,time,won:g.sent>=4||guarded(g,g.target)};if(g.fight.won){
+  g.stock.Gold+=8
+  g.log='The patrol repelled the raid. +8 gold.'
+ }else{
+  g.towns[g.target]=false;g.dirty=true
+  g.log=regions[g.target][0]+' fell. You can resettle it.'
+ }
+ g.guards+=g.sent?2:0
+ g.sent=0;g.target=0;g.calm=40;g.battles++
+}
+
+function start(){
+ const people=['Anya','Finn','Mira','Otto','Rose'].map((name,i)=>({name,x:(i-2)*.52,z:1.85,i,work:0}))
+ const sites=[['Timber',-4,-2],['Food',4,-2],['Stone',-2.3,-5],['Gold',2.3,-5],['Cottage',-4,2,{Timber:16},0xb34221],['Market',0,4,{Timber:24,Stone:8},0x16848b],['Barracks',4,2,{Timber:24,Stone:16},0x45526a]].map(([name,x,z,cost,color])=>({name,x,z,cost,color,p:0}))
+ return {seen:[true,true,true,false,false,false,true],armies:['Falcon','Wolf'].map(name=>({name,active:false,x:0,z:0,to:0})),rival:{clock:0,food:0,wood:0,troops:1,land:Array(7).fill(false)},people,selected:people[0],sites,stock:{Timber:0,Food:16,Stone:0,Gold:8},towns:[true,false,false,false,false,false,false],age:1,guards:0,target:0,calm:40,sent:0,battles:0,log:"",route:0,trades:0,dirty:true}
+}
+function price(cost){return Object.entries(cost).map(([k,n])=>n+' '+k).join(' + ')}
+function pay(g,cost){
+ for(const [k,n] of Object.entries(cost))if(g.stock[k]<n)return 'Gather '+(n-g.stock[k])+' more '+k+'.'
+ for(const [k,n] of Object.entries(cost))g.stock[k]-=n
+}
+function order(g,b){
+ const w=g.selected
+ if(b.p===1)return 'Already built.'
+ if(b.cost&&!b.p){
+  const error=pay(g,b.cost)
+  if(error)return error
+  b.p=.01;g.dirty=true
+ }
+ w.task=b;w.work=0
+ return w.name+' → '+b.name+(w.cargo?' after delivery.':'.')
+}
+function tick(g,dt){
+ for(const w of g.people){
+  const b=w.task
+  if(!b&&!w.cargo)continue
+  const home=!!w.cargo,dx=(home?0:b.x)+(w.i-2)*.17-w.x,dz=(home?1.55:b.z+.78)-w.z,d=hypot(dx,dz)
+  if(d>.03){
+   if(abs(dx)>.03)w.face=Math.sign(dx);const f=min(1,dt*2.25/d);w.x+=dx*f;w.z+=dz*f;continue
+  }
+  if(home){g.stock[w.cargo]+=g.sites[4].p===1?12:8;w.cargo=null;continue}
+  w.work+=dt
+  if(b.cost){
+   const old=Math.floor(b.p*3.03)
+   b.p=min(1,b.p+dt/6)
+   if(Math.floor(b.p*3.03)!==old||b.p===1)g.dirty=true
+   if(b.p===1)for(const a of g.people)if(a.task===b){a.task=null;a.work=0}
+  }else if(w.work>=1.65){w.cargo=b.name;w.work=0}
+ }
+ advance(g,dt);conflict(g,dt)
+ if(g.towns.filter(Boolean).length>1){
+  g.route+=dt
+  if(g.route>=10){
+   g.route-=10;g.trades++
+   g.towns.forEach((owned,i)=>{if(owned&&i){g.stock.Gold+=4;g.stock[regions[i][1]]+=6}})
+  }
+ }
+}
+const regions=[['Highkeep'],['Pinewatch','Timber'],['North Crag','Stone'],['Sunmere','Food'],['Mint Bay','Gold'],['Southfield','Food'],['Iron Tor','Stone']]
+function act(g,kind){
+ if(kind==='defend'){
+  if(!g.target||g.sent||g.raid<4)return 'No interception available.'
+  if(available(g)<2)return 'Train two guards first.'
+  g.guards-=2;g.sent=.001;return 'Patrol sent.'
+ }
+ if(kind===6&&!g.towns[6]){
+  if(g.age<3||available(g)<4||g.towns.filter(Boolean).length<3)return 'Reach Kingdom, hold two frontier towns and muster four guards.'
+  enterBattle(false);return 'The siege is under your command.'
+ }
+ const built=i=>g.sites[i].p===1
+ let cost,apply
+ if(kind==='sell'){
+  if(!built(5))return 'Build the market first.'
+  cost={Food:16};apply=()=>g.stock.Gold+=12
+ }else if(kind==='train'){
+  if(!built(6))return 'Build the barracks first.'
+  if(g.guards+(g.sent?2:0)>=6)return 'Garrison full.'
+  cost={Food:16,Gold:8};apply=()=>g.guards++
+ }else if(kind==='age'){
+  if(g.age>=3)return 'Kingdom age reached.'
+  if(!built(4)||!built(5))return 'Finish the cottage and market first.'
+  if(g.age===2&&(!g.trades||g.guards<2))return 'Complete a caravan and train two guards first.'
+  cost=g.age===1?{Food:24,Gold:12}:{Food:48,Stone:32,Gold:32}
+  apply=()=>{g.age++;g.dirty=true}
+ }else{
+  if(!g.seen[kind])return 'Select Falcon or Wolf with two guards and scout this region.'
+  if(g.rival.land[kind])return 'Send a company to liberate this outpost first.'
+  if(g.towns[kind])return 'This town already flies your flag.'
+  if(g.age<2||!available(g))return 'Reach Town age and train a guard to escort settlers.'
+  cost={Timber:32,Food:16,Stone:16}
+  apply=()=>{g.dirty=true;g.towns[kind]=true;g.guards--}
+ }
+ const err=pay(g,cost)
+ if(err)return err
+ apply()
+ return {age:'Your capital has advanced.',sell:'Sold food for 12 gold.',train:'A guard joins the patrol.'}[kind]||regions[kind][0]+' founded. Your guard stays there. Trade begins automatically.'
+}
+const $=id=>document.getElementById(id),game=start(),engine=renderer($('view'))
+let paused=false,started=false,overview=false,time=0,prev=0,stamp='',next=0
+function tell(s){$('hint').textContent=s}
+function btn(parent,fn){
+ const b=document.createElement('button')
+ $(parent).append(b)
+ b.onclick=()=>{if(paused){tell('Resume to issue orders.');return}fn();refresh()}
+ return b
+}
+let placing=null,unit=-1,viewScale=1
+const squadButtons=game.armies.map((a,i)=>btn('companies',()=>{
+ placing=null
+ unit=unit===i?-1:i
+ if(unit>=0&&!overview)toggle()
+ tell(unit<0?'Settlement commands restored.':'Select a province to scout, liberate or defend. Choose Highkeep to recall. Select this company again to cancel.')
+}))
+function command(i){
+ if(unit>=0){
+  const msg=march(game,unit,i)
+  unit=-1;tell(msg);return
+ }
+ if(!i)return toggle()
+ tell(act(game,i))
+}
+function work(b){
+ if(b.cost&&!b.p){
+  if(placing===b){placing=null;tell(order(game,b));return}
+  placing=b
+  tell('Tap open ground for your '+b.name+', or press its label again to build at the suggested site.')
+ }else{placing=null;tell(order(game,b))}
+}
+$('view').onclick=e=>{
+ if(paused)return
+ const r=$('view').getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/viewScale,z=(e.clientY-r.top-r.height/2)/viewScale/.72
+ if(overview){
+  const i=posts.findIndex(([u,v])=>hypot(u-x,v-z)<1.7)
+  if(i>=0)command(i)
+ }else if(placing){
+  tell(place(game,placing,x,z));if(placing.p)placing=null
+ }else{
+  const w=game.people.find(w=>hypot(w.x-x,w.z-z-.4)<.43)
+  if(w){unit=-1;placing=null;game.selected=w;tell(w.name+' selected.')}
+  else{
+   const b=game.sites.find(b=>hypot(x-b.x,z-b.z+.35)<1.3)
+   if(b)work(b)
+  }
+ }
+ refresh()
+}
+
+const workers=game.people.map(w=>btn('crew',()=>{unit=-1;placing=null;game.selected=w;tell(w.name+' selected. Choose a resource or building on the map.');if(overview)toggle()}))
+const pins=game.sites.map(b=>btn('mapButtons',()=>work(b)))
+const commands=['sell','train','age'].map(k=>btn('acts',()=>tell(act(game,k))))
+let zoom=1,aim=1
+function adjust(v){
+ aim=max(.38,min(1.07,v))
+ const wide=aim<=.49
+ if(overview!==wide){placing=null;if(!wide)unit=-1;
+  overview=wide
+  $('toggle').textContent=wide?'Town view':'Realm map'
+  $('title').textContent=wide?'The Seven Marches':'Highkeep'
+  tell(wide?'Choose a province. Iron Tor is the red fortress.':'Choose a villager and a work site.')
+ }
+ refresh()
+}
+function toggle(){adjust(overview?1:.38)}
+$('view').onwheel=e=>{e.preventDefault();adjust(aim*(e.deltaY>0?.84:1.19))}
+$('out').onclick=()=>adjust(aim-.16)
+$('in').onclick=()=>adjust(aim+.16)
+const markers=regions.map(([name,res],i)=>btn('mapButtons',()=>{
+ command(i)
+}))
+function drawRealm(){
+ squadButtons.forEach((b,i)=>{
+ const a=game.armies[i]
+ b.className=unit===i?'active':''
+ b.innerHTML=a.name+'<small>'+(a.active?regions[a.to][0]:'2 guards')+'</small>'
+ })
+ $('intel').textContent=game.towns[6]?'Iron Tor secured':available(game)+' free guards · Redwall holds '+(1+game.rival.land.filter(Boolean).length)+' towns'
+ $('companies').hidden=$('intel').hidden=!overview&&game.sites[6].p!==1
+
+ const g=game
+ markers.forEach((el,i)=>{
+  el.hidden=!overview
+  el.disabled=unit<0&&!!i&&g.towns[i]
+  el.innerHTML=(g.target===i&&i?'⚠ ':g.towns[i]?'♛ ':'')+regions[i][0]+'<small>'+(!i?'Return':i===6&&!g.towns[i]?'Enemy keep':regions[i][1])+'</small>'
+  if(!g.seen[i])el.innerHTML='Scout<small>Uncharted</small>'
+  else if(g.rival.land[i])el.innerHTML=regions[i][0]+'<small>Redwall</small>'
+  el.style.background=g.rival.land[i]&&g.seen[i]?'#78281f':i===6&&!g.towns[i]?'#78281f':g.towns[i]?'#07504c':'#253934'
+ })
+ pins.forEach(b=>b.hidden=overview)
+ $('patrol').hidden=!g.target
+ $('patrol').disabled=!!g.sent||g.raid<4
+ $('patrol').textContent=g.sent?(g.sent>=4?'Patrol in position':'Patrol marching…'):g.raid<4?'Too late to intercept':'Send two guards · 4 seconds'
+ $('warning').textContent=g.target?'Raid on '+regions[g.target][0]+' in '+Math.ceil(g.raid)+'s. '+(g.sent?'Patrol dispatched.':'Send two guards to keep this town.'):(g.log||'')+(g.towns[6]?'':g.towns.some((v,i)=>i&&v)?' Next raid launches in '+Math.ceil(g.calm)+'s.':'')
+}
+$('patrol').onclick=()=>tell(paused?'Resume first.':act(game,'defend'))
+$('toggle').onclick=toggle
+$('begin').onclick=()=>{$('intro').hidden=true;started=true;tell('Anya is selected. Choose Timber on the left.');refresh()}
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';tell(paused?'Time has stopped.':'Time is running.');refresh()}
+function refresh(){
+ const g=game,S=g.sites,done=i=>S[i].p===1,n=g.towns.filter(Boolean).length
+ $('stock').innerHTML=Object.entries(g.stock).map(([k,v])=>'<span>'+k+' <b>'+v+'</b></span>').join('')+'<span>Guards '+g.guards+'</span>'
+ $('era').textContent=['','I　SETTLEMENT','II　TOWN','III　KINGDOM'][g.age]+'　 •　'+n+' / 7 towns'
+ $('goal').textContent=!done(4)?'1 · Gather 16 timber and build a cottage. Each delivery will grow from 8 to 12.':!done(5)?'2 · Gather timber and stone to build your market.':g.age===1?'3 · Gather food and gold or sell food. Advance to Town age.':!done(6)?'4 · Build barracks to train a guard.':n===1?g.guards?'5 · Open the realm map and settle a neighboring province.':'5 · Train a guard to escort your settlers.':g.age===2?'6 · Receive a caravan, keep two guards at home and advance to Kingdom.':'Hold two frontier towns, muster four guards and select Iron Tor on the realm map.'
+ if(g.towns[6])$('goal').textContent='Victory • The frontier is yours. Continue settling the valley at peace.'
+ $('tips').textContent=overview?'Settle for 32 timber, 16 food, 16 stone and a guard. Select a company and a region to scout or fight. Send it home via Highkeep.':'Select a worker, then a resource. For buildings, press the label and tap clear ground, or press the label twice for its default spot.'
+ $('note').textContent=n>1?'Next caravan in '+Math.ceil(10-g.route)+'s · '+g.trades+' deliveries completed.':'Construction costs are paid once. Work resumes when a builder returns.'
+ workers.forEach((el,i)=>{
+ const w=g.people[i];el.className=w===g.selected?'active':''
+ el.setAttribute('aria-pressed',String(w===g.selected))
+ el.innerHTML=w.name+'<small>'+(w.cargo?'↩ '+w.cargo:w.task?.name||'Idle')+'</small>'
+ })
+ pins.forEach((el,i)=>{
+ const b=S[i],count=g.people.filter(w=>w.task===b).length
+ el.disabled=b.p===1
+ el.innerHTML=(b.p===1?'✓ ':b.cost?'＋ ':'')+b.name+(count?' · '+count:'')+(b.cost&&b.p<1?'<small>'+(b.p?Math.floor(b.p*100)+'%':price(b.cost))+'</small>':'')
+ })
+ commands[0].textContent='Sell 16 food for 12 gold';commands[0].hidden=!done(5)
+ commands[1].textContent='Train guard · 16 food + 8 gold';commands[1].hidden=!done(6)
+ commands[2].innerHTML=g.age===1?'Advance to Town<small>24 food + 12 gold</small>':'Advance to Kingdom<small>48 food + 32 stone + 32 gold</small>'
+ commands[2].hidden=!done(5)||g.age===3
+ drawRealm()
+}
+const intel=[
+ ['Redwall charges','Brace to stop the charge. A volley hits exposed infantry.'],
+ ['Redwall raises shields','Flank the wall. Their shields block arrows, so save a volley.'],
+ ['Redwall archers take aim','Rush the archers before they fire. Counterfire disrupts their aim.']
+]
+const infantry=['Brace','Flank','Rush'],bows=['Volley','Counterfire','Hold fire']
+function opening(practice,seed){
+ return {practice,seed,round:0,ours:12,theirs:12,ammo:3,plan:0,shots:0,history:[],result:null}
+}
+function threat(b){return (b.seed+[0,1,2,1,0][b.round%5])%3}
+function exchange(b){
+ if(b.result!==null||(!b.ammo&&b.shots!==2))return
+ const enemy=threat(b),i=b.plan,a=b.shots
+ const attack=[[2,1,2],[0,4,1],[1,2,4]][enemy][i]
+ const harm=[[1,4,5],[2,1,4],[3,4,1]][enemy][i]
+ const hit=attack+[[3,1,0],[0,0,0],[1,2,0]][enemy][a]
+ const cost=max(0,harm-(enemy===2&&a===1?2:0))
+ const entry={enemy,i,a,hit,cost,ours:b.ours,theirs:b.theirs}
+ b.history.push(entry)
+ b.ours=max(0,b.ours-cost);b.theirs=max(0,b.theirs-hit)
+ if(a!==2)b.ammo--
+ b.round++
+ if(!b.ours||!b.theirs||b.round===5)b.result=b.theirs===0&&b.ours>0
+ b.plan=0;b.shots=b.ammo?0:2
+ return entry
+}
+function conclude(g,b){
+ if(b.practice||b.applied||b.result===null)return
+ b.applied=true
+ g.fight={site:6,time,won:b.result,orders:b.history.slice()}
+ if(!b.result){
+  g.guards--;g.log='The siege failed. One guard was lost. Train a replacement before another attempt.'
+ }else{
+  g.guards-=4;g.guards+=g.sent?2:0;g.target=0;g.sent=0;g.towns[6]=true;g.dirty=true
+  g.rival.land.fill(false);g.seen.fill(true);g.log='Iron Tor surrendered. Four guards hold the citadel.'
+ }
+ tell(g.log);refresh()
+}
+let tactics=null,beat=0,acting=null,training=0
+function enterBattle(practice){
+ tactics=opening(practice,practice?training++%3:game.rival.troops%3)
+ acting=null;beat=0
+ replay({drill:practice,site:6,won:false,tactical:true})
+ updatePanel()
+}
+function updatePanel(){
+ const b=tactics,done=b.result!==null,enemy=threat(b)
+ $('phase').textContent=(b.practice?'Training ground':'Siege of Iron Tor')+' · '+(done?(b.result?'Victory':'Defeat'):'Exchange '+min(5,b.round+(acting?0:1))+' / 5')
+ $('strength').textContent='Highkeep  '+b.ours+' / 12     •     Redwall  '+b.theirs+' / 12     •     Volleys left  '+b.ammo
+ $('scouts').textContent=done?(b.result?'Redwall broke ranks.':'Redwall held the field.')+(b.practice?' Practice leaves your campaign unchanged.':' '+game.log):acting?intel[acting.enemy][0]+' · '+infantry[acting.i]+' + '+bows[acting.a]:intel[enemy].join('  ·  ')
+ $('choice').hidden=done
+ $('again').hidden=!done||!b.practice
+ $('again').textContent='New drill'
+ $('back').textContent=done||b.practice?'Return to game':'Withdraw safely'
+ $('back').disabled=!!acting
+ $('commit').disabled=!!acting||stopped
+ $('commit').textContent=acting?'Engaged…':'Give orders'
+ $('report').textContent=b.history.length?b.history.map((e,k)=>(k+1)+'. '+infantry[e.i]+' / '+bows[e.a]+'   −'+e.cost+' teal  ·  −'+e.hit+' red').join('   |   '):'Break Redwall’s morale in five exchanges while keeping yours above zero. '+(b.practice?'No campaign cost.':'Defeat costs one guard. Victory stations four guards here.')
+ for(let k=0;k<3;k++)for(const id of ['foot','bow']){
+  const el=$(id+k)
+  el.disabled=!!acting||id==='bow'&&k<2&&!b.ammo
+  el.setAttribute('aria-pressed',String((id==='foot'?b.plan:b.shots)===k))
+ }
+}
+for(let k=0;k<3;k++){
+ $('foot'+k).onclick=()=>{tactics.plan=k;updatePanel()}
+ $('bow'+k).onclick=()=>{tactics.shots=k;updatePanel()}
+}
+$('commit').onclick=()=>{
+ if(stopped||acting||!tactics||tactics.result!==null)return
+ acting=exchange(tactics);beat=0
+ if(tactics.result!==null)conclude(game,tactics)
+ updatePanel()
+}
+function tacticalFrame(dt){
+ if(!stopped&&!document.hidden&&acting)beat=min(3.25,beat+dt)
+ if(!acting&&tactics.result!==null){engine.skirmish(tactics.history.at(-1),3.25,tactics.result);return}
+ engine.skirmish(acting||{i:tactics.plan,a:tactics.shots,enemy:threat(tactics)},acting?beat:0,tactics.result)
+ $('bar').style.width=(acting?beat/3.25*100:0)+'%'
+ if(beat>=3.25&&acting){
+  acting=null;beat=0;updatePanel()
+  if(tactics.result===null)$('commit').focus()
+ }
+}
+
+let viewing=null,elapsed=0,stopped=false
+function replay(scene){
+ if(!scene.tactical)tactics=null
+ $('tactics').hidden=!scene.tactical
+ $('legend').hidden=!!scene.tactical
+ $('again').hidden=false;$('again').textContent='Replay'
+ $('back').disabled=false;$('back').textContent='Return to game'
+ viewing=scene;elapsed=0;stopped=false
+ $('theatre').hidden=false;$('freeze').textContent='Pause battle'
+ for(const k of ['main','header','footer'])document.querySelector(k).inert=true
+ $('back').focus()
+}
+$('drill').onclick=()=>enterBattle(true)
+$('watch').onclick=$('drill').onclick
+$('review').onclick=()=>{if(game.fight)replay(game.fight)}
+$('again').onclick=()=>tactics?enterBattle(true):replay(viewing)
+$('freeze').onclick=()=>{
+ if(!tactics&&elapsed>=(viewing.orders?.length*3.25||9.6))return replay(viewing)
+ stopped=!stopped;if(tactics)updatePanel();$('freeze').textContent=stopped?'Resume battle':'Pause battle'
+}
+$('back').onclick=()=>{
+ if(acting)return
+ const trigger=viewing?.drill?'drill':viewing?.tactical?'toggle':'review';tactics=null
+ viewing=null;$('theatre').hidden=true
+ for(const k of ['main','header','footer'])document.querySelector(k).inert=false
+ $(trigger).focus()
+}
+document.addEventListener('keydown',e=>{if(viewing&&e.key==='Escape')$('back').onclick()})
+const W=3200,LAND7=2000,H=2650,colors=['#00c8bb','#e64534','#995de9','#fadd98'],houses=['Highkeep','Redwall','Vesper','Free town']
+const corps=[
+ {name:'Infantry',cost:16,hp:150,speed:77,range:84,attack:17,delay:1},
+ {name:'Cavalry',cost:25,hp:115,speed:158,range:90,attack:21,delay:.95},
+ {name:'Catapult',cost:34,hp:85,speed:54,range:370,attack:13,delay:3},
+ {name:'Archers',cost:18,hp:85,speed:82,range:242,attack:13,delay:1.1}
+]
+const dist=(a,b)=>hypot(a.x-b.x,a.y-b.y)
+const bound=(v,a,b)=>max(a,min(b,v))
+const resources5=['Timber','Food','Stone','Gold'],eras=['Settlement','Town','Kingdom']
+const deposits=[{x:212,y:910},{x:251,y:1230},{x:469,y:738},{x:726,y:787}]
+const names5=['Anya','Finn','Mira','Otto','Rose','Gwen','Eli','Ren','Isla','Bram','Ada','Hugo','Nora','Perrin','Lina','Soren']
+const designs=[
+ ['Cottage',[16,0,0,0],1,'Larger loads and room for eight villagers'],
+ ['Market',[26,0,12,0],2,'Start caravans and exchange food for gold'],
+ ['Barracks',[25,0,18,0],3,'Train infantry and riders'],
+ ['Tower',[18,0,32,8],8,'Defend a road or village with arrows'],
+ ['Workshop',[44,0,24,14],6,'Build catapults in the Kingdom age'],
+ ['Settlement charter',[65,45,35,35],1,'Found a new regional trade town']
+]
+const levies=[[0,12,0,16],[0,20,0,25],[22,0,10,34],[14,10,0,18]]
+const promotions=[[0,30,0,18],[48,55,35,45]]
+const wealth=(b,i)=>i===3?b.coins[0]:b.goods[i]
+const budget=p=>p.map((v,i)=>v?v+' '+resources5[i].toLowerCase():'').filter(Boolean).join(' · ')
+function spend(b,p){
+ const missing=p.map((v,i)=>max(0,v-wealth(b,i)))
+ if(missing.some(Boolean)){b.msg='Need '+budget(missing)+'.';return false}
+ p.forEach((v,i)=>{if(i===3)b.coins[0]-=v;else b.goods[i]-=v})
+ return true
+}
+const activePlot=(b,d)=>!!d&&b.sites[d.anchor]?.owner===0
+const has=(b,k)=>b.buildings.some(d=>d.k===k&&d.done>=1&&activePlot(b,d))
+const holdings=b=>b.sites.filter(s=>!s.base&&!s.owner)
+const royal6=[
+ {name:'Oakshield',desc:'Harvests yield 2 extra supplies per load. Build a thriving settlement.',color:'#9ccf83'},
+ {name:'Silverroad',desc:'Caravans deliver 4 extra gold. Build a merchant empire.',color:'#e4be67'},
+ {name:'Stormbanner',desc:'Companies deal 15% more damage and train 20% faster.',color:'#b6c9ff'}
+]
+const specialties6=[-1,-1,-1,1,0,2,1,3,2,0,3,0,2,1,3]
+const foundedNames8=['Stonebridge','Amberford','Willowhaven','Cedarwatch']
+const layoutNames8={classic:'Highkeep frontier',highland:'Highland passes',coastal:'Coastal marches'}
+const layoutOffsets8={
+ highland:{6:[-100,-170],7:[-100,-180],8:[160,70],9:[130,-170],10:[0,-160],11:[100,100],12:[120,-140],13:[70,80],14:[-30,-80]},
+ coastal:{6:[70,140],7:[100,160],8:[-130,140],9:[30,55],10:[-60,220],11:[-70,180],12:[90,100],13:[50,130],14:[90,-40]}
+}
+const cityCost8=[[35,30,24,20],[55,45,50,35]],wallCost8=[30,0,55,28]
+const cityLabel8=['Village','Borough','Guild city']
+const specOf8=(b,i)=>b.sites[i]?.spec8??specialties6[i]??0
+const originalHoldings8=b=>holdings(b).filter(q=>!q.founded8)
+function armyCap9(b){return b.age===2?18:12}
+function init9(b){b.pacts9=[0,0,0];b.usedPacts9=[false,false,false];return b}
+function allied9(b,a,z){
+ if(a===z)return true
+ if(a===0&&z>0&&z<3)return (b.pacts9?.[z]||0)>b.t
+ if(z===0&&a>0&&a<3)return (b.pacts9?.[a]||0)>b.t
+ return false
+}
+function treaty9(b,f){
+ if(![1,2].includes(f)||!b.sites[f].hp||b.usedPacts9[f]||b.t<b.protection){b.msg='Treaty is unavailable.';return false}
+ if(!spend(b,[0,0,0,70]))return false
+ b.pacts9[f]=b.t+60;b.usedPacts9[f]=true
+ for(const u of b.units)if(u.goal&&((u.goal.f!==undefined&&allied9(b,u.f,u.goal.f))||(u.goal.owner!==undefined&&allied9(b,u.f,u.goal.owner)))){u.goal=null;u.focus=false}
+ b.msg=houses[f]+' accepted a 60-second ceasefire. Neither side can attack or capture the other’s territory.'
+ return true
+}
+function clearPoint9(b,p){
+ for(const d of b.buildings)if(d.done>=1&&!d.founded8&&dist(p,d)<64){
+  const a=Math.atan2(p.y-d.y,p.x-d.x);p={x:bound(d.x+cos(a)*72,60,W-60),y:bound(d.y+sin(a)*72,110,LAND7-60)}
+ }
+ return p
+}
+function moveLand9(b,u,dx,dy,step){
+ // Bounded swept-circle avoidance for completed buildings. Sites remain traversable capture zones.
+ const distGoal=hypot(dx,dy)
+ if(distGoal<.001)return
+ let vx=dx/distGoal,vy=dy/distGoal
+ const blockers=b.buildings.filter(q=>q.done>=1&&!q.founded8)
+ const danger=blockers.find(q=>hypot(u.x+vx*step-q.x,u.y+vy*step-q.y)<56)
+ if(danger){
+  const ox=u.x-danger.x,oy=u.y-danger.y,R=hypot(ox,oy)
+  const nx=R>1?ox/R:1,ny=R>1?oy/R:0
+  const tx=-ny,ty=nx,side=vx*tx+vy*ty>=0?1:-1
+  vx=tx*side+nx*.38;vy=ty*side+ny*.38
+  const len=hypot(vx,vy);vx/=len;vy/=len
+ }
+ u.x=bound(u.x+vx*min(step,distGoal),55,W-55);u.y=bound(u.y+vy*min(step,distGoal),115,LAND7-40)
+}
+function init8(b){
+ b.layout8=b.layout8||'classic'
+ for(const [i,q] of b.sites.entries())Object.assign(q,{level8:0,wall8:false,spec8:i>=6&&b.layout8!=='classic'?((specialties6[i]+(b.layout8==='highland'?2:1))%4):specialties6[i]??0,founded8:false})
+ for(const w of b.workers)w.home8=0
+ Object.assign(b,{region8:0,muster8:0,localEarn8:0,foundSpec8:0})
+ return b
+}
+function regional8(b,i){const q=b.sites[i];return q&&q.owner===0&&q.hp>0&&(i===0||q.level8>0)}
+function cap8(b){return min(16,(has(b,0)?8:5)+holdings(b).reduce((n,q)=>n+q.level8*2,0))}
+function localDeposit8(b,i){
+ const q=b.sites[i],a=(i*.83)%6.28
+ return {x:bound(q.x+115*cos(a),95,W-95),y:bound(q.y+115*sin(a),145,LAND7-120)}
+}
+function workerHome8(b,w,i){
+ if(!regional8(b,i))return false
+ w.home8=i;if(i)w.job=specOf8(b,i);w.build=-1;w.work=0;w.reassigned=b.t
+ return true
+}
+function develop8(b,i){
+ const q=b.sites[i]
+ if(!q||!i||q.base||q.owner!==0||q.level8>=2){b.msg='Choose a controlled village to develop.';return false}
+ if(b.age<q.level8+1){b.msg='Advance to '+eras[q.level8+1]+' to develop further.';return false}
+ if(!spend(b,cityCost8[q.level8]))return false
+ q.level8++;b.msg=q.name+' developed into a '+cityLabel8[q.level8].toLowerCase()+'. Regional workers and upgraded trade unlocked.'
+ return true
+}
+function wall8(b,i){
+ const q=b.sites[i]
+ if(!q||!i||q.owner!==0||q.level8<1||q.wall8){b.msg='Develop a village before building its walls.';return false}
+ if(!spend(b,wallCost8))return false
+ q.wall8=true;b.msg=q.name+' fortified. Walls slow capture and fire on approaching enemies.';return true
+}
+function founderCount8(b){return b.sites.filter(q=>q.founded8).length+b.buildings.filter(d=>d.k===5&&!d.founded8).length}
+function completeFound8(b,d){
+ if(d.founded8)return
+ const n=b.sites.filter(q=>q.founded8).length
+ if(n>=4)return
+ b.sites.push({name:foundedNames8[n],x:d.x,y:d.y,owner:0,base:false,hp:500,capture:0,challenger:3,cool:0,level8:0,wall8:false,spec8:d.spec8,founded8:true})
+ b.intel6.push({owner:0,hp:500});d.founded8=true;b.region8=b.sites.length-1
+ b.msg=foundedNames8[n]+' founded. Develop the village in Cities to unlock its local workforce.'
+ refreshVision6(b,true)
+}
+function recruitWorker8(b,i){
+ if(!regional8(b,i)||!has(b,0)){b.msg='Finish a cottage and develop this village first.';return false}
+ if(b.workers.length>=cap8(b)){b.msg='Population capacity reached. Develop more villages.';return false}
+ if(!spend(b,[0,24,0,0]))return false
+ addPeasant(b,i?specOf8(b,i):1)
+ const w=b.workers.at(-1),q=b.sites[i];w.home8=i
+ if(i){w.x=q.x+24;w.y=q.y+72}
+ b.msg=names5[w.i]+' joined '+q.name+'.'
+ return true
+}
+function captureTime8(q){return q.wall8?10:4}
+
+const charter6=[
+ ['First foothold','Capture two towns',b=>holdings(b).length>=2,[20,20,12,15]],
+ ['Prosperous roads','Receive eight caravans',b=>b.deliveries>=8,[20,20,20,30]],
+ ['Royal academy','Research three technologies',b=>b.tech.filter(Boolean).length>=3,[30,25,25,35]],
+ ['Frontier marshal','Command six living companies',b=>b.units.filter(u=>!u.f&&u.hp>0).length>=6,[30,30,30,30]]
+]
+const fogCols6=50,fogRows6=32,fogSize6=64
+function init6(b,house=0,fog=true){
+ Object.assign(b,{house6:house,fog6:fog,explored6:Array(fogCols6*fogRows6).fill(0),vision6:Array(fogCols6*fogRows6).fill(0),intel6:Array(15).fill(null),nextScout6:0,formation6:0,stance6:0,dom6:0,charters6:[false,false,false,false]})
+ b.tech=[...b.tech.slice(0,3),false,false,false]
+ refreshVision6(b,true)
+ return b
+}
+function refreshVision6(b,force=false){
+ if(!force&&b.t<b.nextScout6)return
+ b.nextScout6=b.t+.3
+ const sources=b.sites.filter(q=>q.owner===0&&q.hp>0).map(q=>[q,q.base?670:380]);if(b.sites[0].hp&&b.age>0&&has(b,1))sources.push([{x:440,y:1950},300])
+ for(const u of b.units)if(!u.f&&u.hp>0)sources.push([u,(u.k===1?480:340)+(b.tech[3]?160:0)])
+ b.vision6.fill(0)
+ for(const [p,R] of sources){
+  for(let y=max(0,Math.floor((p.y-R)/fogSize6));y<min(fogRows6,Math.ceil((p.y+R)/fogSize6));y++){
+   for(let x=max(0,Math.floor((p.x-R)/fogSize6));x<min(fogCols6,Math.ceil((p.x+R)/fogSize6));x++)if(hypot((x+.5)*fogSize6-p.x,(y+.5)*fogSize6-p.y)<=R){const i=y*fogCols6+x;b.vision6[i]=b.explored6[i]=1}
+  }
+ }
+ b.sites.forEach((q,i)=>{if(visible6(b,q)){b.intel6[i]={owner:q.owner,hp:q.hp,level8:q.level8||0,wall8:!!q.wall8};b.seen.add(i)}})
+}
+function cell6(q){return bound(Math.floor(q.y/fogSize6),0,fogRows6-1)*fogCols6+bound(Math.floor(q.x/fogSize6),0,fogCols6-1)}
+function visible6(b,q){return !b.fog6||!!b.vision6[cell6(q)]}
+function known6(b,q){return !b.fog6||!!b.explored6[cell6(q)]}
+function fogDraw6(b,c){
+ if(!b.fog6)return
+ for(const surveyed of [0,1]){
+  c.beginPath();c.fillStyle=surveyed?'#0d242e69':'#081e29ed'
+  for(let y=0;y<fogRows6;y++){
+   let x=0
+   while(x<fogCols6){
+    const i=y*fogCols6+x
+    if(b.vision6[i]||b.explored6[i]!==surveyed){x++;continue}
+    const start=x++
+    while(x<fogCols6&&!b.vision6[y*fogCols6+x]&&b.explored6[y*fogCols6+x]===surveyed)x++
+    c.rect(start*fogSize6,y*fogSize6,(x-start)*fogSize6+.2,min(fogSize6+.2,max(0,LAND7-y*fogSize6)))
+   }
+  }
+  c.fill()
+ }
+}
+function charterClaim6(b,i){
+ const [name,,ok,reward]=charter6[i]
+ if(b.charters6[i]||!ok(b))return
+ b.charters6[i]=true;reward.forEach((v,k)=>{if(k===3)b.coins[0]+=v;else b.goods[k]+=v})
+ b.msg=name+' charter fulfilled · '+budget(reward)+'.'
+}
+
+function addPeasant(b,job){
+ const i=b.workers.length
+ b.workers.push({i,job,x:384+i*25,y:1110,work:0,load:-1,build:-1,face:1,home8:0})
+}
+function settle5(b,mode){
+ Object.assign(b,{mode,tech:[false,false,false],extended:false,age:0,goods:[20,24,12],workers:[],buildings:[],routes:[],deliveries:0,earn:0,queue:[],history:[],lastHit:0,alert:0,protection:mode==='relaxed'?210:mode==='ruthless'?25:105})
+ b.coins[0]=32
+ for(const job of [0,1,2,3,0])addPeasant(b,job)
+ b.units=b.units.filter(u=>u.f||u.k===1)
+ b.selected=[b.units.find(u=>!u.f).id]
+ b.orders=[0,10,16];b.msg='Your workers are gathering. Choose Cottage, then tap open grass or use Auto place.'
+ return b
+}
+function employ(b,i,job){
+ const w=b.workers[i]
+ if(!w)return
+ w.job=job;w.work=0;w.build=-1;w.reassigned=b.t;if(w.home8&&job!==specOf8(b,w.home8))w.home8=0
+ b.msg=names5[i]+' assigned to '+resources5[job].toLowerCase()+'.'
+}
+function validPlot(b,k,x,y){
+ const p={x,y}
+ if(k===5)return x>225&&x<W-225&&y>250&&y<LAND7-190&&visible6(b,p)&&b.sites.some(q=>q.owner===0&&dist(q,p)<640)&&!b.sites.some(q=>dist(q,p)<350)&&![...deposits,...b.buildings].some(q=>!q.founded8&&dist(q,p)<170)
+
+ return x>85&&x<W-85&&y>165&&y<LAND7-70&&b.sites.some(s=>!s.owner&&dist(p,s)<(k===3?360:320))&&
+ !b.sites.some(s=>dist(p,s)<(s.base?170:132))&&![...b.buildings,...deposits].some(q=>dist(q,p)<147)
+}
+function project5(b,k,x,y){
+ if(k===5&&(b.age<1||!has(b,1)||founderCount8(b)>=4)){b.msg='Town age, Market, and an unused settlement charter required (maximum four).';return false}
+ if(k===4&&!b.age){b.msg='Advance to Town before building a workshop.';return false}
+ if(k===3&&b.buildings.filter(d=>d.k===3).length>=6){b.msg='Six towers already guard your roads.';return false}
+ const old=b.buildings.findIndex(d=>d.k===k&&k!==3&&k!==5&&activePlot(b,d))
+ if(old>=0)return resumeBuild(b,old)
+ if(!validPlot(b,k,x,y)){b.msg='Choose clear grass near Highkeep or one of your towns.';return false}
+ if(!spend(b,designs[k][1]))return false
+ const id=b.buildings.push({k,x,y,anchor:b.sites.indexOf(b.sites.filter(s=>!s.owner).sort((a,z)=>dist(a,{x,y})-dist(z,{x,y}))[0]),done:0,cool:0,...(k===5?{spec8:b.foundSpec8,founded8:false}:{})})-1
+ return resumeBuild(b,id)
+}
+function resumeBuild(b,id){
+ const d=b.buildings[id]
+ if(!activePlot(b,d)){b.msg='Reclaim this territory to use its building.';return false}
+ if(d.done===1){b.msg=designs[d.k][3];return true}
+ const w=b.workers.find(q=>q.build===id)||b.workers.slice().reverse().find(q=>q.build<0)
+ if(!w){b.msg='Construction queued. A free villager will finish it.';return true}
+ w.build=id;w.work=0;b.msg=names5[w.i]+' is building the '+designs[d.k][0].toLowerCase()+'.';return true
+}
+function automatic(b,k){
+ if(k===5){
+  const origins=b.sites.filter(q=>q.owner===0)
+  const home=b.sites[b.region8]||origins[0]
+  origins.sort((a,z)=>dist(a,home)-dist(z,home))
+  for(const q of origins)for(const radius of [420,510,610])for(let i=0;i<16;i++){const a=i*PI/8,x=Math.round(q.x+cos(a)*radius),y=Math.round(q.y+sin(a)*radius);if(validPlot(b,k,x,y))return project5(b,k,x,y)}
+  b.msg='No valid charter plot yet. Scout farther into the frontier.';return false
+ }
+ const options=[[279,1047],[480,1260],[700,1230],[692,947],[272,743]]
+ for(const [x,y] of options)if(validPlot(b,k,x,y))return project5(b,k,x,y)
+ for(let i=0;i<15;i++)for(let j=0;j<15;j++){
+  const x=170+i*43,y=755+j*42
+  if(validPlot(b,k,x,y))return project5(b,k,x,y)
+ }
+ b.msg='No clear home plot. Place near a captured village.'
+}
+function promote(b){
+ if(b.age>=2)return
+ if(!has(b,0)||!has(b,1)){b.msg='Finish the cottage and market first.';return}
+ if(b.age===1&&(!has(b,2)||!b.deliveries)){b.msg='Complete the barracks and receive a caravan.';return}
+ if(!spend(b,promotions[b.age]))return
+ b.age++;b.sites[0].hp=min(500,b.sites[0].hp+120)
+ b.msg=eras[b.age]+' reached. '+(b.age===1?'Riders and workshops unlocked.':'Siege engines and trade victory unlocked.')
+}
+function enlist(b,k){
+ if(!has(b,2)){b.msg='Finish your barracks first.';return}
+ if((k===1||k===3)&&!b.age){b.msg='Reach Town age first.';return}
+ if(k===2&&(b.age<2||!has(b,4))){b.msg='Catapults need Kingdom age and a workshop.';return}
+ if(b.units.filter(u=>!u.f).length+b.queue.length>=armyCap9(b)){b.msg='Army limit reached.';return}
+ if(!spend(b,levies[k]))return
+ b.queue.push({k,left:[4,6,9,5][k]*(b.house6===2?.8:1)*(b.tech[4]?.75:1)});b.msg=corps[k].name+' training at '+b.sites[b.muster8||0].name+'.'
+}
+function economy(b,dt){
+ for(const w of b.workers)if(w.build>=0&&(!activePlot(b,b.buildings[w.build])||b.buildings[w.build].done>=1)){w.build=-1;w.work=0}
+ b.buildings.forEach((d,i)=>{
+  if(!activePlot(b,d)||d.done>=1||b.workers.some(w=>w.build===i))return
+  const w=b.workers.slice().reverse().find(w=>w.build<0&&(w.reassigned===undefined||b.t-w.reassigned>8))
+  if(w){w.build=i;w.work=0}
+ })
+ for(const w of b.workers){
+  if(!regional8(b,w.home8))w.home8=0
+  const d=b.buildings[w.build],home=w.load!==-1,q=home?b.sites[w.home8]:d||(w.home8?localDeposit8(b,w.home8):deposits[w.job])
+  const dx=q.x+(w.i%3-1)*21-w.x,dy=q.y+(home?72:40)-w.y,len=hypot(dx,dy)
+  w.walk=len>3
+  if(w.walk){
+   const f=min(1,dt*82/len);if(abs(dx)>2)w.face=Math.sign(dx)
+   w.x+=dx*f;w.y+=dy*f;continue
+  }
+  if(home){
+   const n=(w.home8?6+2*b.sites[w.home8].level8:has(b,0)?11:8)+(w.load===1&&b.tech[0]?4:0)+(b.house6===0?2:0);if(w.home8)b.localEarn8+=n
+   if(w.load===3)b.coins[0]+=Math.ceil(n*.6);else b.goods[w.load]+=n
+   w.load=-1;continue
+  }
+  w.work+=dt
+  if(d){
+   d.done=min(1,d.done+dt/(d.k===5?14:d.k===0?5:8))
+   if(d.done===1){w.build=-1;w.work=0;if(d.k===5)completeFound8(b,d);else b.msg=designs[d.k][0]+' completed. '+designs[d.k][3]+'.'}
+  }else if(w.work>=1.6){w.load=w.job;w.work=0}
+ }
+ if(b.queue.length&&(b.queue[0].left-=dt)<=0){
+  const k=b.queue.shift().k
+  recruit(b,0,k,true);b.msg=corps[k].name+' ready at '+(regional8(b,b.muster8)?b.sites[b.muster8].name:'Highkeep')+'.'
+ }
+ if(!has(b,1))b.routes=[]
+ if(has(b,1)){
+  b.routes=b.routes.filter(r=>b.sites[r.id].owner===0)
+  for(const s of holdings(b)){
+   const id=b.sites.indexOf(s)
+   if(!b.routes.some(r=>r.id===id))b.routes.push({id,t:0,blocked:false})
+  }
+  for(const r of b.routes){
+   const site=b.sites[r.id],h=b.sites[0]
+   r.blocked=b.units.some(u=>u.hp>0&&u.f&&!allied9(b,0,u.f)&&dist(u,site)<160)&&!b.units.some(u=>u.hp>0&&!u.f&&dist(u,site)<160)
+   if(r.blocked)continue
+   r.t+=dt*(b.tech[1]?1.4:1)*(1+site.level8*.12)/(10+dist(site,h)/140)
+   if(r.t>=1){
+    r.t--;const k=specOf8(b,r.id),gold=12+(b.house6===1?4:0)+(k===3?6:0)+site.level8*3
+    b.deliveries++;b.coins[0]+=gold;b.earn+=gold;if(k!==3)b.goods[k]+=6
+    b.msg=site.name+' caravan delivered '+gold+' gold'+(k===3?'':' and 6 '+resources5[k].toLowerCase())+'.'
+   }
+  }
+ }
+ for(const d of b.buildings)if(d.k===3&&d.done===1){
+  if(b.sites[d.anchor]?.owner!==0)continue
+  d.cool-=dt
+  const foe=b.units.find(u=>u.f&&u.hp&&dist(u,d)<242)
+  if(foe&&d.cool<=0){
+   d.cool=1.6;foe.hp=max(0,foe.hp-16)
+   b.shots.push({x:d.x,y:d.y-100,X:foe.x,Y:foe.y-24,born:b.t,arc:false})
+  }
+ }
+}
+function tradeWin(b){return b.age===2&&originalHoldings8(b).length>=4&&b.deliveries>=24}
+function objective(b){
+ if(tradeWin(b))return 'Trade victory ready. Claim it under Trade or pursue conquest.'
+ if(!has(b,0))return b.buildings.some(d=>d.k===0)?'Cottage underway. Send your riders to Millford.':'Select Cottage, then Auto place.'
+ if(!holdings(b).length)return 'Army → Cavalry → Millford. Hold for 4 seconds.'
+ if(!has(b,1))return 'Village → Market → Auto place to open trade routes.'
+ if(!b.age)return 'Advance to Town in the Village panel.'
+ if(!has(b,2))return 'Build barracks and recruit infantry.'
+ if(!b.deliveries)return 'Guard your first caravan route.'
+ if(b.age===1)return 'Advance to Kingdom. Build a workshop for siege engines.'
+ return 'Win by conquest or hold 4 towns with 24 deliveries.'
+}
+
+const docks7=[{x:440,y:2070,name:'Highkeep Harbor'},{x:2690,y:2070,name:'Redwall Harbor'},{x:1830,y:2070,name:'Vesper Harbor'}]
+const lanes7=[{x:920,y:2380,name:'Westwind Passage'},{x:1600,y:2420,name:'Sapphire Strait'},{x:2420,y:2390,name:'Eastwatch Channel'}]
+function init7(b){
+ Object.assign(b,{fleet7:[],lanes7:lanes7.map(q=>({...q,owner:3,capture:0,challenger:3})),shipQueue7:[],seaGold7:0,seaSelected7:false,nextShip7:1,navalClock7:0,seaAI7:[0,100,115],impacts7:[]})
+ return b
+}
+function buildShip7(b,f){
+ if(b.fleet7.filter(q=>q.f===f).length>=4)return false
+ const d=docks7[f],n=b.fleet7.filter(q=>q.f===f).length
+ b.fleet7.push({id:b.nextShip7++,f,x:d.x+n*65,y:d.y+125,hp:180,dir:1,cool:0,goal:null,walking:false})
+ return true
+}
+function launch7(b){
+ if(b.age<1||!has(b,1)){b.msg='Reach Town and build a market to open the harbor.';return}
+ if(b.fleet7.filter(q=>!q.f).length+b.shipQueue7.length>=4){b.msg='Fleet limit · four galleys.';return}
+ if(!spend(b,[50,0,0,30]))return
+ b.shipQueue7.push({left:8});b.msg='War galley under construction at Highkeep Harbor.'
+}
+function seaOrder7(b,x,y){
+ if(b.end)return
+ const ships=b.fleet7.filter(q=>q.f===0)
+ if(!ships.length){b.msg='Launch a galley first.';return}
+ b.seaSelected7=true;b.selected=[]
+ ships.forEach((q,i)=>{q.goal={x:bound(x+(i-(ships.length-1)/2)*58,70,W-70),y:bound(y,LAND7+110,H-55)}})
+ b.msg='Fleet underway · capture sea lanes and intercept rivals.'
+}
+function seaStep7(b,dt){
+ if(b.shipQueue7.length&&(b.shipQueue7[0].left-=dt)<=0){b.shipQueue7.shift();if(buildShip7(b,0))b.msg='War galley launched. Open Sea to command your fleet.'}
+ // Rival fleets appear when the player engages in maritime play; land-only campaigns remain intact.
+ for(const f of [1,2]){
+  if(b.sites[f].hp<=0){b.fleet7=b.fleet7.filter(q=>q.f!==f);for(const q of b.lanes7)if(q.owner===f)q.owner=3;continue}
+  if((b.fleet7.some(q=>!q.f)||b.seaGold7>0)&&b.t>=b.seaAI7[f]){
+   b.seaAI7[f]=b.t+(b.mode==='relaxed'?44:30)+f*5
+   const ships=b.fleet7.filter(q=>q.f===f)
+   if(ships.length<(b.mode==='relaxed'?2:3))buildShip7(b,f)
+   for(const [i,q] of b.fleet7.filter(q=>q.f===f).entries()){
+    const target=b.lanes7.filter(p=>p.owner!==f&&!allied9(b,f,p.owner)).sort((a,z)=>dist(a,q)-dist(z,q))[i%max(1,b.lanes7.filter(p=>p.owner!==f&&!allied9(b,f,p.owner)).length)]||b.lanes7[f]
+    q.goal={x:target.x,y:target.y}
+   }
+  }
+ }
+ for(const q of b.fleet7){
+  if(q.hp<=0)continue
+  q.cool-=dt;q.walking=false
+  const foe=b.fleet7.filter(v=>v.f!==q.f&&!allied9(b,q.f,v.f)&&v.hp>0&&dist(q,v)<220).sort((a,z)=>dist(a,q)-dist(z,q))[0]
+  if(foe){q.dir=foe.x>=q.x?1:-1;if(q.cool<=0){q.cool=1.7;foe.hp=max(0,foe.hp-24);b.impacts7.push({x:foe.x,y:foe.y,born:b.t,sea:true});b.shots.push({x:q.x,y:q.y-20,X:foe.x,Y:foe.y-12,born:b.t,arc:false})}}
+  else if(q.goal){
+   const d=dist(q,q.goal)
+   if(d<4)q.goal=null
+   else{const k=min(1,dt*126/d);q.dir=q.goal.x>=q.x?1:-1;q.x+=k*(q.goal.x-q.x);q.y+=k*(q.goal.y-q.y);q.walking=true}
+  }else if(dist(q,docks7[q.f])<230)q.hp=min(180,q.hp+dt*6)
+ }
+ for(const q of b.lanes7){
+  const teams=new Set(b.fleet7.filter(v=>v.hp>0&&dist(v,q)<135).map(v=>v.f))
+  if(teams.size===1&&!teams.has(q.owner)&&!allied9(b,[...teams][0],q.owner)){
+   const f=[...teams][0];if(q.challenger!==f){q.challenger=f;q.capture=0}
+   q.capture+=dt;if(q.capture>=6){q.owner=f;q.capture=0;if(!f)b.msg=q.name+' secured · maritime revenue begins.'}
+  }else q.capture=max(0,q.capture-dt)
+ }
+ for(let i=0;i<b.fleet7.length;i++)for(let j=0;j<i;j++){
+  const a=b.fleet7[i],z=b.fleet7[j],d=dist(a,z)
+  if(d>=136||a.hp<=0||z.hp<=0)continue
+  const k=(136-d)*min(.5,dt*4),dx=d?(a.x-z.x)/d:1,dy=d?(a.y-z.y)/d:0
+  a.x=bound(a.x+k*dx,65,W-65);a.y=bound(a.y+k*dy,LAND7+100,H-55)
+  z.x=bound(z.x-k*dx,65,W-65);z.y=bound(z.y-k*dy,LAND7+100,H-55)
+ }
+ b.fleet7=b.fleet7.filter(q=>q.hp>0)
+ b.navalClock7+=dt
+ if(b.navalClock7>=10){
+  b.navalClock7-=10
+  const n=b.lanes7.filter(q=>q.owner===0).length
+  if(n){const gold=6*n;b.coins[0]+=gold;b.seaGold7+=gold}
+ }
+}
+function createWar(mode="normal",house=0,fog=true,layout="classic"){
+ const b={layout8:layout,t:0,clock:0,units:[],sites:[],shots:[],coins:[47,27,27],orders:[0,6,9],level:[1,1,1],selected:[],seen:new Set(),end:'',msg:'Your cavalry is selected. Tap Millford and hold it for 4 seconds. Drag to explore.',next:1}
+ const places=[['Highkeep',460,1040],['Redwall',2680,465],['Vesper',2710,1550],['Millford',870,1040],['Hawthorn',770,460],['Long Ridge',840,1570],['Oakmere',1380,780],['Goldvale',1550,1260],['White Pass',1610,340],['Dunfield',1690,1700],['Kingsroad',2110,990],['Fox Hollow',2300,460],['Ash Hill',2290,1510],['Northgate',1110,310],['Faircross',1180,1660]]
+ places.forEach(([name,x,y],i)=>{
+  const delta=layoutOffsets8[layout]?.[i]||[0,0]
+  b.sites.push({name,x:x+delta[0],y:y+delta[1],owner:i<3?i:3,base:i<3,hp:500,capture:0,challenger:3,cool:0})
+ })
+ for(let i=0;i<3;i++)for(const k of [0,1,2])recruit(b,i,k,true)
+ return init9(init8(init7(init6(settle5(b,mode),house,fog))))
+}
+function recruit(b,f,k,free=false){
+ const site=f===0&&b.muster8&&regional8(b,b.muster8)?b.sites[b.muster8]:b.sites[f],type=corps[k],team=b.units.filter(u=>u.f===f)
+ if(site.hp<=0||b.end)return
+ if(team.length>=(f?12:armyCap9(b))||(!free&&b.coins[f]<type.cost)){
+  if(!f)b.msg=team.length>=armyCap9(b)?'Army limit reached · '+armyCap9(b)+' companies':'Need '+(type.cost-b.coins[f])+' more gold.'
+  return
+ }
+ if(!free)b.coins[f]-=type.cost
+ const n=team.length,id=b.next++
+ const u={id,k,f,hp:type.hp,x:bound(site.x+(f?-1:1)*(135+91*Math.floor(n/3)),55,W-55),y:bound(site.y+(n%3-1)*132,115,LAND7-40),dir:f?-1:1,cool:0,goal:null,walking:false}
+ b.units.push(u)
+ if(!f&&!free){b.selected=[id];b.msg=type.name+' ready at Highkeep.'}
+ return u
+}
+function giveOrder(b,x,y){
+ const group=b.units.filter(u=>u.f===0&&b.selected.includes(u.id))
+ if(b.end)return; if(y>=LAND7){b.msg='Land troops cannot march into the sea.';return} if(!group.length){b.msg='Select a company first.';return}
+ const hit=b.units.find(u=>u.f&&!allied9(b,0,u.f)&&visible6(b,u)&&dist(u,{x,y})<55)||b.sites.find(s=>s.base&&s.owner&&!allied9(b,0,s.owner)&&s.hp>0&&visible6(b,s)&&dist(s,{x,y})<104)
+ group.forEach((u,i)=>{
+  const front=group[0],a=Math.atan2(y-front.y,x-front.x),side=i-(group.length-1)/2
+  let along=0,across=0
+  if(b.formation6===0)along=-i*70
+  if(b.formation6===1){across=side*72}
+  if(b.formation6===2){along=-abs(side)*64;across=side*65}
+  u.goal=hit||clearPoint9(b,{x:bound(x+cos(a)*along-sin(a)*across,60,W-60),y:bound(y+sin(a)*along+cos(a)*across,110,LAND7-60)})
+  u.focus=!!hit;u.stance6=b.stance6
+ })
+ b.msg=hit?'Attack ordered. Protect your catapults.':'Marching · stand near a town for four seconds to capture it.'
+}
+function aiWar(b,f){
+ const home=b.sites[f]
+ if(home.hp<=0)return
+ const friends=b.units.filter(u=>u.f===f)
+ if(b.mode!=='relaxed'&&b.t>90&&b.level[f]>=2){
+  const town=b.sites.find(q=>!q.base&&q.owner===f&&q.level8===0)
+  if(town&&b.coins[f]>=75){town.level8=1;b.coins[f]-=35}
+  const wall=b.sites.find(q=>!q.base&&q.owner===f&&q.level8>0&&!q.wall8)
+  if(wall&&b.coins[f]>=95&&b.t>150){wall.wall8=true;b.coins[f]-=45}
+ }
+ const intruders=b.units.filter(u=>u.f!==f&&!allied9(b,f,u.f)&&dist(u,home)<490)
+ const raid=b.mode!=='relaxed'&&b.t>=b.protection&&f===2&&!allied9(b,0,f)?holdings(b).filter(q=>!b.units.some(u=>!u.f&&dist(u,q)<210)).sort((a,z)=>(z.level8-a.level8)*500+dist(a,home)-dist(z,home))[0]:null
+ const claims=b.sites.filter(s=>!s.base&&s.owner!==f&&!allied9(b,f,s.owner)&&(b.t>=b.protection||s.x>1000))
+ const hostile=b.sites.filter(s=>s.base&&s.owner!==f&&!allied9(b,f,s.owner)&&s.hp>0&&(s.owner||b.t>=b.protection)).sort((a,z)=>dist(a,home)-dist(z,home))
+ if(b.coins[f]>=48&&b.level[f]<3){b.coins[f]-=40;b.level[f]++}
+ const type=friends.length===0?1:!friends.some(u=>u.k===2)&&friends.length>2?2:friends.length>3&&friends.length%4===0?3:(friends.length+f)%3===0?1:0
+ if(friends.length<(b.mode==='relaxed'?3+b.level[f]:4+b.level[f]*2))recruit(b,f,type)
+ const taken=[]
+ friends.forEach((u,i)=>{
+  const attack=b.t>max(85,b.protection*.65)&&friends.length>=4&&i<Math.ceil(friends.length*(f===1?.75:.4))
+  const best=claims.filter(s=>!taken.includes(s)).sort((a,z)=>(dist(a,u)-(f===2&&specOf8(b,b.sites.indexOf(a))===3?200:0))-(dist(z,u)-(f===2&&specOf8(b,b.sites.indexOf(z))===3?200:0)))[0]
+  if(intruders.length&&i<3)u.goal=intruders[0]
+  else if(raid&&u.k===1&&i%2===0)u.goal=raid
+  else if(attack||!best)u.goal=hostile[0]
+  else {u.goal=best;taken.push(best)}
+ })
+}
+function stepWar(b,dt){
+ if(b.end)return
+ b.t+=dt;b.clock+=dt
+ economy(b,dt);seaStep7(b,dt)
+ const live=b.units
+ for(let i=1;i<3;i++)if(b.t>=b.orders[i]){aiWar(b,i);b.orders[i]=b.t+(b.mode==='relaxed'?12:b.mode==='normal'?8:6)+i}
+ if(b.clock>=5){
+  b.clock-=5
+  for(let f=0;f<3;f++)if(b.sites[f].hp>0)b.coins[f]+=(f?6:2)+(f?4:2)*b.sites.filter(s=>!s.base&&s.owner===f).length
+ }
+ const shoot=(u,v,damage,arc)=>{
+  b.shots.push({x:u.x,y:u.y-38,X:v.x,Y:v.y-24,born:b.t,arc})
+  if(v.f===0&&b.tech[2])damage=Math.ceil(.75*damage)
+  if(v.f===0&&v.stance6===2&&!v.walking)damage=Math.ceil(.8*damage)
+  v.hp=max(0,v.hp-damage)
+  b.impacts7.push({x:v.x,y:v.y-25,born:b.t,sea:false})
+ }
+ for(const s of b.sites){
+  if(s.base){
+   if(!s.hp)continue
+   s.cool-=dt
+   const foe=live.find(u=>u.hp&&u.f!==s.owner&&!allied9(b,s.owner,u.f)&&dist(s,u)<265)
+   if(foe&&s.cool<=0){shoot(s,foe,11,false);s.cool=1.2}
+   continue
+  }
+  if(s.wall8&&s.owner!==3){
+   s.cool-=dt;const foe=live.find(u=>u.hp&&u.f!==s.owner&&!allied9(b,s.owner,u.f)&&(!u.f||s.x>1000||b.t>=b.protection)&&dist(s,u)<185)
+   if(foe&&s.cool<=0){shoot(s,foe,8,false);s.cool=2.2}
+  }
+  const nearby=new Set(live.filter(u=>u.hp&&(!u.f||s.x>1000||b.t>=b.protection)&&dist(s,u)<128).map(u=>u.f))
+  if(nearby.size===1&&!nearby.has(s.owner)&&!allied9(b,[...nearby][0],s.owner)){
+   const f=[...nearby][0]
+   if(s.challenger!==f){s.capture=0;s.challenger=f}
+   s.capture+=dt
+   if(s.capture>=captureTime8(s)){
+    if(!f||!s.owner)b.msg=s.name+(!f?' secured · +2 gold every five seconds.':' fell to '+houses[f]+'.')
+    s.owner=f;s.capture=0
+   }
+  }else s.capture=max(0,s.capture-dt)
+ }
+ for(const u of live){
+  if(!u.hp)continue
+  const type=corps[u.k]
+  if(u.goal?.hp===0||u.goal?.f!==undefined&&allied9(b,u.f,u.goal.f)||u.goal?.owner!==undefined&&allied9(b,u.f,u.goal.owner)&&u.goal.owner!==u.f){u.goal=null;u.focus=false}
+  u.cool-=dt;u.walking=false
+  if(u.f&&b.t<b.protection&&u.x<1000){u.goal={x:1150,y:u.y};u.focus=false}
+  const enemies=live.filter(v=>v.f!==u.f&&!allied9(b,u.f,v.f)&&v.hp&&dist(u,v)<=type.range).sort((a,z)=>dist(u,a)-dist(u,z))
+  const keep=b.sites.find(s=>s.base&&s.owner!==u.f&&!allied9(b,u.f,s.owner)&&s.hp&&(s.owner||b.t>=b.protection)&&dist(u,s)<type.range+42)
+  const manual=u.goal&&u.focus&&(!u.f||!u.goal.base||u.goal.owner!==0||b.t>=b.protection)&&dist(u,u.goal)<=type.range+(u.goal.base?42:0)
+  const target=manual?u.goal:(u.k===2&&keep?keep:enemies[0]||keep)
+  if(target&&(!u.goal||u.focus||u.f||u.stance6===1||dist(u,u.goal)<120)){
+   u.dir=target.x>=u.x?1:-1
+   if(u.cool<=0){
+    const power=target.base&&u.k===2?94:target.k===2&&u.k===1?42:target.k===1&&u.k===0?27:target.k===3&&u.k===1?34:target.k===0&&u.k===3?20:type.attack
+    shoot(u,target,Math.round((power+2*(b.level[u.f]-1))*(u.f===0&&b.house6===2?1.15:1)),u.k===2);u.cool=type.delay
+   }
+  }else if(u.goal){
+   const d=dist(u,u.goal)
+   if(d<4){u.goal=null;u.focus=false}
+   else{
+    const q=min(1,dt*type.speed/d)
+    u.dir=u.goal.x>=u.x?1:-1;u.walking=true
+    moveLand9(b,u,u.goal.x-u.x,u.goal.y-u.y,dt*type.speed)
+   }
+  }
+  if(!target&&(dist(u,b.sites[u.f])<210||!u.f&&b.tech[5]&&holdings(b).some(q=>dist(u,q)<200)))u.hp=min(type.hp,u.hp+dt*5)
+  if(!u.f)for(let i=0;i<b.sites.length;i++)if(dist(u,b.sites[i])<410)b.seen.add(i)
+ }
+ for(let i=0;i<live.length;i++)for(let j=0;j<i;j++){
+  const a=live[i],z=live[j],d=dist(a,z)
+  if(d>=63||!a.hp||!z.hp)continue
+  const k=(63-d)*min(.5,dt*5),dx=d?(a.x-z.x)/d:1,dy=d?(a.y-z.y)/d:0
+  a.x=bound(a.x+k*dx,55,W-55);a.y=bound(a.y+k*dy,115,LAND7-40)
+  z.x=bound(z.x-k*dx,55,W-55);z.y=bound(z.y-k*dy,115,LAND7-40)
+ }
+ for(const s of b.sites.slice(0,3))if(!s.hp&&!s.fallen){
+  s.fallen=true
+  for(const u of live)if(u.f===s.owner)u.hp=0
+  for(const p of b.sites)if(!p.base&&p.owner===s.owner)p.owner=3
+  b.msg=s.name+' has fallen.'
+ }
+ b.units=live.filter(u=>u.hp>0)
+ for(const u of b.units)if(u.goal?.hp===0){u.goal=null;u.focus=false}
+ b.selected=b.selected.filter(id=>b.units.some(u=>u.id===id))
+ b.shots=b.shots.filter(q=>b.t-q.born<.53)
+ b.impacts7=b.impacts7.filter(q=>b.t-q.born<.65)
+ if(!b.sites[0].hp)b.end='Highkeep fell'
+
+ else if(!b.sites[1].hp&&!b.sites[2].hp)b.end='Victory · Both rivals defeated'
+ if(!b.end){b.dom6=b.age===2&&originalHoldings8(b).length>=7?min(45,b.dom6+dt):0;if(b.dom6>=45)b.end='Victory · Frontier dominion'}
+ refreshVision6(b)
+ record5(b)
+}
+const cityArt8=new Image();cityArt8.src='assets/city.webp';
+const shipArt7=new Image();shipArt7.src='assets/galley.webp'
+const worldArt=new Image()
+worldArt.src='assets/world.webp'
+let war=null,warOpen=false,warPaused=false,grab=null,lastHud=0
+const cam={x:620,y:1010,s:.83,w:1,h:1}
+function constrain(){
+ cam.s=bound(cam.s,min(cam.w/W,cam.h/H),1.65)
+ for(const [k,len,size] of [['x',W,cam.w],['y',H,cam.h]]){
+  const margin=min(len/2,size/(2*cam.s))
+  cam[k]=bound(cam[k],margin,len-margin)
+ }
+}
+function chooseGroup(k){
+ plot=-1;selectedWorker=-1
+ war.seaSelected7=false;war.selected=war.units.filter(u=>!u.f&&(k===4||u.k===k)).map(u=>u.id)
+ war.msg=war.selected.length?'Tap terrain to march or an enemy to attack.':'Recruit this unit first.'
+ hudWar()
+}
+const groupBtns=['Infantry','Cavalry','Catapults','Archers','All'].map((name,i)=>{
+ const el=document.createElement('button');el.onclick=()=>chooseGroup(i);$('trooplist').append(el);return el
+})
+const halt=document.createElement('button');halt.textContent='Stop';$('trooplist').append(halt)
+halt.onclick=()=>{if(!war.end){for(const u of war.units)if(war.selected.includes(u.id)){u.goal=null;u.focus=false}if(war.seaSelected7)for(const q of war.fleet7)if(!q.f)q.goal=null}}
+const slot='crownfall-ten-command-v1'
+let plot=-1,speed5=1,checkpoint=0,page5=0,selectedWorker=-1,everSaved=false,simCarry=0
+function encode5(b){
+ const units=b.units.map(u=>{
+  let goal=null
+  if(u.goal){
+   if(b.sites.includes(u.goal))goal={site:b.sites.indexOf(u.goal)}
+   else if(u.goal.id)goal={unit:u.goal.id}
+   else goal={x:u.goal.x,y:u.goal.y}
+  }
+  return {...u,goal}
+ })
+ return JSON.stringify({version:9,b:{...b,seen:[...b.seen],units},camera:{x:cam.x,y:cam.y,s:cam.s}})
+}
+function restore5(str){
+ const bad=()=>{throw Error('Invalid Crownfall campaign')}
+ if(typeof str!=='string'||str.length>1500000)bad()
+ const {version,b,camera}=JSON.parse(str)
+ const num=(v,lo=0,hi=1e9)=>Number.isFinite(v)&&v>=lo&&v<=hi
+ const ints=(v,lo,hi)=>Number.isInteger(v)&&num(v,lo,hi)
+ const list=(v,len)=>Array.isArray(v)&&v.length===len
+ const point=q=>q&&num(q.x,0,W)&&num(q.y,0,H)
+ if(![5,6,7,8,9].includes(version)||!b||!camera||!point(camera)||!num(camera.s,.01,2)||!num(b.t)||!num(b.clock,0,10)||!ints(b.age,0,2)||!['relaxed','normal','ruthless'].includes(b.mode))bad()
+ if(!list(b.goods,3)||!list(b.coins,3)||!list(b.orders,3)||!list(b.level,3)||!list(b.tech,version===5?3:6)||![...b.goods,...b.coins,...b.orders].every(v=>num(v))||!b.level.every(v=>ints(v,1,3))||!b.tech.every(v=>typeof v==='boolean'))bad()
+ if(!num(b.protection)||!num(b.deliveries)||!num(b.earn)||!ints(b.next,1,1e9)||typeof b.msg!=='string'||b.msg.length>1000||typeof b.end!=='string'||b.end.length>1000)bad()
+ if(!Array.isArray(b.sites)||b.sites.length<15||b.sites.length>(version>=8?19:15))bad()
+ if(version>=8&&!Object.hasOwn(layoutNames8,b.layout8))bad()
+ const canon=createWar(b.mode,0,true,version>=8?b.layout8:'classic').sites
+ b.sites.forEach((q,i)=>{
+  if(!point(q)||q.y>=LAND7||!ints(q.owner,0,3)||q.base&&q.owner!==i||!num(q.hp,0,500)||!num(q.capture,0,version>=8?10:4)||!ints(q.challenger,0,3)||!num(q.cool,-1e9))bad()
+  if(i<15){if(q.x!==canon[i].x||q.y!==canon[i].y||q.base!==canon[i].base)bad();q.name=canon[i].name}
+  else{if(q.base||!q.founded8||q.hp!==500||b.sites.slice(0,i).some(z=>dist(q,z)<349))bad();q.name=foundedNames8[i-15]}
+  if(version>=8&&(!ints(q.level8,0,2)||typeof q.wall8!=='boolean'||!ints(q.spec8,i<3?-1:0,3)||typeof q.founded8!=='boolean'))bad()
+ })
+ if(!Array.isArray(b.workers)||b.workers.length<1||b.workers.length>(version>=8?16:8)||!Array.isArray(b.buildings)||b.buildings.length>36||!Array.isArray(b.units)||b.units.length>42||!Array.isArray(b.routes)||b.routes.length>16||!Array.isArray(b.queue)||b.queue.length>18||!Array.isArray(b.shots)||b.shots.length>500||!Array.isArray(b.seen)||b.seen.length>19||!Array.isArray(b.selected)||b.selected.length>18)bad()
+ if(!b.workers.every((w,i)=>point(w)&&w.i===i&&ints(w.job,0,3)&&ints(w.load,-1,3)&&ints(w.build,-1,b.buildings.length-1)&&num(w.work)&&[1,-1].includes(w.face)))bad()
+ if(!b.buildings.every(d=>point(d)&&ints(d.k,0,version>=8?5:4)&&ints(d.anchor,0,b.sites.length-1)&&num(d.done,0,1)&&num(d.cool,-1e9)))bad()
+ if(!b.units.every(u=>point(u)&&ints(u.id,1,b.next-1)&&ints(u.f,0,2)&&ints(u.k,0,3)&&num(u.hp,0,corps[u.k].hp)&&num(u.cool,-1e9)&&[1,-1].includes(u.dir))||new Set(b.units.map(u=>u.id)).size!==b.units.length)bad()
+ if(!b.routes.every(q=>q&&ints(q.id,3,b.sites.length-1)&&num(q.t,0,1))||!b.queue.every(q=>q&&ints(q.k,0,3)&&num(q.left,0,10))||!b.seen.every(v=>ints(v,0,b.sites.length-1))||!b.selected.every(v=>ints(v,1,b.next-1)))bad()
+ if(!b.shots.every(q=>q&&num(q.x,-150,W+150)&&num(q.y,-150,H+150)&&num(q.X,-150,W+150)&&num(q.Y,-150,H+150)&&num(q.born)))bad()
+ b.history=Array.isArray(b.history)?b.history.filter(q=>q&&num(q.t)&&typeof q.msg==='string'&&q.msg.length<=1000).slice(-40):[]
+ b.seen=new Set(b.seen)
+ for(const u of b.units){
+  const goal=u.goal
+  if(goal?.unit)u.goal=b.units.find(v=>v.id===goal.unit)||null
+  else if(goal?.site!==undefined)u.goal=b.sites[goal.site]||null
+  else if(!point(goal))u.goal=null
+  if(!u.goal)u.focus=false
+ }
+ b.selected=b.selected.filter(id=>b.units.some(u=>u.f===0&&u.id===id))
+ if(version===5)init6(b,0,false)
+ else{
+  if(!ints(b.house6,0,2)||typeof b.fog6!=='boolean'||!list(b.explored6,fogCols6*fogRows6)||!b.explored6.every(v=>v===0||v===1)||!list(b.intel6,b.sites.length)||!b.intel6.every(q=>q===null||ints(q.owner,0,3)&&num(q.hp,0,500))||!ints(b.formation6,0,2)||!ints(b.stance6,0,2)||!num(b.dom6,0,45)||!list(b.charters6,4)||!b.charters6.every(v=>typeof v==='boolean'))bad()
+  b.vision6=Array(fogCols6*fogRows6).fill(0);refreshVision6(b,true)
+ }
+ if(version<7)init7(b)
+ else{
+  if(!Array.isArray(b.fleet7)||b.fleet7.length>12||!b.fleet7.every(q=>point(q)&&q.y>=LAND7&&ints(q.id,1,1e9)&&ints(q.f,0,2)&&num(q.hp,0,180)&&num(q.cool,-1e9)&&[1,-1].includes(q.dir)&&(!q.goal||point(q.goal)&&q.goal.y>=LAND7))||!list(b.lanes7,3)||!b.lanes7.every((q,i)=>q.x===lanes7[i].x&&q.y===lanes7[i].y&&ints(q.owner,0,3)&&num(q.capture,0,6)&&ints(q.challenger,0,3))||!Array.isArray(b.shipQueue7)||b.shipQueue7.length>4||!b.shipQueue7.every(q=>num(q.left,0,8))||!num(b.seaGold7)||!num(b.navalClock7,0,10)||!list(b.seaAI7,3)||!b.seaAI7.every(q=>num(q))||!ints(b.nextShip7,1,1e9)||typeof b.seaSelected7!=='boolean')bad()
+  b.lanes7.forEach((q,i)=>q.name=lanes7[i].name)
+  b.impacts7=[]
+ }
+ if(version<8)init8(b)
+ else{
+  if(!ints(b.region8,0,b.sites.length-1)||!ints(b.muster8,0,b.sites.length-1)||!num(b.localEarn8)||!ints(b.foundSpec8,0,3)||!b.workers.every(w=>ints(w.home8,0,b.sites.length-1))||!b.buildings.every(d=>d.k!==5||(ints(d.spec8,0,3)&&typeof d.founded8==='boolean'))||founderCount8(b)>4)bad()
+ }
+ if(version<9)init9(b)
+ else if(!list(b.pacts9,3)||!b.pacts9.every(v=>num(v))||!list(b.usedPacts9,3)||!b.usedPacts9.every(v=>typeof v==='boolean'))bad()
+ return {b,camera}
+}
+function record5(b){
+ if(!b.msg)return
+ const last=b.history.at(-1)
+ if(last?.msg===b.msg)return
+ b.history.push({t:b.t,msg:b.msg})
+ if(b.history.length>40)b.history.shift()
+}
+function export5(){
+ if(!war||net9.role==='guest')return
+ const file=new Blob([encode5(war)],{type:'application/json'})
+ const url=URL.createObjectURL(file),a=document.createElement('a')
+ a.href=url;a.download='Crownfall-campaign-'+Math.floor(war.t)+'s.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),4000)
+}
+async function import5(file){
+ if(!file||net9.role==='guest')return
+ try{
+  if(file.size>1500000)throw Error('Save too large')
+  const data=restore5(await file.text())
+  if(readSlot()&&!confirm('Replace this campaign with the imported save?'))return
+  war=data.b;Object.assign(cam,data.camera,{ready:true});everSaved=false
+  enter5(true);war.msg='Campaign imported. Resume when you are ready.';hudWar()
+ }catch{
+  if(warOpen){war.msg='Could not open this file. Choose a Crownfall V–IX campaign JSON.';hudWar()}
+  else $('menuNote').textContent='Could not open this file. Choose a Crownfall V–IX campaign JSON.'
+ }
+}
+$('export5').onclick=export5
+$('import5').onclick=$('menuImport5').onclick=()=>$('importFile5').click()
+$('importFile5').onchange=e=>{const file=e.target.files[0];e.target.value='';import5(file)}
+function save5(){
+ if(!war||net9.role==='guest')return false
+ checkpoint=war.t
+ try{
+  record5(war);localStorage.setItem(slot,encode5(war))
+  $('saveStatus').textContent='Saved locally at '+clock5(war.t)
+  everSaved=true;checkpoint=war.t;return true
+ }catch{
+  $('saveStatus').textContent='Local save unavailable. Export a campaign in Realm.'
+  return false
+ }
+}
+function clock5(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function readSlot(){
+ if(war)return war
+ try{const raw=localStorage.getItem(slot);return raw?restore5(raw).b:null}catch{return null}
+}
+function menu5(){
+ const b=readSlot()
+ $('continue5').hidden=!b
+ if(b)$('continue5').textContent=(b.end?'Review':'Continue')+' · '+eras[b.age]+' · '+clock5(b.t)
+ $('menuNote').textContent=war&&!everSaved?'Local save unavailable. Export your campaign in Guide.':'One local campaign slot. Export a portable save from Realm.'
+}
+function enter5(resume=false){
+ if(net9.role==='guest')return
+ if(!resume){
+  if(readSlot()&&!confirm('Replace the current campaign with a new one?'))return
+  war=createWar($('difficulty5').value,Number($('house6').value)||0,$('fog6').checked,$('layout8').value||'classic')
+  Object.assign(cam,{x:520,y:1010,s:.84,ready:false})
+  warPaused=false;everSaved=false
+ }else{
+  if(!war){
+   try{const data=restore5(localStorage.getItem(slot));war=data.b;Object.assign(cam,data.camera,{ready:true})}
+   catch{$('menuNote').textContent='Could not open that save.';return}
+  }
+  warPaused=!war.end
+ }
+ speed5=1;checkpoint=war.t;simCarry=0;grab=null;plot=-1;selectedWorker=-1;cityUiKey8=''
+ warOpen=true;$('war').hidden=false;$('intro').hidden=true;document.body.style.overflow='hidden'
+ $('pace5').textContent='1×'
+ setupWorkers();setTab(0);save5();hudWar()
+}
+function setTab(n){
+ if(net9.role==='guest'&&n!==1&&n!==3)n=1
+ page5=n
+ if(n!==0&&n!==4||n===0&&plot===5||n===4&&plot!==5)plot=-1
+ for(let i=0;i<5;i++){
+  $('t'+i).setAttribute('aria-pressed',String(n===i));$('p'+i).hidden=n!==i
+ }
+ $('orders').scrollTop=0
+}
+for(let i=0;i<5;i++)$('t'+i).onclick=()=>setTab(i)
+function click5(f){return ()=>{if(!war||war.end)return;if(net9.role==='guest'){roomStatus9('Guest role: command troops or ships. The host manages the economy.');return}f(war);hudWar()}}
+function btn5(parent,action){
+ const e=document.createElement('button');e.onclick=click5(action);$(parent).append(e);return e
+}
+$('seaView7').onclick=()=>{if(war){setTab(1);pan5({x:760,y:2320});hudWar()}}
+$('launch7').onclick=click5(launch7)
+$('commandSea7').onclick=()=>{if(war&&!war.end){war.seaSelected7=true;war.selected=[];pan5({x:1080,y:2320});war.msg='Fleet selected. Tap open water or a trade lane.';hudWar()}}
+$('recallSea7').onclick=()=>{if(war&&!war.end){orderSea9(docks7[0].x,docks7[0].y+140);hudWar()}}
+const laneBtns7=lanes7.map((q,i)=>{const el=btn5('lanes7',()=>{});el.onclick=()=>{if(war&&!war.end){pan5(q);orderSea9(q.x,q.y);hudWar()}};return el})
+const blueprints=designs.slice(0,5).map(([name],k)=>btn5('build5',b=>{
+ const old=b.buildings.findIndex(q=>q.k===k&&k!==3&&k!==5&&activePlot(b,q))
+ if(old>=0){resumeBuild(b,old);plot=-1;return}
+ plot=plot===k?-1:k
+ b.msg=plot<0?'Placement cancelled.':name+' · '+designs[k][3]+'. Tap open grass or Auto place.'
+}))
+$('autoplace').onclick=click5(b=>{if(plot>=0&&automatic(b,plot))plot=-1})
+$('cancel5').onclick=click5(b=>{plot=-1;b.msg='Placement cancelled.'})
+$('rise5').onclick=click5(promote)
+$('repair5').onclick=click5(b=>{
+ if(b.sites[0].hp>=500){b.msg='Highkeep is at full strength.';return}
+ if(spend(b,[0,0,20,0])){b.sites[0].hp=min(500,b.sites[0].hp+100);b.msg='Stone repairs complete.'}
+})
+$('recruit5').onclick=click5(b=>{
+ if(!has(b,0)){b.msg='Finish the cottage first.';return}
+ if(recruitWorker8(b,0))setupWorkers()
+})
+function setupWorkers(){
+ $('labor5').replaceChildren()
+ for(const w of war.workers){
+  const l=document.createElement('label'),txt=document.createElement('span'),s=document.createElement('select')
+  txt.id='worker5'+w.i;s.id='job5'+w.i
+  s.innerHTML=resources5.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')
+  s.value=String(w.job)
+  s.onchange=click5(b=>{employ(b,w.i,Number(s.value));selectedWorker=w.i})
+  const home=document.createElement('select');home.id='home8-'+w.i
+  home.innerHTML=war.sites.map((q,i)=>regional8(war,i)?'<option value="'+i+'">'+q.name+'</option>':'').join('')
+  home.value=String(w.home8);home.onchange=click5(b=>{if(workerHome8(b,w,Number(home.value))){s.value=String(w.job);b.msg=names5[w.i]+' moved to '+b.sites[w.home8].name+'.'}})
+  l.append(txt,s,home);$('labor5').append(l)
+ }
+}
+for(let i=0;i<3;i++)for(const buy of [true,false]){
+ const el=btn5('swap5',b=>{
+  if(!has(b,1)){b.msg='Finish a market to trade.';return}
+  const p=[0,0,0,0];p[buy?3:i]=buy?10:16
+  if(spend(b,p)){if(buy)b.goods[i]+=12;else b.coins[0]+=8;b.msg='Exchange completed.'}
+ })
+ el.innerHTML=(buy?'Buy 12 ':'Sell 16 ')+resources5[i]+'<small>'+(buy?'Pay 10 gold':'Receive 8 gold')+'</small>'
+}
+function pan5(q){cam.x=q.x;cam.y=q.y;cam.s=.84;cam.ready=true;constrain()}
+const rivalBtns=[1,2].map(f=>btn5('opponents5',b=>{if(known6(b,b.sites[f]))pan5(b.sites[f]);else b.msg='Scout east to discover the rival capital.'}))
+const charterBtns6=charter6.map((q,i)=>btn5('charters6',b=>charterClaim6(b,i)))
+const territoryBtns6=Array.from({length:16},(_,i)=>btn5('territory6',b=>{if(b.sites[i+3])pan5(b.sites[i+3])}))
+for(let i=0;i<3;i++){
+ $('form'+i).onclick=click5(b=>{b.formation6=i;b.msg=['Column','Battle line','Wedge'][i]+' formation ready for next order.'})
+ $('stance'+i).onclick=click5(b=>{b.stance6=i;for(const u of b.units)if(!u.f&&b.selected.includes(u.id)){u.stance6=i;if(i===2){u.goal=null;u.focus=false}}b.msg=['March to your destination.','Assault enemies on the way.','Guard position · reduced damage while stationary.'][i]})
+}
+const routeBtns=Array.from({length:16},(_,k)=>btn5('trade5',b=>{if(b.routes[k])pan5(b.sites[b.routes[k].id])}))
+const cityBtns8=Array.from({length:19},(_,i)=>btn5('cityList8',b=>{if(b.sites[i]?.owner===0){b.region8=i;pan5(b.sites[i])}}))
+$('region8').onchange=click5(b=>{const i=Number($('region8').value);if(b.sites[i]?.owner===0)b.region8=i})
+$('cityView8').onclick=click5(b=>pan5(b.sites[b.region8]))
+$('cityUpgrade8').onclick=click5(b=>{if(develop8(b,b.region8))setupWorkers()})
+$('cityWall8').onclick=click5(b=>wall8(b,b.region8))
+$('cityRecruit8').onclick=click5(b=>{if(recruitWorker8(b,b.region8))setupWorkers()})
+$('cityRally8').onclick=click5(b=>{if(regional8(b,b.region8)){b.muster8=b.region8;b.msg='New companies will muster at '+b.sites[b.muster8].name+'.'}})
+$('found8').onclick=click5(b=>{if(b.age&&has(b,1)&&founderCount8(b)<4){plot=5;b.foundSpec8=Number($('spec8').value)||0;b.msg='Select clear surveyed land near your territory.'}})
+$('autoCity8').onclick=click5(b=>{if(plot===5&&automatic(b,5))plot=-1})
+$('cancelCity8').onclick=click5(b=>{plot=-1;b.msg='Charter placement cancelled.'})
+$('spec8').onchange=click5(b=>{b.foundSpec8=Number($('spec8').value)||0})
+let cityUiKey8=''
+function cityHud8(b){
+ if(b.sites[b.region8]?.owner!==0)b.region8=0
+ for(const w of b.workers)if(!regional8(b,w.home8))w.home8=0
+ if(!regional8(b,b.muster8))b.muster8=0
+ const i=b.region8,q=b.sites[i],key=b.sites.map(q=>q.owner+':'+q.level8).join('|')
+ if(cityUiKey8!==key){
+  cityUiKey8=key
+  $('region8').innerHTML=b.sites.map((v,i)=>v.owner===0?'<option value="'+i+'">'+v.name+'</option>':'').join('')
+  setupWorkers()
+ }
+ $('region8').value=String(i)
+ $('citySummary8').textContent=q.name+' · '+(i?cityLabel8[q.level8]:'Capital')+' · '+(i?resources5[specOf8(b,i)]:'All resources')+' · '+b.workers.filter(w=>w.home8===i).length+' residents'+(q.wall8?' · Fortified':'')
+ $('cityUpgrade8').disabled=!i||q.level8>=2||b.age<q.level8+1
+ $('cityUpgrade8').innerHTML=q.level8>=2?'Fully developed':'Develop into '+cityLabel8[q.level8+1]+'<small>'+budget(cityCost8[q.level8])+'</small>'
+ $('cityWall8').disabled=!i||q.level8<1||q.wall8
+ $('cityWall8').innerHTML=q.wall8?'Fortified':'Fortify settlement<small>'+budget(wallCost8)+' · slower capture, defensive arrows</small>'
+ $('cityRecruit8').disabled=!regional8(b,i)||!has(b,0)||b.workers.length>=cap8(b)
+ $('cityRecruit8').innerHTML='Recruit villager<small>24 food · '+b.workers.length+'/'+cap8(b)+' population</small>'
+ $('cityRally8').disabled=!regional8(b,i)||b.muster8===i
+ $('cityRally8').textContent=b.muster8===i?'Current army muster':'Set army muster here'
+ $('found8').disabled=!b.age||!has(b,1)||founderCount8(b)>=4
+ $('placeCity8').hidden=plot!==5
+ $('cityStats8').textContent=layoutNames8[b.layout8]+' · '+b.sites.filter(q=>q.owner===0&&q.level8).length+' developed towns · '+founderCount8(b)+'/4 charters · '+b.localEarn8+' local harvest supplies'
+ $('pop8').textContent=b.workers.length+'/'+cap8(b)+' population · Choose a developed town and villagers work its specialty.'
+ cityBtns8.forEach((el,i)=>{const v=b.sites[i];el.hidden=!v||v.owner!==0;if(!el.hidden)el.innerHTML=v.name+'<small>'+(i?cityLabel8[v.level8]+' · '+resources5[specOf8(b,i)]:'Capital')+(v.wall8?' · Fortified':'')+'</small>'})
+}
+
+const pactBtns9=[1,2].map(f=>btn5('pacts9',b=>treaty9(b,f)))
+const tech5=[
+ ['Crop rotation','+4 food per harvest',[35,0,12,26]],
+ ['Paved roads','Caravans travel 40% faster',[30,0,45,44]],
+ ['Steel plating','Your troops take 25% less damage',[35,30,42,55]],
+ ['Watch posts','Companies see 160 units farther',[25,15,20,25]],
+ ['Royal drills','Kingdom · train 25% faster',[20,35,10,40]],
+ ['Field medicine','Kingdom · heal near owned towns',[20,25,15,30]]
+]
+const techBtns=tech5.map(([title,effect,cost],i)=>btn5('tech5',b=>{
+ if(!b.age||i>=4&&b.age<2){b.msg='Reach '+(i>=4?'Kingdom':'Town')+' age to research this improvement.';return}
+ if(!b.tech[i]&&spend(b,cost)){b.tech[i]=true;b.msg=title+' researched. '+effect+'.'}
+}))
+$('rally5').onclick=click5(b=>{
+ for(const u of b.units)if(!u.f&&b.selected.includes(u.id)){
+  const a=2*PI*u.id/12
+  u.goal={x:460+145*cos(a),y:1040+145*sin(a)};u.focus=false
+ }
+ b.msg='Selected troops recalled. Units heal when close to Highkeep.'
+})
+$('hold5').onclick=click5(b=>{
+ if(b.extended||b.t>=b.protection){b.msg='Negotiate before the truce ends.';return}
+ if(spend(b,[0,0,0,65])){b.protection+=60;b.extended=true;b.msg='The rival courts accepted one more minute of border peace.'}
+})
+$('declare5').onclick=click5(b=>{
+ if(tradeWin(b)){b.end='Victory · Merchant dynasty';save5()}
+ else b.msg='Reach Kingdom, hold four villages and complete 24 deliveries.'
+})
+function guide5(b){
+ const pending=k=>b.buildings.find(d=>d.k===k&&activePlot(b,d)&&d.done<1)
+ const build=(k,reason)=>pending(k)?{title:designs[k][0]+' '+Math.floor(100*pending(k).done)+'% · under construction',why:reason,label:'View construction',act:()=>pan5(pending(k))}:{title:'Build a '+designs[k][0].toLowerCase(),why:reason,label:'Build · '+budget(designs[k][1]),act:()=>{setTab(0);automatic(b,k)}}
+ if(b.end)return {title:b.end,why:'Review or start a new campaign from the menu.',label:'View result',act:()=>{}}
+ if(!has(b,0))return build(0,'Villagers bring back more resources after the cottage is completed.')
+ if(!holdings(b).length){
+  const rider=b.units.find(u=>!u.f&&u.k===1)||b.units.find(u=>!u.f)
+  const site=b.sites[3]
+  if(!rider){if(!has(b,2))return build(2,'Your starting company was lost. Build barracks to train replacement infantry.');return {title:'Train replacement infantry',why:'You need a company to claim and hold a town. It will emerge at Highkeep.',label:b.queue.length?'View training queue':'Train infantry · '+budget(levies[0]),act:()=>{setTab(1);if(!b.queue.length)enlist(b,0)}}}
+  return {title:'Claim Millford',why:'A company standing near a neutral town for four seconds claims it and earns gold.',label:'Send a company east',act:()=>{setTab(1);b.selected=[rider.id];giveOrder(b,site.x,site.y);pan5({x:730,y:1040})}}
+ }
+ if(!has(b,1))return build(1,'A market connects all your towns to Highkeep with caravans.')
+ if(!b.age)return {title:'Advance to Town',why:'The Town age unlocks cavalry and research. Gather missing supplies or trade for them.',label:'Advance · '+budget(promotions[0]),act:()=>{setTab(0);promote(b)}}
+ if(!has(b,2))return build(2,'The barracks lets you train an army to defend your trade routes.')
+ if(!b.deliveries)return {title:'Receive your first caravan',why:'Caravans run automatically. Keep troops near a route if enemies blockade it.',label:'View trade routes',act:()=>setTab(2)}
+ if(b.age===1)return {title:'Advance to Kingdom',why:'Gather the resources, finish the barracks and receive a caravan to unlock siege and trade victory.',label:'Advance · '+budget(promotions[1]),act:()=>{setTab(0);promote(b)}}
+ if(tradeWin(b))return {title:'Merchant victory is ready',why:'You can win now or continue toward defeating both rival capitals.',label:'Claim trade victory',act:()=>$('declare5').onclick()}
+ if(!has(b,4))return build(4,'Catapults are especially effective against rival keeps. Train them in the Army panel.')
+ return {title:'Choose your path to victory',why:'Trade, conquer both rivals, or secure seven towns for 45 seconds.',label:'View realm & charters',act:()=>setTab(3)}
+}
+$('coach5').onclick=()=>{if(!war||war.end)return;guide5(war).act();hudWar()}
+const milestones10=[
+ ['Build a cottage','Increase your workers’ carrying capacity.',b=>has(b,0)],
+ ['Capture a village','Move a company to a neutral settlement and hold it.',b=>holdings(b).length>0],
+ ['Build a market','Connect your villages to Highkeep with caravans.',b=>has(b,1)],
+ ['Advance to Town','Unlock advanced units and research.',b=>b.age>=1],
+ ['Build a barracks','Raise infantry to defend your growing realm.',b=>has(b,2)],
+ ['Receive a caravan','Protect trade routes to receive deliveries.',b=>b.deliveries>0],
+ ['Advance to Kingdom','Unlock your endgame paths.',b=>b.age>=2]
+]
+function progress10(b){return milestones10.map(([name,why,test])=>({name,why,done:!!b&&test(b)}))}
+function briefing10(){
+ const b=warOpen?war:null,steps=progress10(b),active=steps.findIndex(x=>!x.done)
+ $('briefLead10').textContent=b?'Your next objective is highlighted. The guided action on the map helps you complete it.':'Choose Explorer for your first game. Start by building, claiming a village and opening trade.'
+ $('briefSteps10').innerHTML=steps.map((q,i)=>'<div class="step10 '+(q.done?'done10':i===active?'active10':'')+'"><span class=sig10>'+(q.done?'✓':i+1)+'</span><div><b>'+q.name+'</b><small>'+q.why+'</small></div></div>').join('')
+ $('paths10').innerHTML='<div class=path10><b>Merchant dynasty</b><small>Kingdom age, four original towns, 24 deliveries'+(b?' · '+originalHoldings8(b).length+'/4 towns · '+b.deliveries+'/24 deliveries':'')+'</small></div><div class=path10><b>Dominion</b><small>Kingdom age, seven original towns held for 45 seconds'+(b?' · '+originalHoldings8(b).length+'/7 towns · '+Math.floor(b.dom6)+'/45s':'')+'</small></div><div class=path10><b>Conquest</b><small>Defeat both rival capitals'+(b?' · '+b.sites.slice(1,3).filter(q=>!q.hp).length+'/2 defeated':'')+'</small></div>'
+ $('briefPanel10').hidden=false
+}
+$('how10').onclick=$('objectives10').onclick=briefing10
+$('closeBrief10').onclick=$('briefDone10').onclick=()=>{$('briefPanel10').hidden=true}
+function hudWar(){
+ for(const [i,el] of pactBtns9.entries()){const f=i+1,left=max(0,war.pacts9[f]-war.t);el.disabled=war.usedPacts9[f]||war.t<war.protection||!war.sites[f].hp;el.innerHTML=(left?'Ceasefire with ':war.usedPacts9[f]?'Pact exhausted · ':'Offer pact to ')+houses[f]+'<small>'+(left?Math.ceil(left)+'s remaining':war.usedPacts9[f]?'Used':'70 gold · 60s')+'</small>'}
+ $('declare5').disabled=!tradeWin(war)
+ cityHud8(war)
+ const realm=war,house=royal6[realm.house6],fleet=realm.fleet7.filter(q=>!q.f),held=realm.lanes7.filter(q=>!q.owner).length
+ $('navy7').textContent=fleet.length+'/4 war galleys · '+held+'/3 trade lanes · '+(realm.shipQueue7.length?'Launching in '+Math.ceil(realm.shipQueue7[0].left)+'s':'Harbor ready')
+ $('seaLedger7').textContent=realm.seaGold7+' gold earned from maritime trade · '+held+' sea lanes controlled'
+ $('launch7').disabled=realm.age<1||!has(realm,1)||fleet.length+realm.shipQueue7.length>=4
+ $('commandSea7').disabled=$('recallSea7').disabled=!fleet.length
+ laneBtns7.forEach((el,i)=>{const q=realm.lanes7[i];el.disabled=!fleet.length;el.innerHTML=q.name+'<small>'+houses[q.owner]+(q.capture?' · Capturing '+Math.floor(q.capture/6*100)+'%':'')+'</small>'})
+ const picked=realm.units.filter(u=>!u.f&&realm.selected.includes(u.id)),sel=$('selection7')
+ sel.hidden=!picked.length&&!realm.seaSelected7
+ sel.textContent=realm.seaSelected7?'Fleet · '+fleet.length+' galleys · '+Math.ceil(fleet.reduce((v,q)=>v+q.hp,0))+' hull strength':picked.length===1?corps[picked[0].k].name+' · '+Math.ceil(picked[0].hp)+' / '+corps[picked[0].k].hp+' health':picked.length+' companies selected · '+Math.ceil(picked.reduce((v,q)=>v+q.hp,0))+' health'
+ $('kingdom6').textContent=house.name
+ $('houseInfo6').textContent=house.desc
+ $('survey6').textContent=(realm.fog6?Math.round(100*realm.explored6.filter(Boolean).length/realm.explored6.length)+'% surveyed':'Full map visible')+' · '+holdings(realm).length+' villages controlled'
+ $('dominion6').textContent='Kingdom age · '+originalHoldings8(realm).length+'/7 villages · '+Math.floor(realm.dom6)+'/45s held'
+ $('domProgress6').value=realm.dom6
+ charterBtns6.forEach((el,i)=>{const [title,goal,test,reward]=charter6[i];el.disabled=realm.charters6[i]||!test(realm);el.innerHTML=title+'<small>'+(realm.charters6[i]?'Claimed':goal+' · '+budget(reward)+(test(realm)?' · Claim reward':''))+'</small>'})
+ territoryBtns6.forEach((el,i)=>{const q=realm.sites[i+3],intel=realm.intel6[i+3];el.hidden=!q||!known6(realm,q);if(!q)return;const owner=visible6(realm,q)?q.owner:intel?.owner??3;el.innerHTML=q.name+'<small>'+resources5[specOf8(realm,i+3)]+' · '+(owner===0?'Your realm':houses[owner])+(visible6(realm,q)?'':' · last seen')+'</small>'})
+ for(let i=0;i<3;i++){$('form'+i).setAttribute('aria-pressed',String(realm.formation6===i));$('stance'+i).setAttribute('aria-pressed',String(realm.stance6===i))}
+ $('stanceInfo6').textContent=['March: prioritize reaching your target.','Assault: stop and fight enemies encountered.','Guard: halt selected troops and reduce damage while stationary.'][realm.stance6]
+ $('t2').textContent=tradeWin(war)?'Trade ★':'Trade'
+ const b=war,all=b.units.filter(u=>!u.f),n=holdings(b).length
+ $('stock5').innerHTML=resources5.map((name,i)=>'<span>'+name+' <b>'+wealth(b,i)+'</b></span>').join('')+'<span>Army <b>'+all.length+'/'+armyCap9(b)+'</b></span>'
+ $('event46').textContent=b.msg
+ $('age5').textContent=eras[b.age].toUpperCase()+'   /   '+clock5(b.t)+'   ·   '+(b.t<b.protection?'TRUCE '+clock5(b.protection-b.t):'OPEN WAR')
+ const g=guide5(b)
+ const steps10=progress10(b),next10=steps10.findIndex(q=>!q.done),key10=steps10.map(q=>q.done?'1':'0').join('')
+ if($('missionProgress10').dataset.key!==key10){$('missionProgress10').dataset.key=key10;$('missionProgress10').innerHTML=steps10.map((q,i)=>'<span class="'+(q.done?'done10':i===next10?'active10':'')+'" title="'+q.name+'"></span>').join('');$('missionProgress10').setAttribute('aria-label',steps10.filter(q=>q.done).length+' of 7 campaign milestones completed')}
+
+ $('goal5').textContent=g.title
+ $('why5').textContent=g.why
+ $('coach5').textContent=g.label
+ $('coach5').disabled=!!b.end
+ record5(b)
+ if(page5===3){
+  const key=b.history.map(e=>e.t+'-'+e.msg).join('|')
+  if($('history5').dataset.key!==key){
+   $('history5').dataset.key=key
+   const rows=b.history.slice(-12).reverse().map(e=>{const li=document.createElement('li'),t=document.createElement('time');t.textContent=clock5(e.t)+' · ';li.append(t,document.createTextNode(e.msg));return li})
+   $('history5').replaceChildren(...rows)
+  }
+ }
+ $('stats46').textContent='Keep '+b.sites[0].hp+'/500 · '+n+' towns · '+b.selected.length+' selected'
+ const warning=b.t<b.protection&&b.protection-b.t<=30
+ $('threat5').hidden=!warning&&!b.units.some(u=>u.f&&dist(u,b.sites[0])<426)
+ $('threat5').textContent=warning?'Borders open in '+Math.ceil(b.protection-b.t)+'s · prepare your defenses':'Enemy near Highkeep · return Home'
+ techBtns.forEach((el,i)=>{
+ const [title,effect,cost]=tech5[i]
+ el.disabled=b.tech[i]
+ el.innerHTML=(b.tech[i]?'✓ ':'')+title+'<small>'+effect+(b.tech[i]?'':' • '+budget(cost))+'</small>'
+ })
+ $('hold5').hidden=b.extended||b.t>=b.protection
+ $('finish').hidden=!b.end;$('result').textContent=b.end
+ $('summary5').textContent=clock5(b.t)+' played · '+n+' towns · '+b.deliveries+' deliveries · '+b.earn+' trade gold'
+ $('wpause').textContent=net9.role==='guest'?'Host controls time':warPaused?'Resume':'Pause';$('wpause').disabled=net9.role==='guest';$('pace5').disabled=net9.role==='guest';$('save5').disabled=net9.role==='guest';$('coach5').disabled=!!b.end||net9.role==='guest';$('launch7').disabled=$('launch7').disabled||net9.role==='guest';for(let i=0;i<4;i++)$('r'+i).disabled=net9.role==='guest';if(net9.role==='guest'){$('upgrade').disabled=true;$('export5').disabled=true;$('import5').disabled=true}else{$('export5').disabled=false;$('import5').disabled=false}
+ $('place5').hidden=plot<0||plot===5
+ blueprints.forEach((el,k)=>{
+  const d=b.buildings.find(a=>a.k===k&&activePlot(b,a))
+  el.innerHTML=designs[k][0]+'<small>'+(d&&k!==3?(d.done===1?'✓ Complete':Math.floor(d.done*100)+'% · Assign builder'):budget(designs[k][1]))+'</small>'
+  el.setAttribute('aria-pressed',String(plot===k))
+ })
+ $('rise5').hidden=b.age>=2
+ if(b.age<2)$('rise5').innerHTML='Advance to '+eras[b.age+1]+'<small>'+budget(promotions[b.age])+'</small>'
+ for(const w of b.workers){
+  const el=$('worker5'+w.i)
+  if(el)el.textContent=names5[w.i]+(w.build>=0?' · Building':w.load>=0?' · Carrying':'');const h=$('home8-'+w.i);if(h&&h.value!==String(w.home8)){h.value=String(w.home8);$('job5'+w.i).value=String(w.job)}
+ }
+ groupBtns.forEach((el,i)=>{
+  const a=all.filter(u=>i===4||u.k===i)
+  el.textContent=['Infantry','Cavalry','Catapults','Archers','All'][i]+' '+a.length
+  el.setAttribute('aria-pressed',String(a.length>0&&b.selected.length===a.length&&a.every(u=>b.selected.includes(u.id))))
+ })
+ $('queue5').textContent=b.queue.length?corps[b.queue[0].k].name+' in '+Math.ceil(b.queue[0].left)+'s · '+b.queue.length+' queued':'Recruit at '+b.sites[b.muster8].name
+ $('upgrade').disabled=b.level[0]>=3||net9.role==='guest'
+ $('upgrade').textContent=b.level[0]>=3?'Forge max':'Forge '+(b.level[0]+1)+' · 40 gold'
+ rivalBtns.forEach((el,i)=>{const f=i+1;el.textContent=houses[f]+' · '+(visible6(b,b.sites[f])?(b.sites[f].hp?'Forge '+b.level[f]+' · '+b.units.filter(u=>u.f===f&&visible6(b,u)).length+' visible troops':'Fallen'):known6(b,b.sites[f])?'Last known capital':'Uncharted')})
+ $('routes5').textContent=has(b,1)?b.routes.length+' routes · '+b.earn+' gold delivered':'Build a market and capture a village.'
+ routeBtns.forEach((el,i)=>{const r=b.routes[i];el.hidden=!r;if(r)el.textContent=b.sites[r.id].name+' · '+(r.blocked?'Blockaded':Math.floor(100*r.t)+'%')})
+ $('merchant5').textContent=eras[b.age]+' / Kingdom · '+originalHoldings8(b).length+' / 4 original towns · '+b.deliveries+' / 24 deliveries'
+}
+$('frontier').onclick=()=>enter5()
+$('frontier2').onclick=()=>enter5(!!readSlot())
+$('continue5').onclick=()=>enter5(true)
+$('reset').onclick=$('wexit').onclick=()=>{
+ save5();warOpen=false;document.body.style.overflow='';$('war').hidden=true;$('intro').hidden=false;menu5()
+ if(started)$('begin').textContent='Return to classic'
+}
+$('begin').onclick=()=>{$('intro').hidden=true;if(!started){started=true;tell('Anya is selected. Choose Timber on the left.');refresh()}}
+$('save5').onclick=()=>{if(save5())war.msg='Campaign saved on this device.';else war.msg='Saving unavailable in this browser.';hudWar()}
+$('wpause').onclick=()=>{warPaused=!warPaused;hudWar()}
+$('pace5').onclick=()=>{speed5=speed5===1?2:speed5===2?.5:1;$('pace5').textContent=speed5+'×'}
+$('upgrade').onclick=click5(b=>{if(b.level[0]<3&&spend(b,[0,0,0,40])){b.level[0]++;b.msg='Forge improved · +2 damage per hit.'}})
+for(let i=0;i<4;i++)$('r'+i).onclick=click5(b=>enlist(b,i))
+window.addEventListener('pagehide',()=>{if(warOpen)save5()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&warOpen)save5()})
+document.addEventListener('keydown',e=>{
+ if(!warOpen||e.target?.tagName==='SELECT'||e.target?.tagName==='BUTTON'&&e.code==='Space')return
+ if(e.code==='Space'){e.preventDefault();$('wpause').onclick()}
+ if(e.code==='KeyH')$('whome').onclick()
+ if(e.code==='KeyM')$('wfit').onclick()
+ if(e.code==='Escape'){plot=-1;hudWar()}
+})
+menu5()
+$('whome').onclick=()=>Object.assign(cam,{x:520,y:1010,s:.83,ready:false})
+$('wfit').onclick=()=>{cam.s=0;constrain()}
+$('win').onclick=()=>{cam.s*=1.3;constrain()}
+$('wout').onclick=()=>{cam.s/=1.3;constrain()}
+$('mini').onclick=e=>{
+ const r=$('mini').getBoundingClientRect()
+ cam.x=W*(e.clientX-r.left)/r.width;cam.y=H*(e.clientY-r.top)/r.height;constrain()
+}
+const fieldCanvas=$('field')
+fieldCanvas.onwheel=e=>{e.preventDefault();cam.s*=e.deltaY>0?.83:1.2;constrain()}
+fieldCanvas.onpointerdown=e=>{
+ grab={x:e.clientX,y:e.clientY,X:cam.x,Y:cam.y,select:!!e.shiftKey&&plot<0}
+ fieldCanvas.setPointerCapture(e.pointerId)
+}
+fieldCanvas.onpointermove=e=>{
+ if(!grab)return
+ if(!grab.drag&&hypot(grab.x-e.clientX,grab.y-e.clientY)<=6)return
+ grab.drag=true
+ if(grab.select){const a=fieldCanvas.getBoundingClientRect(),q=$('dragBox9');q.hidden=false;q.style.left=Math.min(grab.x,e.clientX)-a.left+'px';q.style.top=Math.min(grab.y,e.clientY)-a.top+'px';q.style.width=abs(grab.x-e.clientX)+'px';q.style.height=abs(grab.y-e.clientY)+'px';return}
+ cam.x=grab.X+(grab.x-e.clientX)/cam.s;cam.y=grab.Y+(grab.y-e.clientY)/cam.s;constrain()
+}
+fieldCanvas.onpointercancel=()=>{grab=null;$('dragBox9').hidden=true}
+fieldCanvas.onpointerup=e=>{
+ const g=grab;grab=null;$('dragBox9').hidden=true
+ if(!g||war.end)return
+ if(g.select&&g.drag){
+  const r=fieldCanvas.getBoundingClientRect(),x1=min(g.x,e.clientX),x2=max(g.x,e.clientX),y1=min(g.y,e.clientY),y2=max(g.y,e.clientY)
+  war.seaSelected7=false;war.selected=war.units.filter(u=>!u.f).filter(u=>{const x=r.left+cam.w/2+(u.x-cam.x)*cam.s,y=r.top+cam.h/2+(u.y-cam.y)*cam.s;return x>=x1&&x<=x2&&y>=y1&&y<=y2}).map(u=>u.id)
+  setTab(1);hudWar();return
+ }
+ if(g.drag||hypot(g.x-e.clientX,g.y-e.clientY)>6)return
+ const r=fieldCanvas.getBoundingClientRect(),x=cam.x+(e.clientX-r.left-cam.w/2)/cam.s,y=cam.y+(e.clientY-r.top-cam.h/2)/cam.s
+ if(x<0||x>W||y<0||y>H)return
+ if(y>=LAND7){if(plot>=0){war.msg='Choose land for construction.';hudWar();return}setTab(1);orderSea9(x,y);hudWar();return}
+ war.seaSelected7=false
+ const p={x,y:y+34}
+ if(net9.role==='guest'){const ally=war.units.filter(u=>!u.f&&dist(u,p)<53).sort((a,b)=>dist(a,p)-dist(b,p))[0];if(ally){toggleSelection9(ally.id,g.select);setTab(1)}else{const target=war.units.find(u=>u.f&&visible6(war,u)&&dist(u,p)<52)||war.sites.find(q=>q.base&&q.owner&&q.hp&&visible6(war,q)&&abs(q.x-x)<100&&y>q.y-195&&y<q.y+32);orderLand9(target?.x??x,target?.y??y)}hudWar();return}
+ if(plot>=0){if(project5(war,plot,x,y))plot=-1;hudWar();return}
+ if(page5===4){const city=war.sites.find(q=>q.owner===0&&dist(q,p)<140);if(city){war.region8=war.sites.indexOf(city);hudWar();return}}
+ const builder=war.workers.find(w=>dist(w,p)<23)
+ if(builder&&page5===0){selectedWorker=builder.i;war.msg=names5[builder.i]+' selected. Change their job below.';$('job5'+builder.i)?.focus();hudWar();return}
+ const task=war.buildings.findIndex(d=>d.done<1&&dist(d,p)<62)
+ if(task>=0){resumeBuild(war,task);hudWar();return}
+ const ally=war.units.filter(u=>!u.f&&dist(u,p)<53).sort((a,b)=>dist(a,p)-dist(b,p))[0]
+ if(ally){setTab(1);toggleSelection9(ally.id,g.select);war.msg=corps[ally.k].name+' · '+Math.ceil(ally.hp)+' health. Tap a destination.'}
+ else{
+  const target=war.units.find(u=>u.f&&visible6(war,u)&&dist(u,p)<52)||war.sites.find(s=>s.base&&s.owner&&s.hp&&visible6(war,s)&&abs(s.x-x)<100&&y>s.y-195&&y<s.y+32)
+  giveOrder(war,target?.x??x,target?.y??y)
+ }
+ hudWar()
+}
+function toggleSelection9(id,add){if(!add){war.selected=[id];return}war.selected=war.selected.includes(id)?war.selected.filter(v=>v!==id):[...war.selected,id]}
+const net9={role:'solo',peer:null,link:null,code:'',generation:0,seq:0,lastSeq:0,revision:0,lastSend:0,lastCommand:0,connected:false,timer:null,loading:null,guestFormation:0,guestStance:0,mode:'online',stage:0,detail:'',lastSnapshot:0,pendingSeq:0,watch:null}
+function stage10(stage,detail){
+ if(net9.stage===stage&&net9.detail===detail&&$('netStages10').dataset.ready)return
+ net9.stage=stage;net9.detail=detail;$('netStages10').dataset.ready='yes'
+ $('netStages10').innerHTML=['Signaling','Peer link','Campaign sync'].map((s,i)=>'<span class="'+(i<stage?'done10':i===stage?'active10':'')+'">'+(i<stage?'✓ ':'')+s+'</span>').join('')
+ $('netDetail10').textContent=detail
+}
+function roomStatus9(msg){$('roomStatus9').textContent=msg;if(net9.role!=='solo')$('netBadge9').textContent=msg}
+function roomUI9(){
+ $('roomEntry9').hidden=net9.role!=='solo';$('roomLive9').hidden=net9.role==='solo'
+ $('roomInvite9').value=net9.code;$('netBadge9').hidden=net9.role==='solo'
+ $('roomButton9').textContent=net9.role==='host'?'Room · host':net9.role==='guest'?'Room · ally':'Co-op'
+ $('createRoom9').disabled=!warOpen||!war||!!war.end;$('joinRoom9').disabled=warOpen
+ $('war').classList?.toggle('guest9',net9.role==='guest')
+}
+function roomOpen9(){ $('roomPanel9').hidden=false;roomUI9();stage10(net9.stage,net9.detail||'Create a room as host, or join a friend from this menu.') }
+function hex9(){return Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
+function loadPeer9(){
+ if(window.Peer)return Promise.resolve(window.Peer)
+ if(net9.loading)return net9.loading
+ net9.loading=new Promise((resolve,reject)=>{
+  const el=document.createElement('script');el.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';el.async=true
+  el.onload=()=>window.Peer?resolve(window.Peer):reject(Error('PeerJS unavailable'))
+  el.onerror=()=>reject(Error('Unable to load signaling library'))
+  document.head.append(el)
+ }).finally(()=>{net9.loading=null})
+ return net9.loading
+}
+function closeNet9(leaveView=true){
+ const prev=net9.role,peer=net9.peer,link=net9.link
+ net9.generation++;clearTimeout(net9.timer);clearInterval(net9.watch);Object.assign(net9,{role:'solo',peer:null,link:null,code:'',connected:false,seq:0,lastSeq:0,revision:0,lastSend:0,lastCommand:0,lastSnapshot:0,pendingSeq:0,lastAck:0,stage:0,detail:'',watch:null})
+ try{link?.close()}catch{}try{peer?.destroy()}catch{}
+ if(prev==='guest'&&leaveView){war=null;warOpen=false;warPaused=false;$('war').hidden=true;$('intro').hidden=false;document.body.style.overflow='';menu5()}
+ roomUI9()
+}
+function sendNet9(message){if(!net9.link?.open)return false;try{net9.link.send(message);return true}catch{return false}}
+function broadcast9(){
+ if(net9.role!=='host'||!net9.connected||!war)return
+ sendNet9({type:'state',protocol:10,revision:++net9.revision,state:encode5(war),paused:warPaused||document.hidden,ack:net9.lastSeq})
+}
+function validCommand9(m,b,last){
+ if(!m||typeof m!=='object'||m.type!=='order'||m.protocol!==10||!Number.isSafeInteger(m.seq)||m.seq<=last||m.seq>last+1024||b.end)return false
+ const inBounds=(v,a,z)=>typeof v==='number'&&Number.isFinite(v)&&v>=a&&v<=z
+ if(m.kind==='sea')return inBounds(m.x,0,W)&&inBounds(m.y,LAND7,H)&&b.fleet7.some(q=>q.f===0&&q.hp>0)
+ if(m.kind==='stop')return Array.isArray(m.ids)&&m.ids.length<=18&&m.ids.every(id=>Number.isSafeInteger(id)&&b.units.some(u=>u.f===0&&u.id===id))
+ if(m.kind!=='land'||!inBounds(m.x,0,W)||!inBounds(m.y,0,LAND7-.01)||!Number.isInteger(m.form)||m.form<0||m.form>2||!Number.isInteger(m.stance)||m.stance<0||m.stance>2)return false
+ return Array.isArray(m.ids)&&m.ids.length>0&&m.ids.length<=18&&new Set(m.ids).size===m.ids.length&&m.ids.every(id=>Number.isSafeInteger(id)&&b.units.some(u=>u.f===0&&u.id===id&&u.hp>0))
+}
+function applyCommand9(b,m,last){
+ if(!validCommand9(m,b,last))return false
+ const selected=b.selected,formation=b.formation6,stance=b.stance6,sea=b.seaSelected7
+ if(m.kind==='sea')seaOrder7(b,m.x,m.y)
+ else if(m.kind==='stop'){for(const u of b.units)if(m.ids.includes(u.id)){u.goal=null;u.focus=false}}
+ else{b.selected=m.ids.slice();b.formation6=m.form;b.stance6=m.stance;giveOrder(b,m.x,m.y)}
+ b.selected=selected;b.formation6=formation;b.stance6=stance;b.seaSelected7=sea
+ return true
+}
+function guestSend9(kind,extra){
+ if(!net9.connected||performance.now()-net9.lastSnapshot>9000||!sendNet9({type:'order',protocol:10,seq:++net9.seq,kind,...extra})){roomStatus9('Connection lost · orders not sent.');return false}
+ net9.pendingSeq=net9.seq;roomStatus9('Ally · order #'+net9.seq+' sent, awaiting confirmation');return true
+}
+function orderLand9(x,y){
+ if(net9.role==='guest'){if(war.selected.length)guestSend9('land',{x,y,ids:[...war.selected],form:net9.guestFormation,stance:net9.guestStance})}
+ else giveOrder(war,x,y)
+}
+function orderSea9(x,y){
+ if(net9.role==='guest'){war.seaSelected7=true;war.selected=[];guestSend9('sea',{x,y})}
+ else seaOrder7(war,x,y)
+}
+function acceptSnapshot9(m){
+ if(m.type!=='state'||m.protocol!==10||!Number.isSafeInteger(m.revision)||m.revision<=net9.revision||typeof m.state!=='string'||m.state.length>1500000)return false
+ let data;try{data=restore5(m.state)}catch{return false}
+ const first=!net9.connected||!warOpen,selection=first?[]:war.selected.slice(),sea=first?false:war.seaSelected7
+ war=data.b;war.selected=selection.filter(id=>war.units.some(u=>u.f===0&&u.id===id));war.seaSelected7=sea
+ war.formation6=net9.guestFormation;war.stance6=net9.guestStance
+ net9.revision=m.revision;net9.connected=true;net9.lastSnapshot=performance.now();clearTimeout(net9.timer)
+ if(first){
+  warOpen=true;warPaused=true;plot=-1;selectedWorker=-1;cityUiKey8='';Object.assign(cam,{x:520,y:1010,s:.84,ready:false})
+  $('war').hidden=false;$('intro').hidden=true;document.body.style.overflow='hidden';$('roomPanel9').hidden=true;setupWorkers();setTab(1)
+ }
+ if(Number.isSafeInteger(m.ack)&&m.ack>=net9.pendingSeq&&net9.pendingSeq){net9.pendingSeq=0;net9.lastAck=m.ack}
+ roomUI9();stage10(3,m.paused?'Host is paused or its tab is hidden.':'Shared campaign is synchronized.')
+ roomStatus9(net9.pendingSeq?'Ally · awaiting order #'+net9.pendingSeq:m.paused?'Ally · host paused':'Ally · live #'+m.revision+(net9.lastAck?' · order '+net9.lastAck+' confirmed':''));hudWar();return true
+}
+function localPeer10(role,id){
+ const handlers=new Map(),channel=new BroadcastChannel('cf10-'+id),token=hex9();let link=null,dead=false,guestToken=null
+ const emit=(event,...args)=>{for(const f of handlers.get(event)||[])f(...args)}
+ const makeLink=other=>{const h=new Map();let closed=false;return {open:false,on(e,f){h.set(e,[...(h.get(e)||[]),f])},fire(e,...v){for(const f of h.get(e)||[])f(...v)},send(m){if(!this.open||closed)throw Error('Local link closed');channel.postMessage({kind:'data',from:token,to:other,m})},close(){if(closed)return;closed=true;this.open=false;channel.postMessage({kind:'close',from:token,to:other});if(link===this){link=null;guestToken=null}this.fire('close')}}}
+ channel.onmessage=({data:d})=>{if(dead||!d||d.from===token)return
+  if(role==='host'&&d.kind==='discover'&&typeof d.from==='string'&&/^[A-F0-9]{16}$/.test(d.from)){if(link){channel.postMessage({kind:'busy',from:token,to:d.from});return}guestToken=d.from;link=makeLink(guestToken);emit('connection',link);link.open=true;channel.postMessage({kind:'accept',from:token,to:guestToken});link.fire('open');return}
+  if(d.to!==token)return
+  if(role==='guest'&&d.kind==='accept'&&link&&!link.open){guestToken=d.from;link.open=true;link.fire('open');return}
+  if(role==='guest'&&d.kind==='busy'){emit('error',{type:'room full'});return}
+  if(d.from!==guestToken||!link)return
+  if(d.kind==='data'&&link.open)link.fire('data',d.m)
+  if(d.kind==='close'){const old=link;link=null;guestToken=null;old.open=false;old.fire('close')}
+ }
+ const api={on(e,f){handlers.set(e,[...(handlers.get(e)||[]),f])},connect(){link=makeLink(null);link.send=m=>{if(!link.open)throw Error('Local link closed');channel.postMessage({kind:'data',from:token,to:guestToken,m})};const self=link,close=link.close;link.close=()=>{if(guestToken)channel.postMessage({kind:'close',from:token,to:guestToken});close.call(self)};channel.postMessage({kind:'discover',from:token});return link},destroy(){if(dead)return;dead=true;try{link?.close()}catch{}channel.close()}}
+ setTimeout(()=>{if(!dead)emit('open')},0);return api
+}
+function invite10(){const url=new URL(location.href);url.hash='join='+net9.code+'&mode='+net9.mode;return url.href}
+async function connect9(role){
+ if(net9.role!=='solo')return
+ if(role==='guest'&&warOpen){roomStatus9('Return to the main menu before joining another host.');return}
+ if(role==='host'&&(!warOpen||!war||war.end)){roomStatus9('Start a campaign before creating a room.');return}
+ const code=role==='host'?hex9():$('roomCode9').value.trim().toUpperCase()
+ if(!/^[A-F0-9]{16}$/.test(code)){roomStatus9('Enter the full 16-character invitation code.');return}
+ const mode=$('transport10').value==='local'?'local':'online';const gen=++net9.generation;Object.assign(net9,{role,code,mode,seq:0,lastSeq:0,revision:0,connected:false,guestFormation:0,guestStance:0,pendingSeq:0,lastAck:0,lastSnapshot:0})
+ roomUI9();stage10(0,mode==='local'?'Opening a same-browser test channel.':'Contacting the existing PeerJS signaling service.');roomStatus9(role==='host'?'Creating room…':'Connecting to host…')
+ const fail=msg=>{if(gen!==net9.generation)return;const stage=net9.stage;closeNet9();$('roomCode9').value=code;$('transport10').value=mode;stage10(stage,msg+' Retry using the same invitation.');roomStatus9(msg);roomOpen9()}
+ net9.timer=setTimeout(()=>fail(['Signaling timed out.','Peer link timed out. Check that the host is online and your network permits WebRTC.','Peer link opened but campaign sync timed out.','Connection timed out.'][net9.stage]||'Connection timed out.'),35000)
+ try{
+  const id='crownfall-ten-'+code.toLowerCase()
+  const Peer=mode==='online'?await loadPeer9():null;if(gen!==net9.generation)return
+  const peer=mode==='local'?localPeer10(role,id):role==='host'?new Peer(id,{debug:1}):new Peer({debug:1});net9.peer=peer
+  peer.on('error',e=>fail('Room connection failed: '+(e?.type||'network error')))
+  if(role==='host'){
+   peer.on('open',()=>{if(gen!==net9.generation)return;clearTimeout(net9.timer);stage10(1,'Room is registered. Share your join link and keep this tab open.');roomStatus9('Host · share the invitation code');roomUI9()})
+   peer.on('connection',c=>{
+    if(gen!==net9.generation||net9.link){c.on('open',()=>{c.send({type:'reject',reason:'Room already has an ally.'});setTimeout(()=>c.close(),200)});return}
+    net9.link=c;net9.lastSeq=0;net9.lastCommand=0;let hello=false;stage10(1,'Ally found. Negotiating the data channel.');c.on('open',()=>stage10(2,'Peer link established. Waiting for ally handshake.'));
+    const wait=setTimeout(()=>{if(!hello){c.close();lost()}},20000)
+    c.on('data',m=>{
+     if(gen!==net9.generation||net9.link!==c)return
+     if(!hello){if(m?.type!=='hello'||m.protocol!==10){c.close();return}hello=true;clearTimeout(wait);net9.connected=true;stage10(3,'Ally connected. Shared campaign snapshots are being sent.');roomStatus9('Host · ally connected');broadcast9();return}
+     const now=performance.now();if(now-net9.lastCommand<90){sendNet9({type:'rejected',seq:m?.seq,reason:'Orders arriving too quickly.'});return}
+     if(applyCommand9(war,m,net9.lastSeq)){net9.lastSeq=m.seq;net9.lastCommand=now;broadcast9()}
+     else sendNet9({type:'rejected',seq:m?.seq,reason:'Invalid, stale or unavailable order.'})
+    })
+    const lost=()=>{if(gen!==net9.generation||net9.link!==c)return;clearTimeout(wait);net9.link=null;net9.connected=false;stage10(1,'Ally disconnected. The original invitation can be used again.');roomStatus9('Host · ally disconnected; room remains open')}
+    c.on('close',lost);c.on('error',lost)
+   })
+  }else{
+   peer.on('open',()=>{
+    if(gen!==net9.generation)return
+    stage10(1,'Signaling connected. Establishing the peer data channel.');const c=peer.connect(id,{serialization:'json',reliable:true});net9.link=c
+    c.on('open',()=>{if(gen===net9.generation){stage10(2,'Peer link established. Requesting campaign snapshot.');sendNet9({type:'hello',protocol:10})}})
+    c.on('data',m=>{
+     if(gen!==net9.generation||!m)return
+     if(m.type==='reject')fail('Host rejected the connection.')
+     else if(m.type==='rejected'){if(m.seq===net9.pendingSeq)net9.pendingSeq=0;roomStatus9('Host rejected order '+(Number.isSafeInteger(m.seq)?m.seq:'')+'.')}
+     else acceptSnapshot9(m)
+    })
+    c.on('close',()=>fail('Host disconnected. Rejoin with the same code if the host is still online.'))
+    c.on('error',()=>fail('Peer connection lost.'))
+   })
+  }
+  net9.watch=setInterval(()=>{if(gen!==net9.generation)return;if(net9.role==='host'&&net9.connected)broadcast9();if(net9.role==='guest'&&net9.connected&&performance.now()-net9.lastSnapshot>9000){stage10(2,'No fresh snapshot. Orders are disabled until host sync returns.');roomStatus9('Ally · host connection stale')}},1000)
+ }catch(e){fail('Connection unavailable. Try again or use local test mode.')}
+}
+$('roomButton9').onclick=roomOpen9;$('joinMenu9').onclick=roomOpen9
+$('closeRoom9').onclick=()=>$('roomPanel9').hidden=true
+$('createRoom9').onclick=()=>connect9('host')
+$('joinRoom9').onclick=()=>connect9('guest')
+$('leaveRoom9').onclick=()=>{closeNet9();roomStatus9('Room closed.');$('roomPanel9').hidden=true}
+$('copyLink10').onclick=async()=>{try{await navigator.clipboard.writeText(invite10());roomStatus9('Join link copied.')}catch{roomStatus9('Copy the code and share this page address manually.')}}
+$('copyRoom9').onclick=async()=>{try{await navigator.clipboard.writeText(net9.code);roomStatus9('Invitation code copied.')}catch{$('roomInvite9').select?.();roomStatus9('Copy the selected invitation code.')}} 
+// Block non-authoritative guest controls, keep local camera and selection responsive.
+for(let i=0;i<3;i++){
+ const form=$('form'+i),oldForm=form.onclick;form.onclick=()=>{if(net9.role==='guest'){net9.guestFormation=i;war.formation6=i;hudWar()}else oldForm()}
+ const stance=$('stance'+i),oldStance=stance.onclick;stance.onclick=()=>{if(net9.role==='guest'){net9.guestStance=i;war.stance6=i;hudWar()}else oldStance()}
+}
+const oldHalt9=halt.onclick;halt.onclick=()=>{if(net9.role==='guest'){guestSend9('stop',{ids:[...war.selected]})}else oldHalt9()}
+const oldRally9=$('rally5').onclick;$('rally5').onclick=()=>{if(net9.role==='guest')orderLand9(460,1040);else oldRally9()}
+const oldPause9=$('wpause').onclick;$('wpause').onclick=()=>{if(net9.role!=='guest')oldPause9()}
+const oldPace9=$('pace5').onclick;$('pace5').onclick=()=>{if(net9.role!=='guest')oldPace9()}
+const oldCoach9=$('coach5').onclick;$('coach5').onclick=()=>{if(net9.role!=='guest')oldCoach9()}
+const oldExit9=$('wexit').onclick;const exit9=()=>{if(net9.role==='guest'){closeNet9();return}if(net9.role==='host'){if(!confirm('End the co-op room and return to menu?'))return;closeNet9(false)}oldExit9()}
+$('wexit').onclick=$('reset').onclick=exit9
+window.addEventListener('pagehide',()=>{if(net9.role!=='solo')closeNet9(false)})
+function warFrame(now,dt){
+ const w=fieldCanvas.clientWidth,h=fieldCanvas.clientHeight
+ if(!w||!h)return
+ if(!cam.ready){cam.s=min(.93,w/1070,h/850);cam.ready=true}cam.w=w;cam.h=h;constrain()
+ const scale=min(1.5,devicePixelRatio)
+ if(fieldCanvas.width!==Math.round(w*scale)||fieldCanvas.height!==Math.round(h*scale)){fieldCanvas.width=Math.round(w*scale);fieldCanvas.height=Math.round(h*scale)}
+ if(net9.role!=='guest'&&!warPaused&&!war.end&&!document.hidden&&atlas.width&&worldArt.width){
+  simCarry+=dt*speed5
+  while(simCarry>=.05){stepWar(war,.05);simCarry-=.05}
+  if(war.end||war.t-checkpoint>=10)save5()
+ }
+ if(net9.role==='host'&&now-net9.lastSend>280){net9.lastSend=now;broadcast9()}
+ engine.field(war,cam)
+ if(now-lastHud>200){hudWar();lastHud=now}
+}
+
+function frame(now){
+ requestAnimationFrame(frame)
+ if($('intro').hidden===false)return; if(warOpen){if(now-prev<32)return;const delta=min(.12,(now-prev)/1000);prev=now;warFrame(now,delta);return}
+ if(!started||now-prev<(engine.slow?95:35))return
+ const dt=min(.2,(now-prev)/1000);prev=now
+ if(viewing){
+  if(tactics){tacticalFrame(dt);return}
+  const duration=viewing.orders?.length*3.25||9.6
+  if(!stopped&&!document.hidden)elapsed=min(duration,elapsed+dt)
+  if(viewing.orders){
+   const i=min(viewing.orders.length-1,Math.floor(elapsed/3.25)),e=viewing.orders[i]
+   engine.skirmish(e,elapsed-i*3.25,i===viewing.orders.length-1?viewing.won:null)
+   $('phase').textContent='Iron Tor · '+(i+1)+' / '+viewing.orders.length+' · '+infantry[e.i]+' + '+bows[e.a]+(elapsed>=duration?(viewing.won?' · Victory':' · Defeat'):'')
+  }else engine.battleView(viewing,elapsed)
+  $('bar').style.width=elapsed/duration*100+'%'
+  if(elapsed>=duration)$('freeze').textContent='Restart battle'
+  return
+ }
+ $('review').hidden=!game.fight
+ if(!paused&&!document.hidden&&grass.width&&atlas.width){tick(game,dt);time+=dt}
+ if(now>next){refresh();next=now+240}
+ zoom+= (aim-zoom)*min(1,dt*9);if(abs(aim-zoom)<.002)zoom=aim
+ const c=$('view'),w=c.clientWidth,h=c.clientHeight,s=min(w/12.6,h/11.4)*zoom,ratio=min(devicePixelRatio,1.6)
+ if(c.width!==Math.round(w*ratio)||c.height!==Math.round(h*ratio)){c.width=Math.round(w*ratio);c.height=Math.round(h*ratio)}
+ if(game.dirty){engine.set(game);game.dirty=false}
+ viewScale=s;engine.frame(game,time,[],0,{a:0,w,h,s,x:0,y:1})
+ markers.forEach((el,i)=>{
+  const [X,Z]=posts[i]
+  el.style.left=w/2+X*s+'px';el.style.top=h/2+(.72*Z+.84)*s+'px'
+ })
+ pins.forEach((el,i)=>{
+  const b=game.sites[i]
+  el.style.left=w/2+b.x*s+'px';el.style.top=h/2+(.72*b.z+1.22)*s+'px'
+ })
+}
+requestAnimationFrame(frame)
+if(typeof location!=='undefined'){const invite=new URLSearchParams(location.hash.slice(1)),code=invite.get('join');if(code&&/^[A-Fa-f0-9]{16}$/.test(code)){$('roomCode9').value=code.toUpperCase();$('transport10').value=invite.get('mode')==='local'?'local':'online';roomOpen9()}}
+</script></html>
